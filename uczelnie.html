@@ -2,118 +2,196 @@
 <html lang="pl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Baza Uczelni Partnerskich WChem – Erasmus+</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Baza Uczelni Partnerskich | Wydział Chemiczny PG</title>
   <style>
     :root {
-      --primary: #004489;
-      --primary-light: #e8f0fe;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #d1d5db;
-      --bg: #f9fafb;
+      --primary: #003366;
+      --primary-light: #e6f0fa;
+      --bg: #f8fafc;
       --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --info-bg: #eff6ff;
+      --info-border: #bfdbfe;
+      --info-text: #1e40af;
       --badge-bg: #eef2ff;
       --badge-text: #3730a3;
-      --partner-bg: #fef3c7;
+      --partner-bg: #fffbeb;
+      --partner-border: #fde68a;
       --partner-text: #92400e;
+      --radius: 14px;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg);
-      color: var(--text);
+      color: var(--text-main);
       line-height: 1.5;
-      margin: 0;
-      padding: 20px;
+      padding: 16px 12px 60px;
+      display: flex;
+      justify-content: center;
     }
 
     .container {
-      max-width: 1140px;
-      margin: 0 auto;
-    }
-    
-    <nav style="display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap;">
-      <a href="index.html" style="padding: 8px 16px; background: #fff; color: #004489; border: 1px solid #d1d5db; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.9rem;">
-        ← Kalkulator kwalifikacji
-      </a>
-      <a href="uczelnie.html" style="padding: 8px 16px; background: #004489; color: #fff; border: 1px solid #004489; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.9rem;">
-        Baza uczelni partnerskich
-      </a>
-    </nav>
-    
-    header {
-      background: var(--card-bg);
-      padding: 24px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      margin-bottom: 20px;
+      width: 100%;
+      max-width: 960px;
     }
 
-    h1 {
-      margin: 0 0 6px 0;
-      font-size: 1.5rem;
+    /* Górny pasek: Nawigacja między narzędziami + przełącznik języka */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .nav-tabs {
+      display: inline-flex;
+      background: #e2e8f0;
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .nav-tab {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 7px 14px;
+      border-radius: 9px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-tab:hover {
       color: var(--primary);
     }
 
-    .subtitle {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.95rem;
+    .nav-tab.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
     }
 
-    .disclaimer {
-      margin-top: 14px;
-      padding: 12px 14px;
+    .lang-switcher {
+      display: inline-flex;
+      background: #e2e8f0;
+      border-radius: 20px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 4px 12px;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 18px;
+      padding: 4px;
+    }
+
+    .badge-header {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       background: var(--primary-light);
-      border-left: 4px solid var(--primary);
-      font-size: 0.88rem;
-      border-radius: 4px;
+      color: var(--primary);
+      padding: 5px 12px;
+      border-radius: 20px;
+      margin-bottom: 10px;
     }
 
-    .filters {
+    h1 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    p.subtitle {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .info-banner {
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      border-radius: var(--radius);
+      padding: 13px 16px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      color: var(--info-text);
+      line-height: 1.45;
+    }
+
+    .filters-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      border: 1px solid var(--border);
       display: grid;
       grid-template-columns: 2fr 1fr 1fr;
       gap: 12px;
-      background: var(--card-bg);
-      padding: 16px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      margin-bottom: 16px;
     }
 
-    @media (max-width: 800px) {
-      .filters {
+    @media (max-width: 760px) {
+      .filters-card {
         grid-template-columns: 1fr;
       }
     }
 
-    .filter-group {
-      display: flex;
-      flex-direction: column;
-    }
-
-    label {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 4px;
+    .filter-group label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 5px;
     }
 
-    input, select {
-      padding: 9px 12px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 0.95rem;
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-size: 13.5px;
       background: #fff;
-      color: var(--text);
+      color: var(--text-main);
     }
 
-    input:focus, select:focus {
+    .form-control:focus {
       outline: none;
       border-color: var(--primary);
     }
@@ -123,23 +201,25 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 12px;
-      font-size: 0.9rem;
-      color: var(--muted);
+      padding: 0 4px;
+      font-size: 13px;
+      color: var(--text-muted);
     }
 
     .reset-btn {
       background: none;
       border: none;
       color: var(--primary);
+      font-weight: 700;
+      font-size: 13px;
       cursor: pointer;
-      font-size: 0.9rem;
       text-decoration: underline;
-      padding: 0;
     }
 
-    .table-wrapper {
+    .table-card {
       background: var(--card-bg);
-      border-radius: 10px;
+      border-radius: var(--radius);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
       border: 1px solid var(--border);
       overflow-x: auto;
     }
@@ -148,22 +228,25 @@
       width: 100%;
       border-collapse: collapse;
       text-align: left;
-      font-size: 0.92rem;
+      font-size: 13.5px;
     }
 
     th {
-      background: #f3f4f6;
-      padding: 12px 16px;
-      font-weight: 600;
-      color: var(--text);
+      background: #f1f5f9;
+      padding: 12px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
       border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
 
     td {
-      padding: 14px 16px;
-      border-bottom: 1px solid #e5e7eb;
-      vertical-align: top;
+      padding: 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
     }
 
     tr:last-child td {
@@ -175,602 +258,260 @@
     }
 
     .uni-name {
-      font-weight: 600;
+      font-weight: 700;
       color: var(--primary);
+      font-size: 14px;
       display: block;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .uni-code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.8rem;
-      color: var(--muted);
-      background: #f3f4f6;
-      padding: 2px 6px;
-      border-radius: 4px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      background: #f1f5f9;
+      padding: 3px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
     }
 
     .uni-note {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin: 6px 0 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 5px;
+      line-height: 1.4;
     }
 
-    .badge {
+    .tag {
       display: inline-block;
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 12px;
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 11.5px;
+      font-weight: 700;
       background: var(--badge-bg);
       color: var(--badge-text);
       margin-right: 4px;
       margin-bottom: 4px;
     }
 
-    .badge-partner {
+    .tag-partner {
       background: var(--partner-bg);
+      border: 1px solid var(--partner-border);
       color: var(--partner-text);
+    }
+
+    .btn-select {
+      display: inline-block;
+      padding: 8px 12px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .btn-select:hover {
+      background: var(--primary);
+      color: #fff;
     }
 
     .empty-state {
       text-align: center;
       padding: 40px 20px;
-      color: var(--muted);
+      color: var(--text-muted);
+      font-size: 14px;
     }
 
     footer {
-      margin-top: 24px;
       text-align: center;
-      font-size: 0.82rem;
-      color: var(--muted);
+      margin-top: 28px;
+      font-size: 12px;
+      color: var(--text-muted);
     }
   </style>
 </head>
 <body>
 
 <div class="container">
-  <header>
-    <h1>Baza Uczelni Partnerskich Wydziału Chemicznego – Program Erasmus+</h1>
-    <p class="subtitle">Wykaz aktualnych umów bilateralnych WChem (stan na 19.10.2026).</p>
-    <div class="disclaimer">
-      <strong>Jak korzystać z bazy:</strong> Wybierz kraj lub obszar tematyczny, aby zawęzić listę. Przed wyborem uczelni sprawdź na jej stronie internetowej ofertę przedmiotów w języku angielskim (lub lokalnym) dla studentów przyjeżdżających (<em>Incoming Students</em>) oraz wymagany poziom językowy.
+  <!-- Pasek nawigacji + Przełącznik języka -->
+  <div class="top-bar">
+    <nav class="nav-tabs">
+      <a href="index.html" class="nav-tab" id="nav-calc" data-i18n="navCalc">1. Kalkulator kwalifikacji</a>
+      <a href="uczelnie.html" class="nav-tab active" id="nav-unis" data-i18n="navUnis">2. Baza uczelni WCh</a>
+    </nav>
+
+    <div class="lang-switcher">
+      <button type="button" class="lang-btn active" id="btn-lang-pl" onclick="ustawJezyk('pl')">PL</button>
+      <button type="button" class="lang-btn" id="btn-lang-en" onclick="ustawJezyk('en')">EN</button>
     </div>
+  </div>
+
+  <header>
+    <div class="badge-header" data-i18n="badge">Politechnika Gdańska</div>
+    <h1 data-i18n="title">Uczelnie Partnerskie Erasmus+</h1>
+    <p class="subtitle" data-i18n="subtitle">Wydział Chemiczny • Wykaz aktywnych umów bilateralnych (stan na 19.10.2026)</p>
   </header>
 
-  <section class="filters" aria-label="Filtry wyszukiwania">
+  <div class="info-banner" data-i18n="banner">
+    <strong>Wskazówka:</strong> Przefiltruj listę według kraju lub dyscypliny. Kliknij <strong>„Wybierz do zgłoszenia”</strong> przy wybranej uczelni, aby automatycznie przenieść jej nazwę do formularza kwalifikacyjnego. Przed złożeniem dokumentów zawsze zweryfikuj ofertę przedmiotów (<em>Incoming Students</em>) i wymogi językowe na stronie wybranej uczelni.
+  </div>
+
+  <!-- Filtry -->
+  <section class="filters-card">
     <div class="filter-group">
-      <label for="searchInput">Szukaj (uczelnia, miasto, kod Erasmus)</label>
-      <input type="text" id="searchInput" placeholder="np. Barcelona, Chalmers, E GRANADA01...">
+      <label for="searchInput" data-i18n="filterSearchLabel">Szukaj (uczelnia, miasto, kod)</label>
+      <input type="text" id="searchInput" class="form-control" placeholder="np. Barcelona, Chalmers, E GRANADA01...">
     </div>
 
     <div class="filter-group">
-      <label for="countryFilter">Kraj</label>
-      <select id="countryFilter">
-        <option value="">Wszystkie kraje (13)</option>
-      </select>
+      <label for="countryFilter" data-i18n="filterCountryLabel">Kraj</label>
+      <select id="countryFilter" class="form-control"></select>
     </div>
 
     <div class="filter-group">
-      <label for="fieldFilter">Obszar / dyscyplina umowy</label>
-      <select id="fieldFilter">
-        <option value="">Wszystkie obszary</option>
-        <option value="Chemia">Chemia (Chemistry)</option>
-        <option value="Inżynieria chemiczna">Inżynieria chemiczna (Chemical engineering)</option>
-        <option value="Biotechnologia / Biochemia">Biotechnologia / Biochemia</option>
-        <option value="Ochrona środowiska">Ochrona środowiska (Environmental science)</option>
-        <option value="Technologia żywności">Technologia żywności (Food technology)</option>
-      </select>
+      <label for="fieldFilter" data-i18n="filterFieldLabel">Obszar umowy</label>
+      <select id="fieldFilter" class="form-control"></select>
     </div>
   </section>
 
   <div class="results-bar">
-    <span id="resultsCount">Wyświetlanie wszystkich uczelni</span>
-    <button type="button" class="reset-btn" id="resetBtn">Wyczyść filtry</button>
+    <span id="resultsCount"></span>
+    <button type="button" class="reset-btn" id="resetBtn" data-i18n="resetBtn">Wyczyść filtry</button>
   </div>
 
-  <div class="table-wrapper">
+  <!-- Tabela uczelni -->
+  <div class="table-card">
     <table>
       <thead>
         <tr>
-          <th>Kraj i miasto</th>
-          <th>Uczelnia partnerska</th>
-          <th>Obszar umowy</th>
-          <th>Kod Erasmus</th>
-          <th>Ważność umowy</th>
+          <th data-i18n="colCountry">Kraj i miasto</th>
+          <th data-i18n="colUni">Uczelnia partnerska</th>
+          <th data-i18n="colField">Obszar umowy</th>
+          <th data-i18n="colCode">Kod / Ważność</th>
+          <th data-i18n="colAction">Zgłoszenie</th>
         </tr>
       </thead>
       <tbody id="tableBody"></tbody>
     </table>
-    <div id="emptyState" class="empty-state" style="display: none;">
-      Brak uczelni spełniających wybrane kryteria. Spróbuj zmienić filtry lub wyczyść wyszukiwanie.
+    <div id="emptyState" class="empty-state" style="display: none;" data-i18n="emptyState">
+      Brak uczelni spełniających wybrane kryteria. Spróbuj zmienić filtry.
     </div>
   </div>
 
   <footer>
-    Opracowanie: Koordynator Wydziałowy Programu Erasmus+ (Wydział Chemiczny PG) | Narzędzie ma charakter informacyjny i nie gromadzi danych osobowych.
+    <span data-i18n="footerText">Wydział Chemiczny Politechniki Gdańskiej • Program Erasmus+ (narzędzie nie gromadzi danych osobowych)</span>
   </footer>
 </div>
 
 <script>
-  const universities = [
-    // BUŁGARIA
-    {
-      country: "Bułgaria",
-      city: "Sofia",
-      name: "Sofia University \"St. Kliment Ohridski\"",
-      code: "BG SOFIA06",
-      fields: ["Inżynieria chemiczna"],
-      fieldText: "Chemical engineering",
-      validUntil: "30.09.2029",
-      note: "",
-      isPartnerCountry: false
+  let aktualnyJezyk = 'pl';
+
+  const t = {
+    pl: {
+      navCalc: "1. Kalkulator kwalifikacji",
+      navUnis: "2. Baza uczelni WCh",
+      badge: "Politechnika Gdańska",
+      title: "Uczelnie Partnerskie Erasmus+",
+      subtitle: "Wydział Chemiczny • Wykaz aktywnych umów bilateralnych (stan na 19.10.2026)",
+      banner: "<strong>Wskazówka:</strong> Przefiltruj listę według kraju lub dyscypliny. Kliknij <strong>„Wybierz do zgłoszenia”</strong> przy wybranej uczelni, aby automatycznie przenieść jej nazwę do formularza kwalifikacyjnego. Przed złożeniem dokumentów zawsze zweryfikuj ofertę przedmiotów (<em>Incoming Students</em>) i wymogi językowe na stronie wybranej uczelni.",
+      filterSearchLabel: "Szukaj (uczelnia, miasto, kod)",
+      searchPlaceholder: "np. Barcelona, Chalmers, E GRANADA01...",
+      filterCountryLabel: "Kraj",
+      allCountries: "Wszystkie kraje",
+      filterFieldLabel: "Obszar umowy",
+      allFields: "Wszystkie obszary",
+      resetBtn: "Wyczyść filtry",
+      colCountry: "Kraj i miasto",
+      colUni: "Uczelnia partnerska",
+      colField: "Obszar umowy",
+      colCode: "Kod / Ważność",
+      colAction: "Zgłoszenie",
+      selectBtn: "Wybierz →",
+      partnerBadge: "Kraj partnerski (poza UE)",
+      emptyState: "Brak uczelni spełniających wybrane kryteria. Spróbuj zmienić filtry.",
+      footerText: "Wydział Chemiczny Politechniki Gdańskiej • Program Erasmus+ (narzędzie nie gromadzi danych osobowych)"
     },
-    // FINLANDIA
-    {
-      country: "Finlandia",
-      city: "Turku",
-      name: "Turku University of Applied Sciences (Turun Ammattikorkeakoulu)",
-      code: "SF TURKU05",
-      fields: ["Inżynieria chemiczna"],
-      fieldText: "Chemical engineering",
-      validUntil: "30.09.2028",
-      note: "",
-      isPartnerCountry: false
-    },
-    // FRANCJA
-    {
-      country: "Francja",
-      city: "Beauvais",
-      name: "UniLaSalle Institut Polytechnique",
-      code: "F BEAUVAI02",
-      fields: ["Ochrona środowiska", "Inżynieria chemiczna"],
-      fieldText: "Environmental science, engineering",
-      validUntil: "30.09.2029",
-      note: "",
-      isPartnerCountry: false
-    },
-    {
-      country: "Francja",
-      city: "Grenoble",
-      name: "Université Grenoble Alpes",
-      code: "F GRENOBL55",
-      fields: ["Inżynieria chemiczna", "Chemia"],
-      fieldText: "Chemical engineering, Chemistry",
-      validUntil: "30.09.2029",
-      note: "",
-      isPartnerCountry: false
-    },
-    {
-      country: "Francja",
-      city: "Paryż / Dijon",
-      name: "L'Institut Agro (The Dijon Agro Institute)",
-      code: "F PARIS487",
-      fields: ["Inżynieria chemiczna"],
-      fieldText: "Chemical engineering",
-      validUntil: "30.09.2029",
-      note: "",
-      isPartnerCountry: false
-    },
-    {
-      country: "Francja",
-      city: "Tuluza",
-      name: "Institut National Polytechnique de Toulouse (Toulouse INP)",
-      code: "F TOULOUS28",
-      fields: ["Inżynieria chemiczna"],
-      fieldText: "Chemical engineering",
-      validUntil: "30.09.2028",
-      note: "",
-      isPartnerCountry: false
-    },
-    // NIEMCY
-    {
-      country: "Niemcy",
-      city: "Hamburg",
-      name: "Universität Hamburg",
-      code: "D HAMBURG01",
-      fields: ["Inżynieria chemiczna"],
-      fieldText: "Chemical engineering",
-      validUntil: "30.09.2029",
-      note: "",
-      isPartnerCountry: false
-    },
-    {
-      country: "Niemcy",
-      city: "Berlin",
-      name: "Berliner Hochschule für Technik (BHT)",
-      code: "D BERLIN04",
-      fields: ["Chemia"],
-      fieldText: "Chemistry",
-      validUntil: "30.09.2029",
-      note: "",
-      isPartnerCountry: false
-    },
-    {
-      country: "Niemcy",
-      city: "Duisburg / Essen",
-      name: "Universität Duisburg-Essen",
-      code: "D ESSEN04",
-      fields: ["Inżynieria chemiczna"],
-      fieldText: "Chemical engineering",
-      validUntil: "30.09.2029",
-      note: "",
-      isPartnerCountry: false
-    },
-    {
-      country: "Niemcy",
-      city: "Esslingen",
-      name: "Hochschule Esslingen",
-      code: "D ESSLING03",
-      fields: ["Chemia", "Inżynieria chemiczna"],
-      fieldText: "Chemistry, Chemical engineering (3 umowy wydziałowe)",
-      validUntil: "30.09.2029",
-      note: "",
-      isPartnerCountry: false
-    },
-    {
-      country: "Niemcy",
-      city: "Kaiserslautern",
-      name: "Rheinland-Pfälzische Technische Universität Kaiserslautern-Landau (RPTU)",
-      code: "D KAISERS01",
-      fields: ["Inżynieria chemiczna"],
-      fieldText: "Chemical engineering",
-      validUntil: "30.09.2029",
-      note: "",
-      isPartnerCountry: false
-    },
-    {
-      country: "Niemcy",
-      city: "Krefeld",
-      name: "Hochschule Niederrhein (Niederrhein University of Applied Sciences)",
-      code: "D KREFELD01",
-      fields: ["Inżynieria chemiczna"],
-      fieldText: "Chemical engineering",
-      validUntil: "30.09.2029",
-      note: "",
-      isPartnerCountry: false
-    },
-    {
-      country: "Niemcy",
-      city: "Lipsk",
-      name: "Universität Leipzig (University of Leipzig)",
-      code: "D LEIPZIG01",
-      fields: ["Chemia"],
-      fieldText: "Chemistry",
-      validUntil: "30.09.2029",
-      note: "",
-      isPartnerCountry: false
-    },
-    // GRECJA
-    {
-      country: "Grecja",
-      city: "Patras",
-      name: "Hellenic Open University",
-      code: "G PATRA05",
-      fields: ["Ochrona środowiska"],
-      fieldText: "Environmental science",
-      validUntil: "30.09.2029",
-      note: "",
-      isPartnerCountry: false
-    },
-    {
-      country: "Grecja",
-      city: "Patras (Rio)",
-      name: "University of Patras (Panepistimio Patron)",
-      code: "G PATRA01",
-      fields: ["Ochrona środowiska", "Chemia"],
-      fieldText: "Environmental science, Chemistry",
-      validUntil: "30.09.2029",
-      note: "",
-      isPartnerCountry: false
-    },
-    {
-      country: "Grecja",
-      city: "Wolos (Volos)",
-      name: "University of Thessaly (Panepistimio Thessalias)",
-      code: "G VOLOS01",
-      fields: ["Biotechnologia / Biochemia"],
-      fieldText: "Biochemistry",
-      validUntil: "30.09.2029",
-      note: "",
-      isPartnerCountry: false
-    },
-    // IZRAEL
-    {
-      country: "Izrael",
-      city: "Jerozolima",
-      name: "The Hebrew University of Jerusalem",
-      code: "n/a",
-      fields: ["Chemia"],
-      fieldText: "Chemistry",
-      validUntil: "30.09.2030",
-      note: "Kraj partnerski spoza UE (wyjazdy zależne od dostępnego finansowania KA171).",
-      isPartnerCountry: true
-    },
-    // WŁOCHY
-    {
-      country: "Włochy",
-      city: "Katania",
-      name: "Università degli Studi di Catania",
-      code: "I CATANIA01",
-      fields: ["Technologia żywności"],
-      fieldText: "Food technology and processing",
-      validUntil: "30.09.2029",
-      note: "",
-      isPartnerCountry: false
-    },
-    {
-      country: "Włochy",
-      city: "Florencja",
-      name: "Università degli Studi di Firenze (University of Florence)",
-      code: "I FIRENZE01",
-      fields: ["Chemia"],
-      fieldText: "Chemistry",
-      validUntil: "30.09.2029",
-      note: "",
-      isPartnerCountry: false
-    },
-    {
-      country: "Włochy",
-      city: "Foggia",
-      name: "Università degli Studi di Foggia",
-      code: "I FOGGIA03",
-      fields: ["Inżynieria chemiczna"],
-      fieldText: "Chemical engineering",
-      validUntil: "30.09.2029",
-      note: "",
-      isPartnerCountry: false
-    },
-    // LITWA
-    {
-      country: "Litwa",
-      city: "Wilno",
-      name: "Vilnius Gediminas Technical University (VILNIUS TECH)",
-      code: "LT VILNIUS02",
-      fields: ["Inżynieria chemiczna", "Ochrona środowiska"],
-      fieldText: "Chemical engineering, Environmental science",
-      validUntil: "30.09.2029",
-      note: "",
-      isPartnerCountry: false
-    },
-    // PORTUGALIA
-    {
-      country: "Portugalia",
-      city: "Bragança",
-      name: "Polytechnic Institute of Bragança (Instituto Politécnico de Bragança)",
-      code: "P BRAGANC01",
-      fields: ["Inżynieria chemiczna"],
-      fieldText: "Chemical engineering",
-      validUntil: "30.09.2029",
-      note: "",
-      isPartnerCountry: false
-    },
-    {
-      country: "Portugalia",
-      city: "Porto",
-      name: "Instituto Politécnico do Porto",
-      code: "P PORTO05",
-      fields: ["Inżynieria chemiczna"],
-      fieldText: "Chemical engineering",
-      validUntil: "30.09.2029",
-      note: "",
-      isPartnerCountry: false
-    },
-    // RUMUNIA
-    {
-      country: "Rumunia",
-      city: "Kluż-Napoka (Cluj-Napoca)",
-      name: "Babeș-Bolyai University (Universitatea Babeș-Bolyai)",
-      code: "RO CLUJNAP01",
-      fields: ["Chemia"],
-      fieldText: "Chemistry",
-      validUntil: "30.09.2029",
-      note: "",
-      isPartnerCountry: false
-    },
-    // HISZPANIA
-    {
-      country: "Hiszpania",
-      city: "Barcelona",
-      name: "Universitat de Barcelona",
-      code: "E BARCELO01",
-      fields: ["Chemia"],
-      fieldText: "Chemistry",
-      validUntil: "30.09.2028",
-      note: "",
-      isPartnerCountry: false
-    },
-    {
-      country: "Hiszpania",
-      city: "Barcelona",
-      name: "Universitat Politècnica de Catalunya (UPC)",
-      code: "E BARCELO03",
-      fields: ["Chemia"],
-      fieldText: "Chemistry",
-      validUntil: "30.09.2029",
-      note: "W wykazie centralnym wpisana omyłkowo pod nazwą portugalskiej uczelni – kod E BARCELO03 odpowiada UPC w Barcelonie.",
-      isPartnerCountry: false
-    },
-    {
-      country: "Hiszpania",
-      city: "Ciudad Real",
-      name: "Universidad de Castilla-La Mancha",
-      code: "E CIUDA-R01",
-      fields: ["Inżynieria chemiczna"],
-      fieldText: "Chemical engineering",
-      validUntil: "30.09.2029",
-      note: "",
-      isPartnerCountry: false
-    },
-    {
-      country: "Hiszpania",
-      city: "Grenada",
-      name: "Universidad de Granada",
-      code: "E GRANADA01",
-      fields: ["Chemia"],
-      fieldText: "Chemistry",
-      validUntil: "30.09.2029",
-      note: "",
-      isPartnerCountry: false
-    },
-    {
-      country: "Hiszpania",
-      city: "Huelva",
-      name: "Universidad de Huelva",
-      code: "E HUELVA01",
-      fields: ["Inżynieria chemiczna"],
-      fieldText: "Chemical engineering",
-      validUntil: "30.09.2029",
-      note: "",
-      isPartnerCountry: false
-    },
-    {
-      country: "Hiszpania",
-      city: "La Laguna (Teneryfa)",
-      name: "Universidad de La Laguna",
-      code: "E TENERIF01",
-      fields: ["Chemia"],
-      fieldText: "Chemistry",
-      validUntil: "30.09.2029",
-      note: "",
-      isPartnerCountry: false
-    },
-    {
-      country: "Hiszpania",
-      city: "Oviedo",
-      name: "Universidad de Oviedo",
-      code: "E OVIEDO01",
-      fields: ["Inżynieria chemiczna"],
-      fieldText: "Chemical engineering",
-      validUntil: "30.09.2029",
-      note: "",
-      isPartnerCountry: false
-    },
-    {
-      country: "Hiszpania",
-      city: "Palma (Majorka)",
-      name: "Universitat de les Illes Balears",
-      code: "E PALMA01",
-      fields: ["Chemia"],
-      fieldText: "Chemistry",
-      validUntil: "30.09.2029",
-      note: "",
-      isPartnerCountry: false
-    },
-    {
-      country: "Hiszpania",
-      city: "Santiago de Compostela",
-      name: "Universidad de Santiago de Compostela",
-      code: "E SANTIAG01",
-      fields: ["Inżynieria chemiczna"],
-      fieldText: "Chemical engineering",
-      validUntil: "30.09.2029",
-      note: "",
-      isPartnerCountry: false
-    },
-    {
-      country: "Hiszpania",
-      city: "Walencja",
-      name: "Universitat Politècnica de València",
-      code: "E VALENCI02",
-      fields: ["Inżynieria chemiczna"],
-      fieldText: "Chemical engineering",
-      validUntil: "30.09.2029",
-      note: "",
-      isPartnerCountry: false
-    },
-    {
-      country: "Hiszpania",
-      city: "Walencja",
-      name: "Universitat de València",
-      code: "E VALENCI01",
-      fields: ["Chemia"],
-      fieldText: "Chemistry",
-      validUntil: "30.09.2029",
-      note: "",
-      isPartnerCountry: false
-    },
-    // SZWECJA
-    {
-      country: "Szwecja",
-      city: "Göteborg",
-      name: "Chalmers University of Technology (Chalmers Tekniska Högskola)",
-      code: "S GOTEBOR02",
-      fields: ["Inżynieria chemiczna", "Biotechnologia / Biochemia"],
-      fieldText: "Chemical engineering, Biotechnology",
-      validUntil: "30.09.2028",
-      note: "",
-      isPartnerCountry: false
-    },
-    // HOLANDIA
-    {
-      country: "Holandia",
-      city: "Wageningen",
-      name: "Wageningen University & Research",
-      code: "NL WAGENIN01",
-      fields: ["Ochrona środowiska"],
-      fieldText: "Earth and environmental sciences",
-      validUntil: "30.09.2029",
-      note: "",
-      isPartnerCountry: false
-    },
-    // TURCJA
-    {
-      country: "Turcja",
-      city: "Afyonkarahisar",
-      name: "Afyon Kocatepe Üniversitesi",
-      code: "TR AFYON01",
-      fields: ["Inżynieria chemiczna"],
-      fieldText: "Chemical engineering",
-      validUntil: "30.09.2029",
-      note: "",
-      isPartnerCountry: false
-    },
-    {
-      country: "Turcja",
-      city: "Eskişehir",
-      name: "Eskişehir Osmangazi Üniversitesi",
-      code: "TR ESKISEH02",
-      fields: ["Chemia"],
-      fieldText: "Chemistry",
-      validUntil: "30.09.2029",
-      note: "",
-      isPartnerCountry: false
-    },
-    {
-      country: "Turcja",
-      city: "Izmir (Urla)",
-      name: "İzmir Institute of Technology (İzmir Yüksek Teknoloji Enstitüsü)",
-      code: "TR IZMIR03",
-      fields: ["Ochrona środowiska", "Chemia"],
-      fieldText: "Environmental science, Chemistry",
-      validUntil: "30.09.2029",
-      note: "",
-      isPartnerCountry: false
-    },
-    // UKRAINA
-    {
-      country: "Ukraina",
-      city: "Łuck",
-      name: "Lesya Ukrainka Volyn National University",
-      code: "n/a",
-      fields: ["Chemia"],
-      fieldText: "Chemistry",
-      validUntil: "30.09.2030",
-      note: "Kraj partnerski spoza UE (wyjazdy zależne od dostępnego finansowania KA171).",
-      isPartnerCountry: true
-    },
-    {
-      country: "Ukraina",
-      city: "Lwów",
-      name: "Ivan Franko National University of Lviv",
-      code: "n/a",
-      fields: ["Inżynieria chemiczna"],
-      fieldText: "Chemical engineering",
-      validUntil: "30.09.2030",
-      note: "Kraj partnerski spoza UE (wyjazdy zależne od dostępnego finansowania KA171).",
-      isPartnerCountry: true
+    en: {
+      navCalc: "1. Eligibility Calculator",
+      navUnis: "2. Faculty Agreements List",
+      badge: "Gdańsk University of Technology",
+      title: "Erasmus+ Partner Universities",
+      subtitle: "Faculty of Chemistry • Active bilateral agreements (as of 19.10.2026)",
+      banner: "<strong>Tip:</strong> Filter the list by country or study field. Click <strong>“Select →”</strong> next to your chosen university to automatically pre-fill its name in the eligibility calculator. Always verify the course catalogue (<em>Incoming Students</em>) and language requirements on the host university's website before applying.",
+      filterSearchLabel: "Search (university, city, code)",
+      searchPlaceholder: "e.g. Barcelona, Chalmers, E GRANADA01...",
+      filterCountryLabel: "Country",
+      allCountries: "All countries",
+      filterFieldLabel: "Agreement field",
+      allFields: "All fields",
+      resetBtn: "Reset filters",
+      colCountry: "Country & City",
+      colUni: "Partner University",
+      colField: "Agreement Field",
+      colCode: "Code / Valid until",
+      colAction: "Application",
+      selectBtn: "Select →",
+      partnerBadge: "Partner Country (non-EU)",
+      emptyState: "No universities match the selected criteria. Try adjusting your filters.",
+      footerText: "Faculty of Chemistry, Gdańsk University of Technology • Erasmus+ Programme (no personal data collected)"
     }
+  };
+
+  const fieldsMap = [
+    { id: "Chemia", pl: "Chemia (Chemistry)", en: "Chemistry" },
+    { id: "Inżynieria chemiczna", pl: "Inżynieria chemiczna (Chemical engineering)", en: "Chemical engineering" },
+    { id: "Biotechnologia / Biochemia", pl: "Biotechnologia / Biochemia", en: "Biotechnology / Biochemistry" },
+    { id: "Ochrona środowiska", pl: "Ochrona środowiska (Environmental science)", en: "Environmental science" },
+    { id: "Technologia żywności", pl: "Technologia żywności (Food technology)", en: "Food technology" }
+  ];
+
+  const universities = [
+    { countryPL: "Bułgaria", countryEN: "Bulgaria", city: "Sofia", name: "Sofia University \"St. Kliment Ohridski\"", code: "BG SOFIA06", fields: ["Inżynieria chemiczna"], fieldText: "Chemical engineering", validUntil: "30.09.2029", notePL: "", noteEN: "", isPartnerCountry: false },
+    { countryPL: "Finlandia", countryEN: "Finland", city: "Turku", name: "Turku University of Applied Sciences (Turun Ammattikorkeakoulu)", code: "SF TURKU05", fields: ["Inżynieria chemiczna"], fieldText: "Chemical engineering", validUntil: "30.09.2028", notePL: "", noteEN: "", isPartnerCountry: false },
+    { countryPL: "Francja", countryEN: "France", city: "Beauvais", name: "UniLaSalle Institut Polytechnique", code: "F BEAUVAI02", fields: ["Ochrona środowiska", "Inżynieria chemiczna"], fieldText: "Environmental science, engineering", validUntil: "30.09.2029", notePL: "", noteEN: "", isPartnerCountry: false },
+    { countryPL: "Francja", countryEN: "France", city: "Grenoble", name: "Université Grenoble Alpes", code: "F GRENOBL55", fields: ["Inżynieria chemiczna", "Chemia"], fieldText: "Chemical engineering, Chemistry", validUntil: "30.09.2029", notePL: "", noteEN: "", isPartnerCountry: false },
+    { countryPL: "Francja", countryEN: "France", city: "Paryż / Dijon", name: "L'Institut Agro (The Dijon Agro Institute)", code: "F PARIS487", fields: ["Inżynieria chemiczna"], fieldText: "Chemical engineering", validUntil: "30.09.2029", notePL: "", noteEN: "", isPartnerCountry: false },
+    { countryPL: "Francja", countryEN: "France", city: "Tuluza", name: "Institut National Polytechnique de Toulouse (Toulouse INP)", code: "F TOULOUS28", fields: ["Inżynieria chemiczna"], fieldText: "Chemical engineering", validUntil: "30.09.2028", notePL: "", noteEN: "", isPartnerCountry: false },
+    { countryPL: "Niemcy", countryEN: "Germany", city: "Hamburg", name: "Universität Hamburg", code: "D HAMBURG01", fields: ["Inżynieria chemiczna"], fieldText: "Chemical engineering", validUntil: "30.09.2029", notePL: "", noteEN: "", isPartnerCountry: false },
+    { countryPL: "Niemcy", countryEN: "Germany", city: "Berlin", name: "Berliner Hochschule für Technik (BHT)", code: "D BERLIN04", fields: ["Chemia"], fieldText: "Chemistry", validUntil: "30.09.2029", notePL: "", noteEN: "", isPartnerCountry: false },
+    { countryPL: "Niemcy", countryEN: "Germany", city: "Duisburg / Essen", name: "Universität Duisburg-Essen", code: "D ESSEN04", fields: ["Inżynieria chemiczna"], fieldText: "Chemical engineering", validUntil: "30.09.2029", notePL: "", noteEN: "", isPartnerCountry: false },
+    { countryPL: "Niemcy", countryEN: "Germany", city: "Esslingen", name: "Hochschule Esslingen", code: "D ESSLING03", fields: ["Chemia", "Inżynieria chemiczna"], fieldText: "Chemistry, Chemical engineering (3 umowy / agreements)", validUntil: "30.09.2029", notePL: "", noteEN: "", isPartnerCountry: false },
+    { countryPL: "Niemcy", countryEN: "Germany", city: "Kaiserslautern", name: "Rheinland-Pfälzische Technische Universität Kaiserslautern-Landau (RPTU)", code: "D KAISERS01", fields: ["Inżynieria chemiczna"], fieldText: "Chemical engineering", validUntil: "30.09.2029", notePL: "", noteEN: "", isPartnerCountry: false },
+    { countryPL: "Niemcy", countryEN: "Germany", city: "Krefeld", name: "Hochschule Niederrhein (Niederrhein University of Applied Sciences)", code: "D KREFELD01", fields: ["Inżynieria chemiczna"], fieldText: "Chemical engineering", validUntil: "30.09.2029", notePL: "", noteEN: "", isPartnerCountry: false },
+    { countryPL: "Niemcy", countryEN: "Germany", city: "Lipsk", name: "Universität Leipzig (University of Leipzig)", code: "D LEIPZIG01", fields: ["Chemia"], fieldText: "Chemistry", validUntil: "30.09.2029", notePL: "", noteEN: "", isPartnerCountry: false },
+    { countryPL: "Grecja", countryEN: "Greece", city: "Patras", name: "Hellenic Open University", code: "G PATRA05", fields: ["Ochrona środowiska"], fieldText: "Environmental science", validUntil: "30.09.2029", notePL: "", noteEN: "", isPartnerCountry: false },
+    { countryPL: "Grecja", countryEN: "Greece", city: "Patras (Rio)", name: "University of Patras (Panepistimio Patron)", code: "G PATRA01", fields: ["Ochrona środowiska", "Chemia"], fieldText: "Environmental science, Chemistry", validUntil: "30.09.2029", notePL: "", noteEN: "", isPartnerCountry: false },
+    { countryPL: "Grecja", countryEN: "Greece", city: "Wolos (Volos)", name: "University of Thessaly (Panepistimio Thessalias)", code: "G VOLOS01", fields: ["Biotechnologia / Biochemia"], fieldText: "Biochemistry", validUntil: "30.09.2029", notePL: "", noteEN: "", isPartnerCountry: false },
+    { countryPL: "Izrael", countryEN: "Israel", city: "Jerozolima", name: "The Hebrew University of Jerusalem", code: "n/a", fields: ["Chemia"], fieldText: "Chemistry", validUntil: "30.09.2030", notePL: "Kraj partnerski spoza UE (wyjazdy zależne od dostępnego finansowania KA171).", noteEN: "Non-EU partner country (subject to available KA171 funding).", isPartnerCountry: true },
+    { countryPL: "Włochy", countryEN: "Italy", city: "Katania", name: "Università degli Studi di Catania", code: "I CATANIA01", fields: ["Technologia żywności"], fieldText: "Food technology and processing", validUntil: "30.09.2029", notePL: "", noteEN: "", isPartnerCountry: false },
+    { countryPL: "Włochy", countryEN: "Italy", city: "Florencja", name: "Università degli Studi di Firenze (University of Florence)", code: "I FIRENZE01", fields: ["Chemia"], fieldText: "Chemistry", validUntil: "30.09.2029", notePL: "", noteEN: "", isPartnerCountry: false },
+    { countryPL: "Włochy", countryEN: "Italy", city: "Foggia", name: "Università degli Studi di Foggia", code: "I FOGGIA03", fields: ["Inżynieria chemiczna"], fieldText: "Chemical engineering", validUntil: "30.09.2029", notePL: "", noteEN: "", isPartnerCountry: false },
+    { countryPL: "Litwa", countryEN: "Lithuania", city: "Wilno", name: "Vilnius Gediminas Technical University (VILNIUS TECH)", code: "LT VILNIUS02", fields: ["Inżynieria chemiczna", "Ochrona środowiska"], fieldText: "Chemical engineering, Environmental science", validUntil: "30.09.2029", notePL: "", noteEN: "", isPartnerCountry: false },
+    { countryPL: "Portugalia", countryEN: "Portugal", city: "Bragança", name: "Polytechnic Institute of Bragança (Instituto Politécnico de Bragança)", code: "P BRAGANC01", fields: ["Inżynieria chemiczna"], fieldText: "Chemical engineering", validUntil: "30.09.2029", notePL: "", noteEN: "", isPartnerCountry: false },
+    { countryPL: "Portugalia", countryEN: "Portugal", city: "Porto", name: "Instituto Politécnico do Porto", code: "P PORTO05", fields: ["Inżynieria chemiczna"], fieldText: "Chemical engineering", validUntil: "30.09.2029", notePL: "", noteEN: "", isPartnerCountry: false },
+    { countryPL: "Rumunia", countryEN: "Romania", city: "Kluż-Napoka (Cluj-Napoca)", name: "Babeș-Bolyai University (Universitatea Babeș-Bolyai)", code: "RO CLUJNAP01", fields: ["Chemia"], fieldText: "Chemistry", validUntil: "30.09.2029", notePL: "", noteEN: "", isPartnerCountry: false },
+    { countryPL: "Hiszpania", countryEN: "Spain", city: "Barcelona", name: "Universitat de Barcelona", code: "E BARCELO01", fields: ["Chemia"], fieldText: "Chemistry", validUntil: "30.09.2028", notePL: "", noteEN: "", isPartnerCountry: false },
+    { countryPL: "Hiszpania", countryEN: "Spain", city: "Barcelona", name: "Universitat Politècnica de Catalunya (UPC)", code: "E BARCELO03", fields: ["Chemia"], fieldText: "Chemistry", validUntil: "30.09.2029", notePL: "Kod E BARCELO03 odpowiada UPC w Barcelonie (w centralnym wykazie PG omyłkowo wpisana nazwa uczelni z Portugalii).", noteEN: "Code E BARCELO03 corresponds to UPC Barcelona (listed under an incorrect institution name in the central registry).", isPartnerCountry: false },
+    { countryPL: "Hiszpania", countryEN: "Spain", city: "Ciudad Real", name: "Universidad de Castilla-La Mancha", code: "E CIUDA-R01", fields: ["Inżynieria chemiczna"], fieldText: "Chemical engineering", validUntil: "30.09.2029", notePL: "", noteEN: "", isPartnerCountry: false },
+    { countryPL: "Hiszpania", countryEN: "Spain", city: "Grenada", name: "Universidad de Granada", code: "E GRANADA01", fields: ["Chemia"], fieldText: "Chemistry", validUntil: "30.09.2029", notePL: "", noteEN: "", isPartnerCountry: false },
+    { countryPL: "Hiszpania", countryEN: "Spain", city: "Huelva", name: "Universidad de Huelva", code: "E HUELVA01", fields: ["Inżynieria chemiczna"], fieldText: "Chemical engineering", validUntil: "30.09.2029", notePL: "", noteEN: "", isPartnerCountry: false },
+    { countryPL: "Hiszpania", countryEN: "Spain", city: "La Laguna (Teneryfa)", name: "Universidad de La Laguna", code: "E TENERIF01", fields: ["Chemia"], fieldText: "Chemistry", validUntil: "30.09.2029", notePL: "", noteEN: "", isPartnerCountry: false },
+    { countryPL: "Hiszpania", countryEN: "Spain", city: "Oviedo", name: "Universidad de Oviedo", code: "E OVIEDO01", fields: ["Inżynieria chemiczna"], fieldText: "Chemical engineering", validUntil: "30.09.2029", notePL: "", noteEN: "", isPartnerCountry: false },
+    { countryPL: "Hiszpania", countryEN: "Spain", city: "Palma (Majorka)", name: "Universitat de les Illes Balears", code: "E PALMA01", fields: ["Chemia"], fieldText: "Chemistry", validUntil: "30.09.2029", notePL: "", noteEN: "", isPartnerCountry: false },
+    { countryPL: "Hiszpania", countryEN: "Spain", city: "Santiago de Compostela", name: "Universidad de Santiago de Compostela", code: "E SANTIAG01", fields: ["Inżynieria chemiczna"], fieldText: "Chemical engineering", validUntil: "30.09.2029", notePL: "", noteEN: "", isPartnerCountry: false },
+    { countryPL: "Hiszpania", countryEN: "Spain", city: "Walencja", name: "Universitat Politècnica de València", code: "E VALENCI02", fields: ["Inżynieria chemiczna"], fieldText: "Chemical engineering", validUntil: "30.09.2029", notePL: "", noteEN: "", isPartnerCountry: false },
+    { countryPL: "Hiszpania", countryEN: "Spain", city: "Walencja", name: "Universitat de València", code: "E VALENCI01", fields: ["Chemia"], fieldText: "Chemistry", validUntil: "30.09.2029", notePL: "", noteEN: "", isPartnerCountry: false },
+    { countryPL: "Szwecja", countryEN: "Sweden", city: "Göteborg", name: "Chalmers University of Technology (Chalmers Tekniska Högskola)", code: "S GOTEBOR02", fields: ["Inżynieria chemiczna", "Biotechnologia / Biochemia"], fieldText: "Chemical engineering, Biotechnology", validUntil: "30.09.2028", notePL: "", noteEN: "", isPartnerCountry: false },
+    { countryPL: "Holandia", countryEN: "Netherlands", city: "Wageningen", name: "Wageningen University & Research", code: "NL WAGENIN01", fields: ["Ochrona środowiska"], fieldText: "Earth and environmental sciences", validUntil: "30.09.2029", notePL: "", noteEN: "", isPartnerCountry: false },
+    { countryPL: "Turcja", countryEN: "Turkey", city: "Afyonkarahisar", name: "Afyon Kocatepe Üniversitesi", code: "TR AFYON01", fields: ["Inżynieria chemiczna"], fieldText: "Chemical engineering", validUntil: "30.09.2029", notePL: "", noteEN: "", isPartnerCountry: false },
+    { countryPL: "Turcja", countryEN: "Turkey", city: "Eskişehir", name: "Eskişehir Osmangazi Üniversitesi", code: "TR ESKISEH02", fields: ["Chemia"], fieldText: "Chemistry", validUntil: "30.09.2029", notePL: "", noteEN: "", isPartnerCountry: false },
+    { countryPL: "Turcja", countryEN: "Turkey", city: "Izmir (Urla)", name: "İzmir Institute of Technology (İzmir Yüksek Teknoloji Enstitüsü)", code: "TR IZMIR03", fields: ["Ochrona środowiska", "Chemia"], fieldText: "Environmental science, Chemistry", validUntil: "30.09.2029", notePL: "", noteEN: "", isPartnerCountry: false },
+    { countryPL: "Ukraina", countryEN: "Ukraine", city: "Łuck", name: "Lesya Ukrainka Volyn National University", code: "n/a", fields: ["Chemia"], fieldText: "Chemistry", validUntil: "30.09.2030", notePL: "Kraj partnerski spoza UE (wyjazdy zależne od dostępnego finansowania KA171).", noteEN: "Non-EU partner country (subject to available KA171 funding).", isPartnerCountry: true },
+    { countryPL: "Ukraina", countryEN: "Ukraine", city: "Lwów", name: "Ivan Franko National University of Lviv", code: "n/a", fields: ["Inżynieria chemiczna"], fieldText: "Chemical engineering", validUntil: "30.09.2030", notePL: "Kraj partnerski spoza UE (wyjazdy zależne od dostępnego finansowania KA171).", noteEN: "Non-EU partner country (subject to available KA171 funding).", isPartnerCountry: true }
   ];
 
   const searchInput = document.getElementById("searchInput");
@@ -781,32 +522,54 @@
   const emptyState = document.getElementById("emptyState");
   const resetBtn = document.getElementById("resetBtn");
 
-  function populateCountries() {
-    const countries = [...new Set(universities.map(u => u.country))].sort((a, b) => a.localeCompare(b, 'pl'));
-    countryFilter.innerHTML = `<option value="">Wszystkie kraje (${countries.length})</option>`;
-    countries.forEach(country => {
-      const option = document.createElement("option");
-      option.value = country;
-      option.textContent = country;
-      countryFilter.appendChild(option);
+  function populateFilters() {
+    const prevCountry = countryFilter.value;
+    const prevField = fieldFilter.value;
+    const isEn = (aktualnyJezyk === 'en');
+
+    // Kraje
+    const countries = [...new Set(universities.map(u => isEn ? u.countryEN : u.countryPL))]
+      .sort((a, b) => a.localeCompare(b, isEn ? 'en' : 'pl'));
+    countryFilter.innerHTML = `<option value="">${t[aktualnyJezyk].allCountries} (${countries.length})</option>`;
+    countries.forEach(c => {
+      const opt = document.createElement("option");
+      opt.value = c;
+      opt.textContent = c;
+      countryFilter.appendChild(opt);
     });
+    if (countries.includes(prevCountry)) countryFilter.value = prevCountry;
+
+    // Obszary
+    fieldFilter.innerHTML = `<option value="">${t[aktualnyJezyk].allFields}</option>`;
+    fieldsMap.forEach(f => {
+      const opt = document.createElement("option");
+      opt.value = f.id;
+      opt.textContent = isEn ? f.en : f.pl;
+      fieldFilter.appendChild(opt);
+    });
+    fieldFilter.value = prevField;
   }
 
   function renderTable() {
+    const isEn = (aktualnyJezyk === 'en');
     const query = searchInput.value.toLowerCase().trim();
     const selectedCountry = countryFilter.value;
     const selectedField = fieldFilter.value;
 
     const filtered = universities.filter(u => {
-      const matchesCountry = !selectedCountry || u.country === selectedCountry;
+      const countryName = isEn ? u.countryEN : u.countryPL;
+      const noteText = isEn ? u.noteEN : u.notePL;
+
+      const matchesCountry = !selectedCountry || countryName === selectedCountry;
       const matchesField = !selectedField || u.fields.includes(selectedField);
       const matchesQuery = !query ||
         u.name.toLowerCase().includes(query) ||
         u.city.toLowerCase().includes(query) ||
-        u.country.toLowerCase().includes(query) ||
+        u.countryPL.toLowerCase().includes(query) ||
+        u.countryEN.toLowerCase().includes(query) ||
         u.code.toLowerCase().includes(query) ||
         u.fieldText.toLowerCase().includes(query) ||
-        u.note.toLowerCase().includes(query);
+        noteText.toLowerCase().includes(query);
 
       return matchesCountry && matchesField && matchesQuery;
     });
@@ -818,43 +581,12 @@
     } else {
       emptyState.style.display = "none";
       filtered.forEach(u => {
-        const row = document.createElement("tr");
-        const fieldBadges = u.fields.map(f => `<span class="badge">${f}</span>`).join("");
-        const partnerBadge = u.isPartnerCountry ? `<span class="badge badge-partner">Kraj partnerski (poza UE)</span>` : "";
-        const noteHtml = u.note ? `<p class="uni-note">${u.note}</p>` : "";
+        const countryName = isEn ? u.countryEN : u.countryPL;
+        const noteText = isEn ? u.noteEN : u.notePL;
+        const fieldBadges = u.fields.map(fId => {
+          const fObj = fieldsMap.find(x => x.id === fId);
+          const label = fObj ? (isEn ? fObj.en.split(' (')[0] : fObj.pl.split(' (')[0]) : fId;
+          return `<span class="tag">${label}</span>`;
+        }).join("");
 
-        row.innerHTML = `
-          <td><strong>${u.country}</strong><br><span style="color: var(--muted);">${u.city}</span></td>
-          <td>
-            <span class="uni-name">${u.name}</span>
-            ${partnerBadge}
-            ${noteHtml}
-          </td>
-          <td>${fieldBadges}<div style="font-size: 0.8rem; color: var(--muted); margin-top: 2px;">${u.fieldText}</div></td>
-          <td><span class="uni-code">${u.code}</span></td>
-          <td style="white-space: nowrap;">${u.validUntil}</td>
-        `;
-        tableBody.appendChild(row);
-      });
-    }
-
-    resultsCount.textContent = `Znaleziono: ${filtered.length} z ${universities.length} uczelni`;
-  }
-
-  searchInput.addEventListener("input", renderTable);
-  countryFilter.addEventListener("change", renderTable);
-  fieldFilter.addEventListener("change", renderTable);
-
-  resetBtn.addEventListener("click", () => {
-    searchInput.value = "";
-    countryFilter.value = "";
-    fieldFilter.value = "";
-    renderTable();
-  });
-
-  populateCountries();
-  renderTable();
-</script>
-
-</body>
-</html>
+        const partnerBadge = u.isPartnerCountry ? `<span class="tag tag-partner">${t[aktualnyJezyk].partnerBadge}</span>
