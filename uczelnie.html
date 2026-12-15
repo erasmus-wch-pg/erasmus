@@ -46,7 +46,6 @@
       max-width: 960px;
     }
 
-    /* Górny pasek: Nawigacja między narzędziami + przełącznik języka */
     .top-bar {
       display: flex;
       justify-content: space-between;
@@ -337,7 +336,6 @@
 <body>
 
 <div class="container">
-  <!-- Pasek nawigacji + Przełącznik języka -->
   <div class="top-bar">
     <nav class="nav-tabs">
       <a href="index.html" class="nav-tab" id="nav-calc" data-i18n="navCalc">1. Kalkulator kwalifikacji</a>
@@ -357,33 +355,35 @@
   </header>
 
   <div class="info-banner" data-i18n="banner">
-    <strong>Wskazówka:</strong> Przefiltruj listę według kraju lub dyscypliny. Kliknij <strong>„Wybierz do zgłoszenia”</strong> przy wybranej uczelni, aby automatycznie przenieść jej nazwę do formularza kwalifikacyjnego. Przed złożeniem dokumentów zawsze zweryfikuj ofertę przedmiotów (<em>Incoming Students</em>) i wymogi językowe na stronie wybranej uczelni.
+    <strong>Wskazówka:</strong> Przefiltruj listę według kraju lub dyscypliny. Kliknij <strong>„Wybierz →”</strong> przy wybranej uczelni, aby automatycznie przenieść jej nazwę do formularza kwalifikacyjnego. Przed złożeniem dokumentów zawsze zweryfikuj ofertę przedmiotów (<em>Incoming Students</em>) i wymogi językowe na stronie wybranej uczelni.
   </div>
 
-  <!-- Filtry -->
   <section class="filters-card">
     <div class="filter-group">
       <label for="searchInput" data-i18n="filterSearchLabel">Szukaj (uczelnia, miasto, kod)</label>
-      <input type="text" id="searchInput" class="form-control" placeholder="np. Barcelona, Chalmers, E GRANADA01...">
+      <input type="text" id="searchInput" class="form-control" placeholder="np. Barcelona, Chalmers, E GRANADA01..." oninput="renderTable()">
     </div>
 
     <div class="filter-group">
       <label for="countryFilter" data-i18n="filterCountryLabel">Kraj</label>
-      <select id="countryFilter" class="form-control"></select>
+      <select id="countryFilter" class="form-control" onchange="renderTable()">
+        <option value="">Wszystkie kraje</option>
+      </select>
     </div>
 
     <div class="filter-group">
       <label for="fieldFilter" data-i18n="filterFieldLabel">Obszar umowy</label>
-      <select id="fieldFilter" class="form-control"></select>
+      <select id="fieldFilter" class="form-control" onchange="renderTable()">
+        <option value="">Wszystkie obszary</option>
+      </select>
     </div>
   </section>
 
   <div class="results-bar">
-    <span id="resultsCount"></span>
-    <button type="button" class="reset-btn" id="resetBtn" data-i18n="resetBtn">Wyczyść filtry</button>
+    <span id="resultsCount">Ładowanie listy uczelni...</span>
+    <button type="button" class="reset-btn" id="resetBtn" onclick="resetFilters()" data-i18n="resetBtn">Wyczyść filtry</button>
   </div>
 
-  <!-- Tabela uczelni -->
   <div class="table-card">
     <table>
       <thead>
@@ -408,16 +408,16 @@
 </div>
 
 <script>
-  let aktualnyJezyk = 'pl';
+  var aktualnyJezyk = 'pl';
 
-  const t = {
+  var t = {
     pl: {
       navCalc: "1. Kalkulator kwalifikacji",
       navUnis: "2. Baza uczelni WCh",
       badge: "Politechnika Gdańska",
       title: "Uczelnie Partnerskie Erasmus+",
       subtitle: "Wydział Chemiczny • Wykaz aktywnych umów bilateralnych (stan na 19.10.2026)",
-      banner: "<strong>Wskazówka:</strong> Przefiltruj listę według kraju lub dyscypliny. Kliknij <strong>„Wybierz do zgłoszenia”</strong> przy wybranej uczelni, aby automatycznie przenieść jej nazwę do formularza kwalifikacyjnego. Przed złożeniem dokumentów zawsze zweryfikuj ofertę przedmiotów (<em>Incoming Students</em>) i wymogi językowe na stronie wybranej uczelni.",
+      banner: "<strong>Wskazówka:</strong> Przefiltruj listę według kraju lub dyscypliny. Kliknij <strong>„Wybierz →”</strong> przy wybranej uczelni, aby automatycznie przenieść jej nazwę do formularza kwalifikacyjnego. Przed złożeniem dokumentów zawsze zweryfikuj ofertę przedmiotów (<em>Incoming Students</em>) i wymogi językowe na stronie wybranej uczelni.",
       filterSearchLabel: "Szukaj (uczelnia, miasto, kod)",
       searchPlaceholder: "np. Barcelona, Chalmers, E GRANADA01...",
       filterCountryLabel: "Kraj",
@@ -461,7 +461,7 @@
     }
   };
 
-  const fieldsMap = [
+  var fieldsMap = [
     { id: "Chemia", pl: "Chemia (Chemistry)", en: "Chemistry" },
     { id: "Inżynieria chemiczna", pl: "Inżynieria chemiczna (Chemical engineering)", en: "Chemical engineering" },
     { id: "Biotechnologia / Biochemia", pl: "Biotechnologia / Biochemia", en: "Biotechnology / Biochemistry" },
@@ -469,8 +469,8 @@
     { id: "Technologia żywności", pl: "Technologia żywności (Food technology)", en: "Food technology" }
   ];
 
-  const universities = [
-    { countryPL: "Bułgaria", countryEN: "Bulgaria", city: "Sofia", name: "Sofia University \"St. Kliment Ohridski\"", code: "BG SOFIA06", fields: ["Inżynieria chemiczna"], fieldText: "Chemical engineering", validUntil: "30.09.2029", notePL: "", noteEN: "", isPartnerCountry: false },
+  var universities = [
+    { countryPL: "Bułgaria", countryEN: "Bulgaria", city: "Sofia", name: 'Sofia University "St. Kliment Ohridski"', code: "BG SOFIA06", fields: ["Inżynieria chemiczna"], fieldText: "Chemical engineering", validUntil: "30.09.2029", notePL: "", noteEN: "", isPartnerCountry: false },
     { countryPL: "Finlandia", countryEN: "Finland", city: "Turku", name: "Turku University of Applied Sciences (Turun Ammattikorkeakoulu)", code: "SF TURKU05", fields: ["Inżynieria chemiczna"], fieldText: "Chemical engineering", validUntil: "30.09.2028", notePL: "", noteEN: "", isPartnerCountry: false },
     { countryPL: "Francja", countryEN: "France", city: "Beauvais", name: "UniLaSalle Institut Polytechnique", code: "F BEAUVAI02", fields: ["Ochrona środowiska", "Inżynieria chemiczna"], fieldText: "Environmental science, engineering", validUntil: "30.09.2029", notePL: "", noteEN: "", isPartnerCountry: false },
     { countryPL: "Francja", countryEN: "France", city: "Grenoble", name: "Université Grenoble Alpes", code: "F GRENOBL55", fields: ["Inżynieria chemiczna", "Chemia"], fieldText: "Chemical engineering, Chemistry", validUntil: "30.09.2029", notePL: "", noteEN: "", isPartnerCountry: false },
@@ -514,65 +514,75 @@
     { countryPL: "Ukraina", countryEN: "Ukraine", city: "Lwów", name: "Ivan Franko National University of Lviv", code: "n/a", fields: ["Inżynieria chemiczna"], fieldText: "Chemical engineering", validUntil: "30.09.2030", notePL: "Kraj partnerski spoza UE (wyjazdy zależne od dostępnego finansowania KA171).", noteEN: "Non-EU partner country (subject to available KA171 funding).", isPartnerCountry: true }
   ];
 
-  const searchInput = document.getElementById("searchInput");
-  const countryFilter = document.getElementById("countryFilter");
-  const fieldFilter = document.getElementById("fieldFilter");
-  const tableBody = document.getElementById("tableBody");
-  const resultsCount = document.getElementById("resultsCount");
-  const emptyState = document.getElementById("emptyState");
-  const resetBtn = document.getElementById("resetBtn");
-
   function populateFilters() {
-    const prevCountry = countryFilter.value;
-    const prevField = fieldFilter.value;
-    const isEn = (aktualnyJezyk === 'en');
+    var countryFilter = document.getElementById("countryFilter");
+    var fieldFilter = document.getElementById("fieldFilter");
+    var prevCountry = countryFilter.value;
+    var prevField = fieldFilter.value;
+    var isEn = (aktualnyJezyk === 'en');
 
-    // Kraje
-    const countries = [...new Set(universities.map(u => isEn ? u.countryEN : u.countryPL))]
-      .sort((a, b) => a.localeCompare(b, isEn ? 'en' : 'pl'));
-    countryFilter.innerHTML = `<option value="">${t[aktualnyJezyk].allCountries} (${countries.length})</option>`;
-    countries.forEach(c => {
-      const opt = document.createElement("option");
-      opt.value = c;
-      opt.textContent = c;
+    // Lista unikalnych krajów
+    var countrySet = {};
+    for (var i = 0; i < universities.length; i++) {
+      var cName = isEn ? universities[i].countryEN : universities[i].countryPL;
+      countrySet[cName] = true;
+    }
+    var countries = Object.keys(countrySet).sort(function(a, b) {
+      return a.localeCompare(b, isEn ? 'en' : 'pl');
+    });
+
+    countryFilter.innerHTML = '<option value="">' + t[aktualnyJezyk].allCountries + ' (' + countries.length + ')</option>';
+    for (var j = 0; j < countries.length; j++) {
+      var opt = document.createElement("option");
+      opt.value = countries[j];
+      opt.textContent = countries[j];
       countryFilter.appendChild(opt);
-    });
-    if (countries.includes(prevCountry)) countryFilter.value = prevCountry;
+    }
+    if (countrySet[prevCountry]) {
+      countryFilter.value = prevCountry;
+    }
 
-    // Obszary
-    fieldFilter.innerHTML = `<option value="">${t[aktualnyJezyk].allFields}</option>`;
-    fieldsMap.forEach(f => {
-      const opt = document.createElement("option");
-      opt.value = f.id;
-      opt.textContent = isEn ? f.en : f.pl;
-      fieldFilter.appendChild(opt);
-    });
+    // Lista obszarów
+    fieldFilter.innerHTML = '<option value="">' + t[aktualnyJezyk].allFields + '</option>';
+    for (var k = 0; k < fieldsMap.length; k++) {
+      var fOpt = document.createElement("option");
+      fOpt.value = fieldsMap[k].id;
+      fOpt.textContent = isEn ? fieldsMap[k].en : fieldsMap[k].pl;
+      fieldFilter.appendChild(fOpt);
+    }
     fieldFilter.value = prevField;
   }
 
   function renderTable() {
-    const isEn = (aktualnyJezyk === 'en');
-    const query = searchInput.value.toLowerCase().trim();
-    const selectedCountry = countryFilter.value;
-    const selectedField = fieldFilter.value;
+    var isEn = (aktualnyJezyk === 'en');
+    var query = document.getElementById("searchInput").value.toLowerCase().trim();
+    var selectedCountry = document.getElementById("countryFilter").value;
+    var selectedField = document.getElementById("fieldFilter").value;
+    var tableBody = document.getElementById("tableBody");
+    var emptyState = document.getElementById("emptyState");
+    var resultsCount = document.getElementById("resultsCount");
 
-    const filtered = universities.filter(u => {
-      const countryName = isEn ? u.countryEN : u.countryPL;
-      const noteText = isEn ? u.noteEN : u.notePL;
+    var filtered = [];
+    for (var i = 0; i < universities.length; i++) {
+      var u = universities[i];
+      var countryName = isEn ? u.countryEN : u.countryPL;
+      var noteText = isEn ? u.noteEN : u.notePL;
 
-      const matchesCountry = !selectedCountry || countryName === selectedCountry;
-      const matchesField = !selectedField || u.fields.includes(selectedField);
-      const matchesQuery = !query ||
-        u.name.toLowerCase().includes(query) ||
-        u.city.toLowerCase().includes(query) ||
-        u.countryPL.toLowerCase().includes(query) ||
-        u.countryEN.toLowerCase().includes(query) ||
-        u.code.toLowerCase().includes(query) ||
-        u.fieldText.toLowerCase().includes(query) ||
-        noteText.toLowerCase().includes(query);
+      var matchesCountry = !selectedCountry || countryName === selectedCountry;
+      var matchesField = !selectedField || u.fields.indexOf(selectedField) !== -1;
+      var matchesQuery = !query ||
+        u.name.toLowerCase().indexOf(query) !== -1 ||
+        u.city.toLowerCase().indexOf(query) !== -1 ||
+        u.countryPL.toLowerCase().indexOf(query) !== -1 ||
+        u.countryEN.toLowerCase().indexOf(query) !== -1 ||
+        u.code.toLowerCase().indexOf(query) !== -1 ||
+        u.fieldText.toLowerCase().indexOf(query) !== -1 ||
+        noteText.toLowerCase().indexOf(query) !== -1;
 
-      return matchesCountry && matchesField && matchesQuery;
-    });
+      if (matchesCountry && matchesField && matchesQuery) {
+        filtered.push(u);
+      }
+    }
 
     tableBody.innerHTML = "";
 
@@ -580,13 +590,85 @@
       emptyState.style.display = "block";
     } else {
       emptyState.style.display = "none";
-      filtered.forEach(u => {
-        const countryName = isEn ? u.countryEN : u.countryPL;
-        const noteText = isEn ? u.noteEN : u.notePL;
-        const fieldBadges = u.fields.map(fId => {
-          const fObj = fieldsMap.find(x => x.id === fId);
-          const label = fObj ? (isEn ? fObj.en.split(' (')[0] : fObj.pl.split(' (')[0]) : fId;
-          return `<span class="tag">${label}</span>`;
-        }).join("");
+      for (var j = 0; j < filtered.length; j++) {
+        var uni = filtered[j];
+        var cName = isEn ? uni.countryEN : uni.countryPL;
+        var nText = isEn ? uni.noteEN : uni.notePL;
 
-        const partnerBadge = u.isPartnerCountry ? `<span class="tag tag-partner">${t[aktualnyJezyk].partnerBadge}</span>
+        var fieldBadges = "";
+        for (var f = 0; f < uni.fields.length; f++) {
+          var fId = uni.fields[f];
+          var label = fId;
+          for (var m = 0; m < fieldsMap.length; m++) {
+            if (fieldsMap[m].id === fId) {
+              label = isEn ? fieldsMap[m].en.split(' (')[0] : fieldsMap[m].pl.split(' (')[0];
+              break;
+            }
+          }
+          fieldBadges += '<span class="tag">' + label + '</span>';
+        }
+
+        var partnerBadge = uni.isPartnerCountry ? '<span class="tag tag-partner">' + t[aktualnyJezyk].partnerBadge + '</span>' : '';
+        var noteHtml = nText ? '<div class="uni-note">' + nText + '</div>' : '';
+        var uniParam = encodeURIComponent(uni.name + ' (' + cName + ')');
+        var selectUrl = 'index.html?uni=' + uniParam + '&lang=' + aktualnyJezyk;
+
+        var row = document.createElement("tr");
+        row.innerHTML =
+          '<td><strong>' + cName + '</strong><br><span style="color: var(--text-muted); font-size: 12.5px;">' + uni.city + '</span></td>' +
+          '<td><span class="uni-name">' + uni.name + '</span>' + partnerBadge + noteHtml + '</td>' +
+          '<td>' + fieldBadges + '<div style="font-size: 11.5px; color: var(--text-muted); margin-top: 2px;">' + uni.fieldText + '</div></td>' +
+          '<td><span class="uni-code">' + uni.code + '</span><div style="font-size: 11.5px; color: var(--text-muted); margin-top: 4px; white-space: nowrap;">do / until: ' + uni.validUntil + '</div></td>' +
+          '<td><a href="' + selectUrl + '" class="btn-select">' + t[aktualnyJezyk].selectBtn + '</a></td>';
+
+        tableBody.appendChild(row);
+      }
+    }
+
+    resultsCount.textContent = isEn
+      ? 'Showing ' + filtered.length + ' of ' + universities.length + ' universities'
+      : 'Znaleziono: ' + filtered.length + ' z ' + universities.length + ' uczelni';
+  }
+
+  function resetFilters() {
+    document.getElementById("searchInput").value = "";
+    document.getElementById("countryFilter").value = "";
+    document.getElementById("fieldFilter").value = "";
+    renderTable();
+  }
+
+  function ustawJezyk(lang) {
+    aktualnyJezyk = lang;
+    document.documentElement.lang = lang;
+
+    document.getElementById('btn-lang-pl').classList.toggle('active', lang === 'pl');
+    document.getElementById('btn-lang-en').classList.toggle('active', lang === 'en');
+
+    var elements = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < elements.length; i++) {
+      var key = elements[i].getAttribute('data-i18n');
+      if (t[lang][key]) {
+        elements[i].innerHTML = t[lang][key];
+      }
+    }
+
+    document.getElementById("searchInput").placeholder = t[lang].searchPlaceholder;
+    document.getElementById('nav-calc').href = 'index.html?lang=' + lang;
+
+    populateFilters();
+    renderTable();
+  }
+
+  // Natychmiastowa inicjalizacja po załadowaniu dokumentu
+  (function init() {
+    var langParam = 'pl';
+    try {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('lang') === 'en') langParam = 'en';
+    } catch (e) {}
+    ustawJezyk(langParam);
+  })();
+</script>
+
+</body>
+</html>
