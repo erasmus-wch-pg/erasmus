@@ -490,6 +490,7 @@
     <nav class="nav-tabs">
       <a href="index.html" class="nav-tab active" id="nav-calc" data-i18n="navCalc">1. Kalkulator kwalifikacji</a>
       <a href="uczelnie.html" class="nav-tab" id="nav-unis" data-i18n="navUnis">2. Baza uczelni WCh</a>
+      <a href="przewodnik.html" class="nav-tab" id="nav-guide" data-i18n="navGuide">3. Przewodnik i Q&A</a>
     </nav>
 
     <div class="lang-switcher">
@@ -763,6 +764,7 @@
     pl: {
       navCalc: "1. Kalkulator kwalifikacji",
       navUnis: "2. Baza uczelni WCh",
+      navGuide: "3. Przewodnik i Q&A",
       badge: "Politechnika Gdańska",
       title: "Kwalifikacja Erasmus+",
       subtitle: "Wydział Chemiczny • Weryfikacja formalna kandydata",
@@ -823,6 +825,7 @@
     en: {
       navCalc: "1. Eligibility Calculator",
       navUnis: "2. Faculty Agreements List",
+      navGuide: "3. Step-by-Step & Q&A",
       badge: "Gdańsk University of Technology",
       title: "Erasmus+ Eligibility Check",
       subtitle: "Faculty of Chemistry • Applicant's Self-Assessment",
@@ -892,6 +895,7 @@
     // Aktualizacja linków w pasku nawigacji, aby zachować wybrany język
     document.getElementById('nav-calc').href = `index.html?lang=${lang}`;
     document.getElementById('nav-unis').href = `uczelnie.html?lang=${lang}`;
+    document.getElementById('nav-guide').href = 'przewodnik.html?lang=' + lang;
 
     // Aktualizacja tekstów z atrybutem data-i18n
     document.querySelectorAll('[data-i18n]').forEach(el => {
