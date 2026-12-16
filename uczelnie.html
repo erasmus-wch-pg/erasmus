@@ -340,6 +340,7 @@
     <nav class="nav-tabs">
       <a href="index.html" class="nav-tab" id="nav-calc" data-i18n="navCalc">1. Kalkulator kwalifikacji</a>
       <a href="uczelnie.html" class="nav-tab active" id="nav-unis" data-i18n="navUnis">2. Baza uczelni WCh</a>
+      <a href="przewodnik.html" class="nav-tab" id="nav-guide" data-i18n="navGuide">3. Przewodnik i Q&A</a>
     </nav>
 
     <div class="lang-switcher">
@@ -414,6 +415,7 @@
     pl: {
       navCalc: "1. Kalkulator kwalifikacji",
       navUnis: "2. Baza uczelni WCh",
+      navGuide: "3. Przewodnik i Q&A",
       badge: "Politechnika Gdańska",
       title: "Uczelnie Partnerskie Erasmus+",
       subtitle: "Wydział Chemiczny • Wykaz aktywnych umów bilateralnych (stan na 19.10.2026)",
@@ -438,6 +440,7 @@
     en: {
       navCalc: "1. Eligibility Calculator",
       navUnis: "2. Faculty Agreements List",
+      navGuide: "3. Step-by-Step & Q&A",
       badge: "Gdańsk University of Technology",
       title: "Erasmus+ Partner Universities",
       subtitle: "Faculty of Chemistry • Active bilateral agreements (as of 19.10.2026)",
@@ -643,6 +646,7 @@
 
     document.getElementById('btn-lang-pl').classList.toggle('active', lang === 'pl');
     document.getElementById('btn-lang-en').classList.toggle('active', lang === 'en');
+    document.getElementById('nav-guide').href = 'przewodnik.html?lang=' + lang;
 
     var elements = document.querySelectorAll('[data-i18n]');
     for (var i = 0; i < elements.length; i++) {
