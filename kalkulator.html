@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Kwalifikacja Erasmus+ | Wydział Chemiczny PG</title>
+  <title>Kalkulator kwalifikacji Erasmus+ | Wydział Chemiczny PG</title>
   <style>
     :root {
       --primary: #003366;
@@ -30,7 +30,13 @@
       --radius: 14px;
     }
 
-    /* UJEDNOLICONA TYPOGRAFIA I NAWIGACJA DLA WSZYSTKICH STRON */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg);
@@ -41,6 +47,17 @@
       justify-content: center;
     }
 
+    .container {
+      width: 100%;
+      max-width: 960px;
+    }
+
+    .calc-inner {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* Ujednolicona nawigacja */
     .top-bar {
       display: flex;
       justify-content: space-between;
@@ -70,45 +87,6 @@
       white-space: nowrap;
     }
 
-    .nav-tab.active {
-      background: #fff;
-      color: var(--primary);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-    }
-
-    h1 {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--primary);
-      line-height: 1.3;
-      margin-bottom: 6px;
-    }
-
-    p.subtitle {
-      font-size: 13.5px;
-      color: var(--text-muted);
-    }
-    
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      margin: 0;
-      padding: 0;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 960px;
-    }
-
-    .nav-tabs {
-      display: inline-flex;
-      background: #e2e8f0;
-      border-radius: 12px;
-      padding: 4px;
-      gap: 4px;
-    }
-
     .nav-tab:hover {
       color: var(--primary);
     }
@@ -119,7 +97,6 @@
       box-shadow: 0 1px 3px rgba(0,0,0,0.1);
     }
 
-    /* Przełącznik języka */
     .lang-switcher {
       display: inline-flex;
       background: #e2e8f0;
@@ -165,6 +142,19 @@
       margin-bottom: 10px;
     }
 
+    h1 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    p.subtitle {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
     .contact-card {
       background: var(--info-bg);
       border: 1px solid var(--info-border);
@@ -192,6 +182,11 @@
       margin-bottom: 16px;
       box-shadow: 0 1px 3px rgba(0,0,0,0.04);
       border: 1px solid var(--border);
+    }
+
+    .card-highlight {
+      border: 2px solid var(--primary);
+      background: #fdfeff;
     }
 
     .card-title {
@@ -235,6 +230,12 @@
       grid-template-columns: 1fr 1fr;
     }
 
+    @media (max-width: 520px) {
+      .tiles-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .tile-label {
       position: relative;
       cursor: pointer;
@@ -260,6 +261,19 @@
       transition: all 0.15s ease;
     }
 
+    .tile-content-stack {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .tile-sub {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
     .tile-label input:checked + .tile-content {
       border-color: var(--primary);
       background-color: var(--primary-light);
@@ -267,7 +281,11 @@
       font-weight: 600;
     }
 
-    .tile-label input:checked + .tile-content::after {
+    .tile-label input:checked + .tile-content .tile-sub {
+      color: #1e40af;
+    }
+
+    .tile-label input:checked + .tile-content:not(.tile-content-stack)::after {
       content: "✓";
       font-size: 14px;
       font-weight: 800;
@@ -401,7 +419,6 @@
       word-break: break-word;
     }
 
-    /* Wyróżniony boks klauzuli informacyjnej i prywatności */
     .disclaimer-card {
       background: var(--disclaimer-bg);
       border: 1px solid var(--disclaimer-border);
@@ -501,11 +518,11 @@
 <body>
 
 <div class="container">
-  <!-- Pasek nawigacji + Przełącznik języka PL / EN -->
+  <!-- Pasek nawigacji (960px, stały na każdej zakładce) -->
   <div class="top-bar">
     <nav class="nav-tabs">
       <a href="index.html" class="nav-tab" id="nav-home" data-i18n="navHome">Start</a>
-      <a href="kalkulator.html" class="nav-tab active" id="nav-calc" data-i18n="navCalc">1. Kalkulator</a>
+      <a href="kalkulator.html" class="nav-tab active" id="nav-calc" data-i18n="navCalc">1. Kalkulator kwalifikacji</a>
       <a href="uczelnie.html" class="nav-tab" id="nav-unis" data-i18n="navUnis">2. Baza uczelni</a>
       <a href="przewodnik.html" class="nav-tab" id="nav-guide" data-i18n="navGuide">3. Przewodnik i Q&A</a>
     </nav>
@@ -516,8 +533,8 @@
     </div>
   </div>
 
-  <div style="max-width: 640px; margin: 0 auto;">
-  
+  <!-- Wewnętrzny kontener 640px wyłącznie dla treści kalkulatora -->
+  <div class="calc-inner">
     <header>
       <div class="badge" data-i18n="badge">Politechnika Gdańska</div>
       <h1 data-i18n="title">Kwalifikacja Erasmus+</h1>
@@ -529,14 +546,45 @@
       <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
       <div>
         <strong data-i18n="coordTitle">Koordynator Wydziałowy ds. Erasmus+ (WCh PG):</strong><br>
-        <span data-i18n="coordEmailLabel">Adres e-mail:</span> <span id="label-email" style="font-weight: 700;">joanna.grabowska@pg.edu.pl</span><br>
+        <span data-i18n="coordEmailLabel">Adres e-mail:</span> <span id="label-email" style="font-weight: 700;">joanna.grabowska@pg.edu.pl</span>
       </div>
     </div>
 
-    <!-- Pytanie 1: Umowa bilateralna -->
-    <div class="card">
+    <!-- PYTANIE 0: Wybór ścieżki mobilności -->
+    <div class="card card-highlight">
       <div class="card-title">
-        <span class="step-num">1</span>
+        <span class="step-num">★</span>
+        <span data-i18n="q0">Jaki rodzaj wyjazdu Erasmus+ planujesz?</span>
+      </div>
+      <div class="tiles-grid">
+        <label class="tile-label">
+          <input type="radio" name="typ_mobilnosci" value="studia" checked onchange="obliczWynik()">
+          <div class="tile-content tile-content-stack">
+            <span data-i18n="q0_opt1_title">Wyjazd na studia (długa mobilność)</span>
+            <span class="tile-sub" data-i18n="q0_opt1_sub">1 lub 2 semestry na uczelni partnerskiej z umowy WCh</span>
+          </div>
+        </label>
+        <label class="tile-label">
+          <input type="radio" name="typ_mobilnosci" value="praktyki" onchange="obliczWynik()">
+          <div class="tile-content tile-content-stack">
+            <span data-i18n="q0_opt2_title">Praktyki zagraniczne (powyżej 30 dni)</span>
+            <span class="tile-sub" data-i18n="q0_opt2_sub">Standardowo min. 2 miesiące w firmie, laboratorium lub instytucie</span>
+          </div>
+        </label>
+        <label class="tile-label">
+          <input type="radio" name="typ_mobilnosci" value="krotkie" onchange="obliczWynik()">
+          <div class="tile-content tile-content-stack">
+            <span data-i18n="q0_opt3_title">Krótka mobilność (5–30 dni + komponent wirtualny)</span>
+            <span class="tile-sub" data-i18n="q0_opt3_sub">BIP, szkoły letnie, krótkie praktyki łączone z częścią online</span>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <!-- ========== SEKCJA: STUDIA (DŁUGIE) ========== -->
+    <div class="card" id="card-studia-umowa">
+      <div class="card-title">
+        <span class="step-num" data-step="umowa">1</span>
         <span data-i18n="q1">Czy uczelnia partnerska ma podpisaną umowę z WCh PG?</span>
       </div>
       <div class="tiles-grid">
@@ -560,10 +608,9 @@
       <div id="info-umowa" class="inline-hint-box"></div>
     </div>
 
-    <!-- Pytanie 2: Termin planowanego wyjazdu -->
-    <div class="card">
+    <div class="card" id="card-studia-kiedy">
       <div class="card-title">
-        <span class="step-num">2</span>
+        <span class="step-num" data-step="kiedy">2</span>
         <span data-i18n="q2">Kiedy planujesz rozpocząć wyjazd?</span>
       </div>
       <div class="tiles-grid tiles-grid-2">
@@ -578,10 +625,9 @@
       </div>
     </div>
 
-    <!-- Pytanie 3: Okres pobytu -->
-    <div class="card">
+    <div class="card" id="card-studia-okres">
       <div class="card-title">
-        <span class="step-num">3</span>
+        <span class="step-num" data-step="okres">3</span>
         <span data-i18n="q3">Na jaki okres planujesz wyjazd?</span>
       </div>
       <div class="tiles-grid tiles-grid-2">
@@ -596,10 +642,93 @@
       </div>
     </div>
 
-    <!-- Pytanie 4: Etap studiów -->
-    <div class="card">
+    <!-- ========== SEKCJA: PRAKTYKI (>30 DNI) ========== -->
+    <div class="card" id="card-praktyki-miejsce" style="display: none;">
       <div class="card-title">
-        <span class="step-num">4</span>
+        <span class="step-num" data-step="p_miejsce">1</span>
+        <span data-i18n="qp1">Czy masz już wybraną firmę, laboratorium lub instytut przyjmujący?</span>
+      </div>
+      <span class="hint-text" data-i18n="qp1_hint">Na praktyki Erasmus+ nie jest wymagana wcześniejsza umowa bilateralna WCh PG.</span>
+      <div class="tiles-grid tiles-grid-2">
+        <label class="tile-label">
+          <input type="radio" name="prak_miejsce" value="tak" checked onchange="obliczWynik()">
+          <div class="tile-content" data-i18n="qp1_opt1">Tak, mam już miejsce</div>
+        </label>
+        <label class="tile-label">
+          <input type="radio" name="prak_miejsce" value="szukam" onchange="obliczWynik()">
+          <div class="tile-content" data-i18n="qp1_opt2">Nie, dopiero szukam</div>
+        </label>
+      </div>
+      <div id="info-prak-miejsce" class="inline-hint-box"></div>
+    </div>
+
+    <div class="card" id="card-praktyki-kiedy" style="display: none;">
+      <div class="card-title">
+        <span class="step-num" data-step="p_kiedy">2</span>
+        <span data-i18n="qp2">Kiedy planujesz realizować praktyki?</span>
+      </div>
+      <div class="tiles-grid">
+        <label class="tile-label">
+          <input type="radio" name="prak_kiedy" value="studia" checked onchange="obliczWynik()">
+          <div class="tile-content" data-i18n="qp2_opt1">W trakcie trwania semestru lub w wakacje</div>
+        </label>
+        <label class="tile-label">
+          <input type="radio" name="prak_kiedy" value="absolwent" onchange="obliczWynik()">
+          <div class="tile-content" data-i18n="qp2_opt2">Jako absolwent (do 12 miesięcy po obronie)</div>
+        </label>
+      </div>
+      <div id="info-prak-kiedy" class="inline-hint-box"></div>
+    </div>
+
+    <div class="card" id="card-praktyki-okres" style="display: none;">
+      <div class="card-title">
+        <span class="step-num" data-step="p_okres">3</span>
+        <span data-i18n="qp3">Planowany czas trwania praktyk (w miesiącach):</span>
+      </div>
+      <div class="tiles-grid tiles-grid-2">
+        <label class="tile-label">
+          <input type="radio" name="prak_okres" value="2" checked onchange="obliczWynik()">
+          <div class="tile-content" data-i18n="qp3_opt1">2 miesiące (minimum)</div>
+        </label>
+        <label class="tile-label">
+          <input type="radio" name="prak_okres" value="3" onchange="obliczWynik()">
+          <div class="tile-content" data-i18n="qp3_opt2">3 miesiące</div>
+        </label>
+        <label class="tile-label">
+          <input type="radio" name="prak_okres" value="4" onchange="obliczWynik()">
+          <div class="tile-content" data-i18n="qp3_opt3">4–5 miesięcy</div>
+        </label>
+        <label class="tile-label">
+          <input type="radio" name="prak_okres" value="6" onchange="obliczWynik()">
+          <div class="tile-content" data-i18n="qp3_opt4">6 miesięcy lub więcej</div>
+        </label>
+      </div>
+    </div>
+
+    <!-- ========== SEKCJA: KRÓTKIE MOBILNOŚCI (5–30 DNI + VIRTUAL) ========== -->
+    <div class="card" id="card-krotkie-program" style="display: none;">
+      <div class="card-title">
+        <span class="step-num" data-step="k_prog">1</span>
+        <span data-i18n="qk1">Czy wydarzenie (BIP, szkoła letnia, krótkie praktyki) ma już zatwierdzony program / zaproszenie?</span>
+      </div>
+      <span class="hint-text" data-i18n="qk1_hint">Krótka mobilność fizyczna (5–30 dni) musi być połączona z obowiązkowym komponentem wirtualnym (online).</span>
+      <div class="tiles-grid tiles-grid-2">
+        <label class="tile-label">
+          <input type="radio" name="krotkie_prog" value="tak" checked onchange="obliczWynik()">
+          <div class="tile-content" data-i18n="qk1_opt1">Tak, mam program / zaproszenie</div>
+        </label>
+        <label class="tile-label">
+          <input type="radio" name="krotkie_prog" value="nie" onchange="obliczWynik()">
+          <div class="tile-content" data-i18n="qk1_opt2">Nie, dopiero się rozglądam</div>
+        </label>
+      </div>
+      <div id="info-krotkie-prog" class="inline-hint-box"></div>
+    </div>
+
+    <!-- ========== PYTANIA WSPÓLNE (DLA WSZYSTKICH ŚCIEŻEK) ========== -->
+    <div class="card" id="card-etap">
+      <div class="card-title">
+        <span class="step-num" data-step="etap">4</span>
         <span data-i18n="q4">Aktualny etap i semestr studiów:</span>
       </div>
       <div class="tiles-grid">
@@ -623,10 +752,9 @@
       <div id="info-doktoranci" class="inline-hint-box"></div>
     </div>
 
-    <!-- Pytanie 5: Zaległości / Dług ECTS -->
-    <div class="card">
+    <div class="card" id="card-zaleglosci">
       <div class="card-title">
-        <span class="step-num">5</span>
+        <span class="step-num" data-step="zaleglosci">5</span>
         <span data-i18n="q5">Czy masz niezaliczony przedmiot / dług punktowy ECTS?</span>
       </div>
       <div class="tiles-grid tiles-grid-2">
@@ -641,10 +769,9 @@
       </div>
     </div>
 
-    <!-- Pytanie 6: Kapitał mobilności -->
-    <div class="card">
+    <div class="card" id="card-kapital">
       <div class="card-title">
-        <span class="step-num">6</span>
+        <span class="step-num" data-step="kapital">6</span>
         <span data-i18n="q6">Wcześniejsze wyjazdy Erasmus+ na OBECNYM stopniu studiów:</span>
       </div>
       <span class="hint-text" data-i18n="q6_hint">Maksymalny łączny kapitał mobilności to 12 miesięcy na danym stopniu studiów.</span>
@@ -658,11 +785,10 @@
       </div>
     </div>
 
-    <!-- Pytanie 7: Certyfikat językowy -->
-    <div class="card">
+    <div class="card" id="card-jezyk">
       <div class="card-title">
-        <span class="step-num">7</span>
-        <span data-i18n="q7">Certyfikat językowy (język wykładowy uczelni przyjmującej):</span>
+        <span class="step-num" data-step="jezyk">7</span>
+        <span data-i18n="q7">Certyfikat językowy (język wykładowy / roboczy za granicą):</span>
       </div>
       <div class="tiles-grid">
         <label class="tile-label">
@@ -671,11 +797,11 @@
         </label>
         <label class="tile-label">
           <input type="radio" name="jezyk" value="nie_nie_wymaga" onchange="obliczWynik()">
-          <div class="tile-content" data-i18n="q7_opt2">Nie posiadam, a uczelnia przyjmująca go NIE wymaga</div>
+          <div class="tile-content" data-i18n="q7_opt2">Nie posiadam, a instytucja przyjmująca go NIE wymaga</div>
         </label>
         <label class="tile-label">
           <input type="radio" name="jezyk" value="nie_wymaga" onchange="obliczWynik()">
-          <div class="tile-content" data-i18n="q7_opt3">Nie posiadam, a uczelnia przyjmująca go WYMAGA</div>
+          <div class="tile-content" data-i18n="q7_opt3">Nie posiadam, a instytucja przyjmująca go WYMAGA</div>
         </label>
         <label class="tile-label">
           <input type="radio" name="jezyk" value="nie_nie_wiem" onchange="obliczWynik()">
@@ -690,7 +816,6 @@
       <div id="wynik-status" class="wynik-status"></div>
       <div id="wynik-tresc"></div>
 
-      <!-- Przydatne linki -->
       <div class="links-box">
         <strong data-i18n="linksTitle">Oficjalne procedury Politechniki Gdańskiej:</strong>
         <ul style="margin-left: 18px; margin-top: 6px;">
@@ -699,18 +824,17 @@
         </ul>
       </div>
 
-      <!-- Wyróżniony boks klauzuli informacyjnej i prywatności -->
       <div class="disclaimer-card">
         <strong data-i18n="disclaimerHeading">Informacja prawna i ochrona danych:</strong>
         <p style="margin-bottom: 4px;" data-i18n="disclaimerText1">Wynik weryfikacji ma charakter wyłącznie informacyjny i nie stanowi oficjalnej decyzji o zakwalifikowaniu — ostateczną ocenę formalną zawsze przeprowadza Koordynator Wydziałowy.</p>
-        <p data-i18n="disclaimerText2">Narzędzie działa w 100% lokalnie w Twojej przeglądarce i nie rejestruje, nie przetwarza ani nie przechowuje żadnych danych osobowych.</p>
+        <p data-i18n="disclaimerText2">Narzędzie działa lokalnie w Twojej przeglądarce i nie rejestruje, nie przetwarza ani nie przechowuje żadnych danych osobowych.</p>
       </div>
 
       <!-- Formularz wysyłki zgłoszenia do koordynatora -->
       <div id="email-form-sekcja" style="display: none;">
         <h3 style="font-size: 15px; margin-bottom: 4px; color: var(--primary);" data-i18n="formHeading">Prześlij zgłoszenie do Koordynatora Wydziałowego</h3>
         <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 12px;" data-i18n="formDesc">Uzupełnij poniższe dane, aby wygenerować oficjalną wiadomość ze zgłoszeniem:</p>
-      
+        
         <div class="form-group">
           <label data-i18n="formName">Imię i nazwisko studenta:</label>
           <input type="text" id="stud-nazwisko" class="form-control" placeholder="np. Jan Kowalski">
@@ -724,11 +848,10 @@
           <input type="text" id="stud-kierunek" class="form-control" placeholder="np. Chemia, semestr 4 (I stopień)">
         </div>
         <div class="form-group">
-          <label data-i18n="formHost">Wybrana uczelnia zagraniczna (nazwa i kraj):</label>
+          <label id="label-host" data-i18n="formHost">Wybrana uczelnia zagraniczna (nazwa i kraj):</label>
           <input type="text" id="stud-uczelnia" class="form-control" placeholder="np. Universitat de València (Hiszpania)">
         </div>
 
-        <!-- Wybór dotyczący dołączenia zaświadczenia z dziekanatu (BEZ DOMYŚLNEGO WYBORU) -->
         <div class="form-group">
           <label data-i18n="formAttachmentLabel">Zaświadczenie z dziekanatu o braku długu ECTS:</label>
           <div class="tiles-grid">
@@ -745,7 +868,6 @@
               </div>
             </label>
           </div>
-          <!-- Dynamiczny boks statusu wyboru deklaracji -->
           <div id="status-zalacznika" style="margin-top: 6px; padding: 7px 10px; border-radius: 8px; font-size: 12px; background: #fffbeb; border: 1px solid #fde68a; color: #92400e; font-weight: 600;">
             ⚠️ <span data-i18n="formAttachmentNone">Nie wybrano żadnej opcji – zaznacz jedną z deklaracji powyżej.</span>
           </div>
@@ -769,29 +891,32 @@
       <span data-i18n="footerText">Wydział Chemiczny Politechniki Gdańskiej • Program Erasmus+</span>
     </footer>
   </div>
-
 </div>
 
 <script>
-  // ================= KONFIGURACJA =================
   const EMAIL_KOORDYNATORA = "joanna.grabowska@pg.edu.pl";
-  // ================================================
 
   let aktualnyJezyk = 'pl';
   let wykorzystaneMiesiace = 0;
 
-  // Słownik tłumaczeń UI
   const t = {
     pl: {
+      navHome: "Start",
       navCalc: "1. Kalkulator kwalifikacji",
-      navUnis: "2. Baza uczelni WCh",
+      navUnis: "2. Baza uczelni",
       navGuide: "3. Przewodnik i Q&A",
       badge: "Politechnika Gdańska",
       title: "Kwalifikacja Erasmus+",
       subtitle: "Wydział Chemiczny • Weryfikacja formalna kandydata",
       coordTitle: "Koordynator Wydziałowy ds. Erasmus+ (WCh PG):",
       coordEmailLabel: "Adres e-mail:",
-      coordNote: "Obsługa studentów I i II stopnia (domena @student.pg.edu.pl)",
+      q0: "Jaki rodzaj wyjazdu Erasmus+ planujesz?",
+      q0_opt1_title: "Wyjazd na studia (długa mobilność)",
+      q0_opt1_sub: "1 lub 2 semestry na uczelni partnerskiej z umowy WCh",
+      q0_opt2_title: "Praktyki zagraniczne (powyżej 30 dni)",
+      q0_opt2_sub: "Standardowo min. 2 miesiące w firmie, laboratorium lub instytucie",
+      q0_opt3_title: "Krótka mobilność (5–30 dni + komponent wirtualny)",
+      q0_opt3_sub: "BIP, szkoły letnie, krótkie praktyki łączone z częścią online",
       q1: "Czy uczelnia partnerska ma podpisaną umowę z WCh PG?",
       q1_opt1: "Tak, znajduje się na liście umów WCh",
       q1_opt2: "Nie ma podpisanej umowy z WCh",
@@ -803,6 +928,22 @@
       q3: "Na jaki okres planujesz wyjazd?",
       q3_opt1: "1 semestr (ok. 5 mies.)",
       q3_opt2: "Cały rok akademicki (2 sem.)",
+      qp1: "Czy masz już wybraną firmę, laboratorium lub instytut przyjmujący?",
+      qp1_hint: "Na praktyki Erasmus+ nie jest wymagana wcześniejsza umowa bilateralna WCh PG.",
+      qp1_opt1: "Tak, mam już miejsce",
+      qp1_opt2: "Nie, dopiero szukam",
+      qp2: "Kiedy planujesz realizować praktyki?",
+      qp2_opt1: "W trakcie trwania semestru lub w wakacje",
+      qp2_opt2: "Jako absolwent (do 12 miesięcy po obronie)",
+      qp3: "Planowany czas trwania praktyk (w miesiącach):",
+      qp3_opt1: "2 miesiące (minimum)",
+      qp3_opt2: "3 miesiące",
+      qp3_opt3: "4–5 miesięcy",
+      qp3_opt4: "6 miesięcy lub więcej",
+      qk1: "Czy wydarzenie (BIP, szkoła letnia, krótkie praktyki) ma już zatwierdzony program / zaproszenie?",
+      qk1_hint: "Krótka mobilność fizyczna (5–30 dni) musi być połączona z obowiązkowym komponentem wirtualnym (online).",
+      qk1_opt1: "Tak, mam program / zaproszenie",
+      qk1_opt2: "Nie, dopiero się rozglądam",
       q4: "Aktualny etap i semestr studiów:",
       q4_opt1: "I stopień (inż.): 1. lub 2. semestr",
       q4_opt2: "I stopień (inż.): 3. semestr lub wyższy",
@@ -814,23 +955,25 @@
       q6: "Wcześniejsze wyjazdy Erasmus+ na OBECNYM stopniu studiów:",
       q6_hint: "Maksymalny łączny kapitał mobilności to 12 miesięcy na danym stopniu studiów.",
       stepper_unit: "miesięcy wykorzystanych",
-      q7: "Certyfikat językowy (język wykładowy uczelni przyjmującej):",
+      q7: "Certyfikat językowy (język wykładowy / roboczy za granicą):",
       q7_opt1: "Posiadam wymagany certyfikat językowy",
-      q7_opt2: "Nie posiadam, a uczelnia przyjmująca go NIE wymaga",
-      q7_opt3: "Nie posiadam, a uczelnia przyjmująca go WYMAGA",
+      q7_opt2: "Nie posiadam, a instytucja przyjmująca go NIE wymaga",
+      q7_opt3: "Nie posiadam, a instytucja przyjmująca go WYMAGA",
       q7_opt4: "Nie posiadam i nie wiem, czy jest wymagany",
       linksTitle: "Oficjalne procedury Politechniki Gdańskiej:",
       link1: "Zanim wyjedziesz – ogólne zasady",
       link2: "Jak wyjechać – krok po kroku",
       disclaimerHeading: "Informacja prawna i ochrona danych:",
       disclaimerText1: "Wynik weryfikacji ma charakter wyłącznie informacyjny i nie stanowi oficjalnej decyzji o zakwalifikowaniu — ostateczną ocenę formalną zawsze przeprowadza Koordynator Wydziałowy.",
-      disclaimerText2: "Narzędzie działa w 100% lokalnie w Twojej przeglądarce i nie rejestruje, nie przetwarza ani nie przechowuje żadnych danych osobowych.",
+      disclaimerText2: "Narzędzie działa lokalnie w Twojej przeglądarce i nie rejestruje, nie przetwarza ani nie przechowuje żadnych danych osobowych.",
       formHeading: "Prześlij zgłoszenie do Koordynatora Wydziałowego",
       formDesc: "Uzupełnij poniższe dane, aby wygenerować oficjalną wiadomość ze zgłoszeniem:",
       formName: "Imię i nazwisko studenta:",
       formEmail: "Twój studencki adres e-mail (@student.pg.edu.pl):",
       formField: "Kierunek i aktualny semestr studiów:",
       formHost: "Wybrana uczelnia zagraniczna (nazwa i kraj):",
+      formHostPraktyki: "Instytucja / firma / laboratorium przyjmujące (nazwa i kraj):",
+      formHostKrotkie: "Nazwa wydarzenia / instytucja organizująca (i kraj):",
       formAttachmentLabel: "Zaświadczenie z dziekanatu o braku długu ECTS:",
       formAttachmentNow: "Dołączę zaświadczenie od razu jako załącznik do tego maila",
       formAttachmentLater: "Prześlę / dostarczę zaświadczenie w późniejszym terminie",
@@ -844,15 +987,22 @@
       footerText: "Wydział Chemiczny Politechniki Gdańskiej • Program Erasmus+"
     },
     en: {
-      navCalc: "1. Eligibility Calculator",
-      navUnis: "2. Faculty Agreements List",
-      navGuide: "3. Step-by-Step & Q&A",
+      navHome: "Home",
+      navCalc: "1. Calculator",
+      navUnis: "2. Universities",
+      navGuide: "3. Guide & Q&A",
       badge: "Gdańsk University of Technology",
       title: "Erasmus+ Eligibility Check",
       subtitle: "Faculty of Chemistry • Applicant's Self-Assessment",
       coordTitle: "Departmental Erasmus+ Coordinator (Faculty of Chemistry):",
       coordEmailLabel: "Email address:",
-      coordNote: "Serving 1st and 2nd cycle degree students (@student.pg.edu.pl)",
+      q0: "What type of Erasmus+ mobility are you planning?",
+      q0_opt1_title: "Study mobility (long-term)",
+      q0_opt1_sub: "1 or 2 semesters at a Faculty partner university",
+      q0_opt2_title: "Traineeship abroad (over 30 days)",
+      q0_opt2_sub: "Typically min. 2 months at a company, lab, or research institute",
+      q0_opt3_title: "Short-term mobility (5–30 days + virtual component)",
+      q0_opt3_sub: "BIP, summer schools, short traineeships combined with online tasks",
       q1: "Does the partner university have a bilateral agreement with our Faculty?",
       q1_opt1: "Yes, it is on the Faculty's bilateral agreements list",
       q1_opt2: "No, there is no active agreement",
@@ -864,6 +1014,22 @@
       q3: "Planned duration of the stay:",
       q3_opt1: "1 semester (approx. 5 months)",
       q3_opt2: "Full academic year (2 semesters)",
+      qp1: "Have you already found a host company, lab, or institute?",
+      qp1_hint: "No prior bilateral agreement with our Faculty is required for Erasmus+ traineeships.",
+      qp1_opt1: "Yes, I have a host institution",
+      qp1_opt2: "No, I am still searching",
+      qp2: "When do you plan to carry out the traineeship?",
+      qp2_opt1: "During the semester or summer break",
+      qp2_opt2: "As a recent graduate (within 12 months after graduation)",
+      qp3: "Planned duration of the traineeship (months):",
+      qp3_opt1: "2 months (minimum)",
+      qp3_opt2: "3 months",
+      qp3_opt3: "4–5 months",
+      qp3_opt4: "6 months or more",
+      qk1: "Does the event (BIP, summer school, short traineeship) already have a confirmed programme / invitation?",
+      qk1_hint: "Short-term physical mobility (5–30 days) must include a mandatory virtual (online) component.",
+      qk1_opt1: "Yes, I have a programme / invitation",
+      qk1_opt2: "No, I am still looking",
       q4: "Current stage and semester of study:",
       q4_opt1: "1st cycle (B.Sc./Eng.): 1st or 2nd semester",
       q4_opt2: "1st cycle (B.Sc./Eng.): 3rd semester or higher",
@@ -875,23 +1041,25 @@
       q6: "Previous Erasmus+ mobilities during your CURRENT degree cycle:",
       q6_hint: "The maximum total mobility capital is 12 months per study cycle.",
       stepper_unit: "months used",
-      q7: "Language certificate (instruction language at the host university):",
+      q7: "Language certificate (instruction / working language abroad):",
       q7_opt1: "I have the required language certificate",
-      q7_opt2: "I do not have one, but the host university does NOT require it",
-      q7_opt3: "I do not have one, and the host university DOES require it",
+      q7_opt2: "I do not have one, but the host institution does NOT require it",
+      q7_opt3: "I do not have one, and the host institution DOES require it",
       q7_opt4: "I do not have one and I do not know if it is required",
       linksTitle: "Official Gdańsk Tech Erasmus+ procedures:",
       link1: "Before you leave – General rules",
       link2: "Step-by-step application guide",
       disclaimerHeading: "Legal notice & data protection:",
       disclaimerText1: "This self-assessment is for informational purposes only and does not constitute an official qualification decision — final eligibility is always determined by the Departmental Coordinator.",
-      disclaimerText2: "This tool runs 100% locally in your browser and does not store, process, or record any personal data.",
+      disclaimerText2: "This tool runs locally in your browser and does not store, process, or record any personal data.",
       formHeading: "Send your pre-application to the Departmental Coordinator",
       formDesc: "Fill in the details below to generate an official pre-application email:",
       formName: "Student's Full Name:",
       formEmail: "Your university email address (@student.pg.edu.pl):",
       formField: "Field of study and current semester:",
       formHost: "Selected host university (name and country):",
+      formHostPraktyki: "Host company / lab / institute (name and country):",
+      formHostKrotkie: "Event title / organizing institution (and country):",
       formAttachmentLabel: "Dean's Office confirmation of zero ECTS debt:",
       formAttachmentNow: "I will attach the certificate directly to this email",
       formAttachmentLater: "I will submit/send the certificate at a later date",
@@ -913,12 +1081,11 @@
     document.getElementById('btn-lang-pl').classList.toggle('active', lang === 'pl');
     document.getElementById('btn-lang-en').classList.toggle('active', lang === 'en');
 
-    // Aktualizacja linków w pasku nawigacji, aby zachować wybrany język
-    document.getElementById('nav-calc').href = `index.html?lang=${lang}`;
+    document.getElementById('nav-home').href = `index.html?lang=${lang}`;
+    document.getElementById('nav-calc').href = `kalkulator.html?lang=${lang}`;
     document.getElementById('nav-unis').href = `uczelnie.html?lang=${lang}`;
-    document.getElementById('nav-guide').href = 'przewodnik.html?lang=' + lang;
+    document.getElementById('nav-guide').href = `przewodnik.html?lang=${lang}`;
 
-    // Aktualizacja tekstów z atrybutem data-i18n
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const key = el.getAttribute('data-i18n');
       if (t[lang][key]) {
@@ -926,17 +1093,14 @@
       }
     });
 
-    // Zmiana placeholderów
     if (lang === 'en') {
       document.getElementById('stud-nazwisko').placeholder = "e.g. John Smith";
       document.getElementById('stud-email').placeholder = "e.g. s123456@student.pg.edu.pl";
       document.getElementById('stud-kierunek').placeholder = "e.g. Chemistry, semester 4 (1st cycle)";
-      document.getElementById('stud-uczelnia').placeholder = "e.g. Universitat de València (Spain)";
     } else {
       document.getElementById('stud-nazwisko').placeholder = "np. Jan Kowalski";
       document.getElementById('stud-email').placeholder = "np. s123456@student.pg.edu.pl";
       document.getElementById('stud-kierunek').placeholder = "np. Chemia, semestr 4 (I stopień)";
-      document.getElementById('stud-uczelnia').placeholder = "np. Universitat de València (Hiszpania)";
     }
 
     zaktualizujStatusZalacznika();
@@ -945,7 +1109,6 @@
 
   document.getElementById('label-email').innerText = EMAIL_KOORDYNATORA;
 
-  // Dynamiczna aktualizacja boksu statusu zaświadczenia po kliknięciu
   function zaktualizujStatusZalacznika() {
     const wybrana = document.querySelector('input[name="zalacznik_tryb"]:checked');
     const statusBox = document.getElementById('status-zalacznika');
@@ -961,12 +1124,9 @@
     statusBox.style.background = "#ecfdf5";
     statusBox.style.borderColor = "#a7f3d0";
     statusBox.style.color = "#065f46";
-
-    if (wybrana.value === 'teraz') {
-      statusBox.innerHTML = t[aktualnyJezyk].formAttachmentSelectedNow;
-    } else {
-      statusBox.innerHTML = t[aktualnyJezyk].formAttachmentSelectedLater;
-    }
+    statusBox.innerHTML = (wybrana.value === 'teraz')
+      ? t[aktualnyJezyk].formAttachmentSelectedNow
+      : t[aktualnyJezyk].formAttachmentSelectedLater;
   }
 
   function sprawdzTerminRekrutacji() {
@@ -976,8 +1136,7 @@
     const terminMaj = new Date(rok, 4, 15, 23, 59, 59);
     const terminListopad = new Date(rok, 10, 15, 23, 59, 59);
 
-    let najblizszyTermin;
-    let semestrDocelowyPL, semestrDocelowyEN;
+    let najblizszyTermin, semestrDocelowyPL, semestrDocelowyEN;
 
     if (dzis <= terminMaj) {
       najblizszyTermin = terminMaj;
@@ -993,9 +1152,7 @@
       semestrDocelowyEN = "the winter semester of the following academic year";
     }
 
-    const roznicaMs = najblizszyTermin - dzis;
-    const pozostaleDni = Math.max(0, Math.ceil(roznicaMs / (1000 * 60 * 60 * 24)));
-
+    const pozostaleDni = Math.max(0, Math.ceil((najblizszyTermin - dzis) / (1000 * 60 * 60 * 24)));
     const locale = (aktualnyJezyk === 'en') ? 'en-GB' : 'pl-PL';
     const opcjeFormat = { day: 'numeric', month: 'long', year: 'numeric' };
     const dataGranicznaTekst = najblizszyTermin.toLocaleDateString(locale, opcjeFormat);
@@ -1004,12 +1161,12 @@
     if (aktualnyJezyk === 'en') {
       return `<strong>Recruitment Status at Gdańsk Tech:</strong> Today is <strong>${dataDzisTekst}</strong>. The active round is for <strong>${semestrDocelowyEN}</strong>.<br>` +
              `Faculty application deadline: <strong>${dataGranicznaTekst}</strong> (<strong>${pozostaleDni} days remaining</strong>).<br>` +
-             `<span style="display:inline-block; margin-top:4px; font-size:12.5px; color:#b45309;">⚠️ <strong>Important:</strong> Partner universities often have earlier nomination/application deadlines! Check your host university's website immediately.</span>`;
+             `<span style="display:inline-block; margin-top:4px; font-size:12.5px; color:#b45309;">⚠️ <strong>Important:</strong> Partner universities often have earlier nomination deadlines! Check your host university's website immediately.</span>`;
     }
 
     return `<strong>Status naboru na WCh PG:</strong> Dzisiaj jest <strong>${dataDzisTekst}</strong>. Aktualna tura dotyczy wyjazdów na <strong>${semestrDocelowyPL}</strong>.<br>` +
            `Termin składania dokumentów upływa <strong>${dataGranicznaTekst}</strong> (pozostało: <strong>${pozostaleDni} dni</strong>).<br>` +
-           `<span style="display:inline-block; margin-top:4px; font-size:12.5px; color:#b45309;">⚠️ <strong>Ważne:</strong> Terminy nominacji i naboru na uczelniach zagranicznych mogą upływać wcześniej niż termin wydziałowy! Sprawdź niezwłocznie stronę uczelni partnerskiej.</span>`;
+           `<span style="display:inline-block; margin-top:4px; font-size:12.5px; color:#b45309;">⚠️ <strong>Ważne:</strong> Terminy nominacji na uczelniach zagranicznych mogą upływać wcześniej niż termin wydziałowy! Sprawdź stronę uczelni partnerskiej.</span>`;
   }
 
   function zmienMiesiace(delta) {
@@ -1018,46 +1175,182 @@
     obliczWynik();
   }
 
+  function zaktualizujWidocznoscINumeracje(typ) {
+    const show = (id, visible) => {
+      document.getElementById(id).style.display = visible ? 'block' : 'none';
+    };
+
+    show('card-studia-umowa', typ === 'studia');
+    show('card-studia-kiedy', typ === 'studia');
+    show('card-studia-okres', typ === 'studia');
+
+    show('card-praktyki-miejsce', typ === 'praktyki');
+    show('card-praktyki-kiedy', typ === 'praktyki');
+    show('card-praktyki-okres', typ === 'praktyki');
+
+    show('card-krotkie-program', typ === 'krotkie');
+
+    // Aktualizacja numeracji pytań
+    const setNum = (attr, num) => {
+      const el = document.querySelector(`[data-step="${attr}"]`);
+      if (el) el.innerText = num;
+    };
+
+    if (typ === 'studia') {
+      setNum('etap', '4'); setNum('zaleglosci', '5'); setNum('kapital', '6'); setNum('jezyk', '7');
+    } else if (typ === 'praktyki') {
+      setNum('etap', '4'); setNum('zaleglosci', '5'); setNum('kapital', '6'); setNum('jezyk', '7');
+    } else {
+      setNum('etap', '2'); setNum('zaleglosci', '3'); setNum('kapital', '4'); setNum('jezyk', '5');
+    }
+
+    // Aktualizacja etykiety i placeholdera dla instytucji przyjmującej w formularzu mailowym
+    const labelHost = document.getElementById('label-host');
+    const inputHost = document.getElementById('stud-uczelnia');
+    const isEn = (aktualnyJezyk === 'en');
+
+    if (typ === 'studia') {
+      labelHost.innerText = t[aktualnyJezyk].formHost;
+      inputHost.placeholder = isEn ? "e.g. Universitat de València (Spain)" : "np. Universitat de València (Hiszpania)";
+    } else if (typ === 'praktyki') {
+      labelHost.innerText = t[aktualnyJezyk].formHostPraktyki;
+      inputHost.placeholder = isEn ? "e.g. Fraunhofer Institute / BASF (Germany)" : "np. Instytut badawczy / firma (Niemcy)";
+    } else {
+      labelHost.innerText = t[aktualnyJezyk].formHostKrotkie;
+      inputHost.placeholder = isEn ? "e.g. Green Chemistry BIP – TU Berlin (Germany)" : "np. BIP Green Chemistry – TU Berlin (Niemcy)";
+    }
+  }
+
   function obliczWynik() {
-    const umowa = document.querySelector('input[name="umowa"]:checked').value;
-    const kiedy = document.querySelector('input[name="kiedy"]:checked').value;
-    const okres = document.querySelector('input[name="okres"]:checked').value;
+    const typ = document.querySelector('input[name="typ_mobilnosci"]:checked').value;
+    zaktualizujWidocznoscINumeracje(typ);
+
     const etap = document.querySelector('input[name="etap"]:checked').value;
     const zaleglosci = document.querySelector('input[name="zaleglosci"]:checked').value;
     const jezyk = document.querySelector('input[name="jezyk"]:checked').value;
     const isEn = (aktualnyJezyk === 'en');
-    
-    // 1. Podpowiedź pod pytaniem 1 (Umowa) – bezpośredni link do bazy uczelni WCh
-    const infoUmowa = document.getElementById('info-umowa');
-    if (umowa === 'nie_wiem') {
-      infoUmowa.style.display = 'block';
-      infoUmowa.style.background = '#eff6ff';
-      infoUmowa.style.border = '1px solid #bfdbfe';
-      infoUmowa.style.color = '#1e40af';
-      infoUmowa.innerHTML = isEn
-        ? `Browse available agreements: <a href="uczelnie.html?lang=en" style="font-weight:700; text-decoration:underline;">Faculty of Chemistry Partner Universities Database →</a>`
-        : `Sprawdź dostępne umowy: <a href="uczelnie.html?lang=pl" style="font-weight:700; text-decoration:underline;">Wyszukiwarka uczelni partnerskich WCh PG →</a>`;
-    } else if (umowa === 'nie') {
-      infoUmowa.style.display = 'block';
-      infoUmowa.style.background = '#fef2f2';
-      infoUmowa.style.border = '1px solid #fecaca';
-      infoUmowa.style.color = '#991b1b';
-      infoUmowa.innerHTML = isEn
-        ? `<strong>Important:</strong> Contact the coordinator to see if a new agreement can be initiated. This takes many months, so mobility in the upcoming semester will not be possible.`
-        : `<strong>Ważne:</strong> Skontaktuj się z koordynatorem w celu ustalenia, czy istnieje możliwość podpisania nowej umowy. Proces ten trwa wiele miesięcy i w takiej ścieżce nie będzie możliwości wyjazdu w najbliższym semestrze.`;
-    } else if (umowa === 'nie_wybralem') {
-      infoUmowa.style.display = 'block';
-      infoUmowa.style.background = '#fffbeb';
-      infoUmowa.style.border = '1px solid #fde68a';
-      infoUmowa.style.color = '#92400e';
-      infoUmowa.innerHTML = isEn
-        ? `Start by choosing a specific host university from the <a href="uczelnie.html?lang=en" style="font-weight:700; text-decoration:underline;">Faculty's agreements list</a> to verify your eligibility.`
-        : `Zacznij proces od wyboru konkretnej uczelni z <a href="uczelnie.html?lang=pl" style="font-weight:700; text-decoration:underline;">bazy uczelni partnerskich WCh</a>, aby sprawdzić kwalifikację.`;
-    } else {
-      infoUmowa.style.display = 'none';
+
+    let blokady = [];
+    let terminyWskazowki = [];
+    let formalneWymogi = [];
+    let planowaneMiesiace = 0;
+
+    // --- ŚCIEŻKA: STUDIA ---
+    if (typ === 'studia') {
+      const umowa = document.querySelector('input[name="umowa"]:checked').value;
+      const kiedy = document.querySelector('input[name="kiedy"]:checked').value;
+      const okres = document.querySelector('input[name="okres"]:checked').value;
+      planowaneMiesiace = (okres === '2_semestry') ? 10 : 5;
+
+      const infoUmowa = document.getElementById('info-umowa');
+      if (umowa === 'nie_wiem') {
+        infoUmowa.style.display = 'block';
+        infoUmowa.style.background = '#eff6ff';
+        infoUmowa.style.border = '1px solid #bfdbfe';
+        infoUmowa.style.color = '#1e40af';
+        infoUmowa.innerHTML = isEn
+          ? `Browse available agreements: <a href="uczelnie.html?lang=en" style="font-weight:700; text-decoration:underline;">Faculty of Chemistry Partner Universities Database →</a>`
+          : `Sprawdź dostępne umowy: <a href="uczelnie.html?lang=pl" style="font-weight:700; text-decoration:underline;">Wyszukiwarka uczelni partnerskich WCh PG →</a>`;
+      } else if (umowa === 'nie') {
+        infoUmowa.style.display = 'block';
+        infoUmowa.style.background = '#fef2f2';
+        infoUmowa.style.border = '1px solid #fecaca';
+        infoUmowa.style.color = '#991b1b';
+        infoUmowa.innerHTML = isEn
+          ? `<strong>Important:</strong> Contact the coordinator to check if a new agreement can be initiated (takes many months).`
+          : `<strong>Ważne:</strong> Skontaktuj się z koordynatorem w celu ustalenia, czy możliwe jest podpisanie nowej umowy (proces trwa wiele miesięcy).`;
+      } else if (umowa === 'nie_wybralem') {
+        infoUmowa.style.display = 'block';
+        infoUmowa.style.background = '#fffbeb';
+        infoUmowa.style.border = '1px solid #fde68a';
+        infoUmowa.style.color = '#92400e';
+        infoUmowa.innerHTML = isEn
+          ? `Start by choosing a host university from the <a href="uczelnie.html?lang=en" style="font-weight:700; text-decoration:underline;">Faculty's agreements list</a>.`
+          : `Zacznij od wyboru uczelni z <a href="uczelnie.html?lang=pl" style="font-weight:700; text-decoration:underline;">bazy uczelni partnerskich WCh</a>.`;
+      } else {
+        infoUmowa.style.display = 'none';
+      }
+
+      if (umowa === 'nie_wiem') {
+        blokady.push(isEn ? "Check whether an active bilateral agreement exists with your chosen university." : "Musisz najpierw sprawdzić, czy wybrana uczelnia znajduje się na liście umów WCh PG.");
+      } else if (umowa === 'nie') {
+        blokady.push(isEn ? "No bilateral agreement with the chosen university." : "Brak umowy bilateralnej z wybraną uczelnią (wyjazd na studia niemożliwy w najbliższej turze).");
+      } else if (umowa === 'nie_wybralem') {
+        blokady.push(isEn ? "No host university selected yet." : "Brak wybranej uczelni docelowej.");
+      }
+
+      if (kiedy === 'najblizszy') {
+        terminyWskazowki.push(sprawdzTerminRekrutacji());
+      } else {
+        terminyWskazowki.push(isEn
+          ? "Deadlines at Gdańsk Tech close on <strong>November 15th</strong> (summer sem.) and <strong>May 15th</strong> (winter sem.)."
+          : "Nabory na WCh PG zamykają się <strong>15 listopada</strong> (semestr letni) oraz <strong>15 maja</strong> (semestr zimowy).");
+      }
     }
 
-    // 2. Podpowiedź pod pytaniem 4 (Szkoła Doktorska)
+    // --- ŚCIEŻKA: PRAKTYKI (>30 DNI) ---
+    if (typ === 'praktyki') {
+      const prakMiejsce = document.querySelector('input[name="prak_miejsce"]:checked').value;
+      const prakKiedy = document.querySelector('input[name="prak_kiedy"]:checked').value;
+      planowaneMiesiace = parseInt(document.querySelector('input[name="prak_okres"]:checked').value, 10);
+
+      const infoPrakMiejsce = document.getElementById('info-prak-miejsce');
+      if (prakMiejsce === 'szukam') {
+        infoPrakMiejsce.style.display = 'block';
+        infoPrakMiejsce.style.background = '#eff6ff';
+        infoPrakMiejsce.style.border = '1px solid #bfdbfe';
+        infoPrakMiejsce.style.color = '#1e40af';
+        infoPrakMiejsce.innerHTML = isEn
+          ? `Tip: Check portals like <em>erasmusintern.org</em> or ask Faculty lecturers about cooperating labs abroad.`
+          : `Wskazówka: Sprawdź oferty na <em>erasmusintern.org</em> lub zapytaj prowadzących na WCh o współpracujące laboratoria za granicą.`;
+        blokady.push(isEn ? "You need to find a host company/lab before submitting formal traineeship documents." : "Przed złożeniem wniosku musisz znaleźć instytucję przyjmującą gotową przyjąć Cię na praktyki.");
+      } else {
+        infoPrakMiejsce.style.display = 'none';
+      }
+
+      const infoPrakKiedy = document.getElementById('info-prak-kiedy');
+      if (prakKiedy === 'absolwent') {
+        infoPrakKiedy.style.display = 'block';
+        infoPrakKiedy.style.background = '#fffbeb';
+        infoPrakKiedy.style.border = '1px solid #fde68a';
+        infoPrakKiedy.style.color = '#92400e';
+        infoPrakKiedy.innerHTML = isEn
+          ? `<strong>Crucial rule:</strong> Graduate traineeships must be applied for and qualified <strong>BEFORE your thesis defense</strong>!`
+          : `<strong>Bardzo ważne:</strong> Wniosek na praktyki absolwenckie musisz złożyć i uzyskać kwalifikację <strong>jeszcze PRZED obroną pracy dyplomowej</strong>!`;
+      } else {
+        infoPrakKiedy.style.display = 'none';
+      }
+
+      terminyWskazowki.push(isEn
+        ? "<strong>Rolling recruitment:</strong> Applications for traineeships are accepted continuously (typically submit documents at least ~4–6 weeks before departure)."
+        : "<strong>Nabór ciągły:</strong> Wnioski na praktyki przyjmowane są w trakcie całego roku (zazwyczaj warto złożyć komplet dokumentów min. ok. 4–6 tygodni przed wyjazdem).");
+    }
+
+    // --- ŚCIEŻKA: KRÓTKIE MOBILNOŚCI (5–30 DNI + VIRTUAL) ---
+    if (typ === 'krotkie') {
+      const krotkieProg = document.querySelector('input[name="krotkie_prog"]:checked').value;
+      planowaneMiesiace = 1; // przybliżenie do weryfikacji limitu 12 mies.
+
+      const infoKrotkie = document.getElementById('info-krotkie-prog');
+      if (krotkieProg === 'nie') {
+        infoKrotkie.style.display = 'block';
+        infoKrotkie.style.background = '#eff6ff';
+        infoKrotkie.style.border = '1px solid #bfdbfe';
+        infoKrotkie.style.color = '#1e40af';
+        infoKrotkie.innerHTML = isEn
+          ? `Follow announcements from Gdańsk Tech IRO (DMWA) and the ENHANCE alliance for upcoming BIPs and summer schools.`
+          : `Śledź ogłoszenia Działu Współpracy Międzynarodowej (DMWA PG) oraz sojuszu ENHANCE dotyczące nadchodzących kursów BIP i szkół letnich.`;
+        blokady.push(isEn ? "You need a confirmed BIP, summer school, or short-term programme invitation to apply." : "Do złożenia wniosku potrzebujesz konkretnego wydarzenia (BIP, szkoły letniej) lub zaproszenia od instytucji organizującej.");
+      } else {
+        infoKrotkie.style.display = 'none';
+      }
+
+      terminyWskazowki.push(isEn
+        ? "<strong>Short-term blended mobility:</strong> Remember to verify the mandatory online (virtual) component and typically min. 3 ECTS awarded for BIPs."
+        : "<strong>Krótka mobilność mieszana:</strong> Pamiętaj o obowiązkowym komponencie online (wirtualnym) oraz o tym, że udział w BIP zazwyczaj wymaga uzyskania min. 3 punktów ECTS.");
+    }
+
+    // --- WALIDACJE WSPÓLNE ---
     const infoDoktoranci = document.getElementById('info-doktoranci');
     if (etap === 'dokt') {
       infoDoktoranci.style.display = 'block';
@@ -1065,13 +1358,42 @@
       infoDoktoranci.style.border = '1px solid #fde68a';
       infoDoktoranci.style.color = '#92400e';
       infoDoktoranci.innerHTML = isEn
-        ? `<strong>Notice for PhD students:</strong> The Faculty Coordinator manages 1st and 2nd cycle degree students. For mobilities within the Doctoral School, please contact the <strong>Gdańsk Tech Doctoral School Office</strong> directly.`
-        : `<strong>Informacja dla doktorantów:</strong> Koordynator wydziałowy obsługuje studentów I oraz II stopnia. W sprawie wyjazdów w ramach Szkoły Doktorskiej skontaktuj się bezpośrednio z <strong>Biurem Szkoły Doktorskiej PG</strong>.`;
+        ? `<strong>Notice for PhD students:</strong> For mobilities within the Doctoral School, please contact the <strong>Gdańsk Tech Doctoral School Office</strong> directly.`
+        : `<strong>Informacja dla doktorantów:</strong> Koordynator wydziałowy obsługuje studentów I i II stopnia. Skontaktuj się bezpośrednio z <strong>Biurem Szkoły Doktorskiej PG</strong>.`;
+      blokady.push(isEn
+        ? "You are a Doctoral School student. Please contact the Doctoral School Office."
+        : "Jesteś doktorantem w Szkole Doktorskiej. Kwalifikację prowadzi Szkoła Doktorska PG.");
     } else {
       infoDoktoranci.style.display = 'none';
     }
 
-    // 3. Podpowiedź pod pytaniem 7 (Język)
+    if (typ === 'studia' && etap === 'lic_1') {
+      blokady.push(isEn
+        ? "Study mobility during 1st cycle studies is permitted starting from the 2nd year (3rd semester)."
+        : "Wyjazd na studia na I stopniu jest możliwy najwcześniej od 2. roku (od 3. semestru).");
+    }
+
+    if (zaleglosci === 'tak') {
+      blokady.push(isEn
+        ? "Having course deficits or ECTS debt generally disqualifies you until all courses are passed."
+        : "Posiadanie zaległości punktowych / warunku wyklucza z rekrutacji do czasu ich uregulowania.");
+    } else {
+      formalneWymogi.push(isEn
+        ? "<strong>Zero ECTS debt:</strong> Deliver official confirmation from the Faculty Dean's Office."
+        : "<strong>Brak długu punktowego:</strong> Do dokumentów dołącz potwierdzenie braku zaległości z dziekanatu WCh PG.");
+    }
+
+    const pozostalyKapital = 12 - wykorzystaneMiesiace;
+    if (pozostalyKapital <= 0) {
+      blokady.push(isEn
+        ? "You have already used the full 12-month mobility capital for your current study cycle."
+        : "Wykorzystano pełen 12-miesięczny kapitał mobilności dla obecnego stopnia studiów.");
+    } else if (planowaneMiesiace > pozostalyKapital) {
+      blokady.push(isEn
+        ? `Planned stay (~${planowaneMiesiace} mos.) exceeds your remaining capital (${pozostalyKapital} mos.).`
+        : `Planowany wyjazd (~${planowaneMiesiace} mies.) przekracza pozostały kapitał (${pozostalyKapital} mies.).`);
+    }
+
     const infoJezyk = document.getElementById('info-jezyk');
     if (jezyk === 'nie_nie_wymaga') {
       infoJezyk.style.display = 'block';
@@ -1079,100 +1401,33 @@
       infoJezyk.style.border = '1px solid #bfdbfe';
       infoJezyk.style.color = '#1e40af';
       infoJezyk.innerHTML = isEn
-        ? `<strong>Important notice:</strong> Before qualification, you will need to attend a <strong>brief language interview with the Faculty Coordinator in the instruction language</strong> to confirm proficiency.`
-        : `<strong>Ważna informacja:</strong> Przed kwalifikacją będziesz musiał(-a) odbyć <strong>krótką rozmowę z koordynatorem wydziałowym w języku wykładowym uczelni przyjmującej</strong>, w ramach potwierdzenia znajomości języka.`;
+        ? `<strong>Important notice:</strong> Before qualification, you may need a <strong>brief language interview with the Faculty Coordinator</strong>.`
+        : `<strong>Ważna informacja:</strong> Przed kwalifikacją odbędziesz <strong>krótką rozmowę z koordynatorem wydziałowym w języku obcym</strong>, aby potwierdzić jego znajomość.`;
     } else if (jezyk === 'nie_wymaga') {
       infoJezyk.style.display = 'block';
       infoJezyk.style.background = '#fffbeb';
       infoJezyk.style.border = '1px solid #fde68a';
       infoJezyk.style.color = '#92400e';
       infoJezyk.innerHTML = isEn
-        ? `You can obtain a certificate via the Gdańsk Tech Language Centre, but keep in mind that <strong>not all partner universities accept internal institutional exams</strong> (many require TOEFL/IELTS).`
-        : `Istnieje możliwość uzyskania certyfikatu w Centrum Języków Obcych PG, pamiętaj jednak, że <strong>nie wszystkie uczelnie zagraniczne będą honorować taki certyfikat</strong> (wiele wymaga certyfikatów międzynarodowych).`;
+        ? `You can take an exam at the Gdańsk Tech Language Centre (CJO), though note that not all hosts accept internal certificates.`
+        : `Możesz uzyskać zaświadczenie w CJO PG, jednak pamiętaj, że nie wszystkie instytucje zagraniczne honorują egzaminy uczelniane.`;
     } else if (jezyk === 'nie_nie_wiem') {
       infoJezyk.style.display = 'block';
       infoJezyk.style.background = '#fef2f2';
       infoJezyk.style.border = '1px solid #fecaca';
       infoJezyk.style.color = '#991b1b';
       infoJezyk.innerHTML = isEn
-        ? `You must promptly verify language requirements on the host university's website or contact their Erasmus coordinator.`
-        : `Musisz jak najszybciej znaleźć informację o tym, czy certyfikat jest wymagany na stronie uczelni zagranicznej lub skontaktować się bezpośrednio z koordynatorem Erasmus w uczelni przyjmującej.`;
+        ? `Verify language requirements directly with the host institution.`
+        : `Sprawdź jak najszybciej wymogi językowe na stronie instytucji przyjmującej.`;
     } else {
       infoJezyk.style.display = 'none';
     }
 
-    let blokady = [];
-    let terminyWskazowki = [];
-    let formalneWymogi = [];
-
-    // Warunek: Szkoła Doktorska
-    if (etap === 'dokt') {
-      blokady.push(isEn 
-        ? "You are a Doctoral School student. The Faculty Coordinator conducts qualification exclusively for 1st and 2nd cycle students. Please contact the Doctoral School Office."
-        : "Jesteś doktorantem w Szkole Doktorskiej. Koordynator wydziałowy prowadzi kwalifikację wyłącznie dla studentów I i II stopnia. Skontaktuj się ze Szkołą Doktorską PG w celu realizacji procedury wyjazdowej.");
-    }
-
-    // Warunek: Umowa
-    if (umowa === 'nie_wiem') {
-      blokady.push(isEn
-        ? "You must first check whether an active bilateral agreement exists with your chosen university. Review the agreements database before proceeding."
-        : "Musisz najpierw sprawdzić, czy z wybraną uczelnią jest podpisana umowa o wymianie z Wydziałem Chemicznym PG. Zapoznaj się z bazą uczelni przed kontynuowaniem kwalifikacji.");
-    } else if (umowa === 'nie') {
-      blokady.push(isEn
-        ? "No bilateral agreement with the chosen university. Establishing a new agreement takes months and precludes exchange in the upcoming semester."
-        : "Brak umowy z wybraną uczelnią. Podpisanie nowej umowy trwa wiele miesięcy i wyklucza wyjazd w najbliższym semestrze.");
-    } else if (umowa === 'nie_wybralem') {
-      blokady.push(isEn
-        ? "No host university selected. Choosing a specific partner institution is required to evaluate eligibility."
-        : "Brak wybranej uczelni docelowej. Wybór jednostki partnerskiej jest warunkiem koniecznym do oceny możliwości wyjazdu.");
-    }
-
-    // Warunek: Semestr I stopnia
-    if (etap === 'lic_1') {
-      blokady.push(isEn
-        ? "Mobility during 1st cycle studies is permitted starting from the 2nd year (from the 3rd semester)."
-        : "Wyjazd na I stopniu studiów jest możliwy najwcześniej od 2. roku (od 3. semestru).");
-    }
-
-    // Warunek: Dług punktowy
-    if (zaleglosci === 'tak') {
-      blokady.push(isEn
-        ? "Having course deficits or ECTS debt formally disqualifies you from exchange until all courses are passed."
-        : "Posiadanie zaległości punktowych / warunku formalnie wyklucza z rekrutacji do czasu ich uregulowania.");
-    } else {
-      formalneWymogi.push(isEn
-        ? "<strong>Zero ECTS debt:</strong> You must deliver an official confirmation from the Faculty Dean's Office stating no credit deficits."
-        : "<strong>Brak długu punktowego:</strong> Do dokumentów musisz dołączyć oficjalne potwierdzenie braku zaległości uzyskane w dziekanacie WCh PG.");
-    }
-
-    // Warunek: Kapitał mobilności
-    const planowaneMiesiace = (okres === '2_semestry') ? 10 : 5;
-    const pozostalyKapital = 12 - wykorzystaneMiesiace;
-    
-    if (pozostalyKapital <= 0) {
-      blokady.push(isEn
-        ? "You have already used the full 12-month mobility capital for your current study cycle."
-        : "Wykorzystano pełen 12-miesięczny kapitał mobilności dla obecnego stopnia studiów.");
-    } else if (planowaneMiesiace > pozostalyKapital) {
-      blokady.push(isEn
-        ? `Planned stay (${planowaneMiesiace} mos.) exceeds your remaining capital (${pozostalyKapital} mos.). Maximum allowed stay is ${pozostalyKapital} months.`
-        : `Planowany wyjazd (${planowaneMiesiace} mies.) przekracza Twój pozostały kapitał (${pozostalyKapital} mies.). Możesz wyjechać maksymalnie na ${pozostalyKapital} miesięcy.`);
-    }
-
-    // Terminy
-    if (kiedy === 'najblizszy') {
-      terminyWskazowki.push(sprawdzTerminRekrutacji());
-    } else {
-      terminyWskazowki.push(isEn
-        ? "Planning exchange in the further future. Deadlines at Gdańsk Tech close on <strong>November 15th</strong> (summer semester) and <strong>May 15th</strong> (winter semester)."
-        : "Planujesz wyjazd w dalszej przyszłości. Pamiętaj, że nabory na WCh PG zamykają się <strong>15 listopada</strong> (na semestr letni) oraz <strong>15 maja</strong> (na semestr zimowy).");
-    }
-
+    // --- WYŚWIETLENIE WYNIKU ---
     const sekcja = document.getElementById('wynik-sekcja');
     const statusDiv = document.getElementById('wynik-status');
     const trescDiv = document.getElementById('wynik-tresc');
     const emailSekcja = document.getElementById('email-form-sekcja');
-    
     sekcja.style.display = 'block';
 
     if (blokady.length > 0) {
@@ -1180,14 +1435,12 @@
       statusDiv.innerHTML = `<span>✕</span> ` + (isEn ? "Formal Requirements Unmet" : "Wymagane działania formalne");
       emailSekcja.style.display = 'none';
       
-      let html = `<p style="margin-bottom:8px; font-weight:700;">` + (isEn ? "Currently unmet qualification criteria:" : "Aktualnie nie spełniasz wszystkich warunków kwalifikacji:") + `</p><ul class="wynik-lista">`;
+      let html = `<p style="margin-bottom:8px; font-weight:700;">` + (isEn ? "Currently unmet criteria:" : "Aktualnie nie spełniasz wszystkich warunków:") + `</p><ul class="wynik-lista">`;
       blokady.forEach(b => html += `<li>${b}</li>`);
       html += `</ul>`;
 
       if (terminyWskazowki.length > 0 && etap !== 'dokt') {
-        html += `<div class="info-box"><h4>` + (isEn ? "Schedule & Deadlines:" : "Harmonogram i terminy:") + `</h4><ul class="wynik-lista" style="margin-bottom:0;">`;
-        terminyWskazowki.forEach(t => html += `<li>${t}</li>`);
-        html += `</ul></div>`;
+        html += `<div class="info-box"><h4>` + (isEn ? "Schedule & Notes:" : "Harmonogram i wskazówki:") + `</h4><div style="font-size:13.5px;">${terminyWskazowki[0]}</div></div>`;
       }
       trescDiv.innerHTML = html;
     } else {
@@ -1195,137 +1448,82 @@
       statusDiv.innerHTML = `<span>✓</span> ` + (isEn ? "Preliminary Eligibility Confirmed!" : "Wstępna kwalifikacja pozytywna!");
       emailSekcja.style.display = 'block';
       
-      let html = `<p style="margin-bottom:10px; font-weight:600;">` + (isEn ? "You meet the core criteria to apply for Erasmus+ at the Faculty of Chemistry." : "Spełniasz podstawowe kryteria formalne do ubiegania się o wyjazd na WCh PG.") + `</p>`;
-      
-      // 1. Terminy
+      let html = `<p style="margin-bottom:10px; font-weight:600;">` + (isEn ? "You meet the core criteria for this mobility path." : "Spełniasz podstawowe kryteria formalne dla wybranej ścieżki wyjazdu.") + `</p>`;
       if (terminyWskazowki.length > 0) {
         html += `<div class="info-box" style="border-left: 4px solid #0284c7;">
-          <h4 style="color: #0369a1;">` + (isEn ? "Important Recruitment Guidelines:" : "Ważne wytyczne rekrutacyjne:") + `</h4>
+          <h4 style="color: #0369a1;">` + (isEn ? "Key Information:" : "Ważne informacje:") + `</h4>
           <div style="font-size:13.5px; line-height:1.5;">${terminyWskazowki[0]}</div>
         </div>`;
       }
-
-      // 2. Wymagane informacje
-      const okresTekst = (okres === '2_semestry') 
-        ? (isEn ? '2 semesters (full academic year)' : '2 semestry (rok akademicki)')
-        : (isEn ? '1 semester' : '1 semestr');
-
-      html += `<div class="info-box" style="margin-top:12px;">
-        <h4>` + (isEn ? "Complete information required by the Faculty Coordinator:" : "Komplet informacji wymaganych do przekazania Koordynatorowi:") + `</h4>
-        <ul class="wynik-lista" style="margin-bottom:0;">
-          <li><strong>` + (isEn ? "Current study stage:" : "Aktualny semestr i kierunek studiów:") + `</strong> ` + (isEn ? "field of study and current semester at Gdańsk Tech." : "na Wydziale Chemicznym PG.") + `</li>
-          <li>${formalneWymogi[0]}</li>
-          <li><strong>` + (isEn ? "Host institution:" : "Pełna nazwa uczelni partnerskiej:") + `</strong> ` + (isEn ? "exact name of the selected university." : "do której planujesz wyjazd.") + `</li>
-          <li><strong>` + (isEn ? "Duration:" : "Planowany okres pobytu:") + `</strong> ${okresTekst}.</li>
-          <li><strong>` + (isEn ? "Language proficiency:" : "Kwestia językowa:") + `</strong> ` + (isEn ? "certificate details or readiness for a language interview." : "informacja o posiadaniu certyfikatu lub gotowości do rozmowy językowej.") + `</li>
-          <li><strong>` + (isEn ? "Mobility capital:" : "Wcześniejsze wyjazdy:") + `</strong> ` + (isEn ? `used: ${wykorzystaneMiesiace} mos., remaining: ${pozostalyKapital} mos.` : `wykorzystano: ${wykorzystaneMiesiace} mies., pozostało: ${pozostalyKapital} mies.`) + `</li>
-        </ul>
-      </div>`;
-
+      if (formalneWymogi.length > 0) {
+        html += `<div class="info-box" style="margin-top:12px;">
+          <h4>` + (isEn ? "Next step:" : "Następny krok:") + `</h4>
+          <ul class="wynik-lista" style="margin-bottom:0;"><li>${formalneWymogi[0]}</li></ul>
+        </div>`;
+      }
       trescDiv.innerHTML = html;
     }
   }
 
   function generujTrescZgloszenia() {
+    const typ = document.querySelector('input[name="typ_mobilnosci"]:checked').value;
     const nazwisko = document.getElementById('stud-nazwisko').value.trim();
     const email = document.getElementById('stud-email').value.trim();
     const kierunek = document.getElementById('stud-kierunek').value.trim();
     const uczelnia = document.getElementById('stud-uczelnia').value.trim();
     const isEn = (aktualnyJezyk === 'en');
     
-    // Termin planowanego wyjazdu
-    const kiedyRadio = document.querySelector('input[name="kiedy"]:checked').value;
-    let kiedyOpis = "";
-    if (kiedyRadio === 'najblizszy') {
-      kiedyOpis = isEn ? "In the upcoming semester (current recruitment round)" : "W nadchodzącym semestrze (najbliższy nabór)";
-    } else {
-      kiedyOpis = isEn ? "In the further future" : "W dalszej przyszłości";
-    }
-
-    const okres = document.querySelector('input[name="okres"]:checked').value === '2_semestry' 
-      ? (isEn ? '2 semesters (full academic year)' : '2 semestry (cały rok akademicki)')
-      : (isEn ? '1 semester' : '1 semestr');
+    const zalacznikRadio = document.querySelector('input[name="zalacznik_tryb"]:checked');
+    if (!zalacznikRadio) return null;
 
     const jezykRadio = document.querySelector('input[name="jezyk"]:checked').value;
     let jezykOpis = "";
     if (jezykRadio === 'posiadam') jezykOpis = isEn ? "I hold the required language certificate" : "Posiadam wymagany certyfikat językowy";
-    if (jezykRadio === 'nie_nie_wymaga') jezykOpis = isEn ? "No certificate (not required by host university - requesting language interview with Coordinator)" : "Brak certyfikatu (uczelnia nie wymaga - proszę o wyznaczenie terminu rozmowy weryfikacyjnej z Koordynatorem)";
-    if (jezykRadio === 'nie_wymaga') jezykOpis = isEn ? "No certificate (required by host - planning to take CJO PG or external test)" : "Brak certyfikatu (uczelnia wymaga - planowane przystąpienie do egzaminu CJO PG lub zewnętrznego)";
-    if (jezykRadio === 'nie_nie_wiem') jezykOpis = isEn ? "Language requirement verification in progress" : "Status weryfikacji wymogów językowych w toku";
+    if (jezykRadio === 'nie_nie_wymaga') jezykOpis = isEn ? "No certificate (not required by host)" : "Brak certyfikatu (niewymagany przez instytucję przyjmującą)";
+    if (jezykRadio === 'nie_wymaga') jezykOpis = isEn ? "No certificate (required by host – planning exam)" : "Brak certyfikatu (wymagany – planuję egzamin)";
+    if (jezykRadio === 'nie_nie_wiem') jezykOpis = isEn ? "Language requirement verification in progress" : "Weryfikacja wymogów językowych w toku";
 
-    // Opcja dołączenia zaświadczenia z dziekanatu (wymagana weryfikacja)
-    const zalacznikRadio = document.querySelector('input[name="zalacznik_tryb"]:checked');
-    if (!zalacznikRadio) {
-      return null;
-    }
+    const zalacznikOpis = (zalacznikRadio.value === 'teraz')
+      ? (isEn ? "Dean's Office confirmation of zero ECTS debt is attached to this email." : "Zaświadczenie z dziekanatu o braku długu ECTS dołączam jako załącznik.")
+      : (isEn ? "I declare zero ECTS debt; confirmation will be submitted later." : "Oświadczam o braku długu ECTS; zaświadczenie dostarczę w późniejszym terminie.");
 
-    let zalacznikOpis = "";
-    if (zalacznikRadio.value === 'teraz') {
-      zalacznikOpis = isEn 
-        ? "Dean's Office confirmation of zero ECTS debt is attached directly to this email."
-        : "Zaświadczenie z dziekanatu o braku długu ECTS dołączam bezpośrednio jako załącznik do niniejszej wiadomości.";
+    let typNazwaPL = "Studia (długa mobilność)";
+    let typNazwaEN = "Study mobility (SMS)";
+    let szczegolyPL = "";
+    let szczegolyEN = "";
+
+    if (typ === 'studia') {
+      const okres = document.querySelector('input[name="okres"]:checked').value === '2_semestry'
+        ? (isEn ? '2 semesters (full year)' : '2 semestry (rok akademicki)')
+        : (isEn ? '1 semester' : '1 semestr');
+      szczegolyPL = `- Uczelnia partnerska: ${uczelnia}\n- Planowany okres: ${okres}`;
+      szczegolyEN = `- Host University: ${uczelnia}\n- Duration: ${okres}`;
+    } else if (typ === 'praktyki') {
+      typNazwaPL = "Praktyki zagraniczne (>30 dni)";
+      typNazwaEN = "Traineeship (>30 days, SMP)";
+      const prakOkres = document.querySelector('input[name="prak_okres"]:checked').value;
+      const prakKiedy = document.querySelector('input[name="prak_kiedy"]:checked').value === 'absolwent'
+        ? (isEn ? 'Recent graduate (within 12 mos.)' : 'Absolwenckie (do 12 mies. po obronie)')
+        : (isEn ? 'During studies / summer break' : 'W trakcie studiów / wakacje');
+      szczegolyPL = `- Instytucja / firma: ${uczelnia}\n- Tryb praktyk: ${prakKiedy}\n- Czas trwania: ok. ${prakOkres} mies.`;
+      szczegolyEN = `- Host institution / company: ${uczelnia}\n- Timing: ${prakKiedy}\n- Duration: approx. ${prakOkres} mos.`;
     } else {
-      zalacznikOpis = isEn
-        ? "I declare zero ECTS debt; official Dean's Office confirmation will be submitted/sent at a later date."
-        : "Oświadczam o braku długu punktowego ECTS; oficjalne zaświadczenie z dziekanatu WCh PG dostarczę / prześlę w późniejszym terminie.";
+      typNazwaPL = "Krótka mobilność (BIP / 5–30 dni + komponent wirtualny)";
+      typNazwaEN = "Short-term blended mobility (BIP / 5–30 days)";
+      szczegolyPL = `- Wydarzenie / organizator: ${uczelnia}`;
+      szczegolyEN = `- Event / organizer: ${uczelnia}`;
     }
 
-    let plainText = "";
-    if (isEn) {
-      plainText = 
-`Dear Coordinator,
+    const plainText = isEn
+      ? `Dear Coordinator,\n\nI would like to submit my pre-application for an Erasmus+ mobility (${typNazwaEN}) at the Faculty of Chemistry, Gdańsk Tech.\n\nCANDIDATE:\n- Name: ${nazwisko}\n- Email: ${email}\n- Field & semester: ${kierunek}\n\nMOBILITY DETAILS:\n${szczegolyEN}\n- Previous Erasmus+ used: ${wykorzystaneMiesiace} mos. (remaining: ${12 - wykorzystaneMiesiace} mos.)\n- Language status: ${jezykOpis}\n\nECTS DEBT STATUS:\n${zalacznikOpis}\n\nSincerely,\n${nazwisko}`
+      : `Dzień dobry,\n\nZwracam się z prośbą o wstępną weryfikację mojej kandydatury na wyjazd Erasmus+ (${typNazwaPL}) na Wydziale Chemicznym PG.\n\nDANE KANDYDATA:\n- Imię i nazwisko: ${nazwisko}\n- E-mail: ${email}\n- Kierunek i semestr: ${kierunek}\n\nSZCZEGÓŁY WYJAZDU:\n${szczegolyPL}\n- Wykorzystany kapitał mobilności: ${wykorzystaneMiesiace} mies. (pozostało: ${12 - wykorzystaneMiesiace} mies.)\n- Status językowy: ${jezykOpis}\n\nZAŚWIADCZENIE O BRAKU DŁUGU ECTS:\n${zalacznikOpis}\n\nZ poważaniem,\n${nazwisko}`;
 
-I would like to submit my pre-application for an Erasmus+ student exchange mobility at the Faculty of Chemistry, Gdańsk Tech.
-
-CANDIDATE INFORMATION:
-- Full Name: ${nazwisko}
-- Email address: ${email}
-- Field and current semester: ${kierunek}
-
-EXCHANGE PLAN:
-- Host University: ${uczelnia}
-- Planned departure timeframe: ${kiedyOpis}
-- Duration of stay: ${okres}
-- Previous Erasmus+ mobilities (current cycle): ${wykorzystaneMiesiace} months (remaining: ${12 - wykorzystaneMiesiace} months)
-- Language proficiency status: ${jezykOpis}
-
-ACADEMIC PROGRESS DECLARATION:
-${zalacznikOpis}
-
-Sincerely,
-${nazwisko}`;
-    } else {
-      plainText = 
-`Dzień dobry,
-
-Zwracam się z prośbą o wstępną weryfikację mojej kandydatury na wyjazd w ramach programu Erasmus+ na Wydziale Chemicznym PG.
-
-DANE KANDYDATA:
-- Imię i nazwisko: ${nazwisko}
-- Adres e-mail: ${email}
-- Kierunek i aktualny semestr studiów: ${kierunek}
-
-PLANOWANY WYJAZD:
-- Uczelnia partnerska: ${uczelnia}
-- Horyzont czasowy wyjazdu: ${kiedyOpis}
-- Planowany okres pobytu: ${okres}
-- Wcześniejsze wyjazdy Erasmus+ (obecny stopień): ${wykorzystaneMiesiace} mies. (pozostały kapitał: ${12 - wykorzystaneMiesiace} mies.)
-- Status certyfikatu językowego: ${jezykOpis}
-
-STATUS ZAŚWIADCZENIA O BRAKU DŁUGU ECTS:
-${zalacznikOpis}
-
-Z poważaniem,
-${nazwisko}`;
-    }
-
-    return { nazwisko, email, kierunek, uczelnia, plainText };
+    return { typ, typNazwaPL, typNazwaEN, nazwisko, email, kierunek, uczelnia, plainText };
   }
 
   function wyslijFormularzAutomatycznie() {
     const isEn = (aktualnyJezyk === 'en');
     const zalacznikRadio = document.querySelector('input[name="zalacznik_tryb"]:checked');
-
     if (!zalacznikRadio) {
       alert(t[aktualnyJezyk].alertAttachmentMissing);
       document.getElementById('status-zalacznika').scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1334,17 +1532,14 @@ ${nazwisko}`;
 
     const dane = generujTrescZgloszenia();
     const statusMsg = document.getElementById('send-status-msg');
-
     if (!dane || !dane.nazwisko || !dane.email || !dane.kierunek || !dane.uczelnia) {
-      alert(isEn 
-        ? "Please fill in all fields (Full name, email, field/semester, and host university)!" 
-        : "Proszę uzupełnić wszystkie pola (imię i nazwisko, e-mail, kierunek oraz wybraną uczelnię)!");
+      alert(isEn ? "Please fill in all fields!" : "Proszę uzupełnić wszystkie pola!");
       return;
     }
 
-    const tytul = isEn 
-      ? `Erasmus+ Gdańsk Tech (Chemistry) - Application: ${dane.nazwisko}`
-      : `Erasmus+ WCh PG - Zgłoszenie kandydata: ${dane.nazwisko}`;
+    const tytul = isEn
+      ? `Erasmus+ WCh PG [${dane.typNazwaEN}] - ${dane.nazwisko}`
+      : `Erasmus+ WCh PG [${dane.typNazwaPL}] - ${dane.nazwisko}`;
 
     const temat = encodeURIComponent(tytul);
     const tresc = encodeURIComponent(dane.plainText);
@@ -1360,29 +1555,21 @@ ${nazwisko}`;
       statusMsg.style.background = '#def7ec';
       statusMsg.style.color = '#03543f';
       statusMsg.style.border = '1px solid #bcf0da';
-      statusMsg.innerHTML = isEn
-        ? "✓ Launching your email app with the pre-filled message...<br><span style='font-size:11.5px; color:#046c4e;'>If the app did not paste the text automatically, it has been copied to your clipboard – simply tap and hold to <strong>Paste</strong>.</span>"
-        : "✓ Uruchamianie aplikacji pocztowej z gotową wiadomością...<br><span style='font-size:11.5px; color:#046c4e;'>Gdyby aplikacja nie wstawiła tekstu automatycznie, treść zgłoszenia została skopiowana do schowka – wystarczy przytrzymać palec w polu wiadomości i wybrać <strong>Wklej</strong>.</span>";
-
+      statusMsg.innerHTML = isEn ? "✓ Launching your email app..." : "✓ Uruchamianie aplikacji pocztowej (treść jest też w schowku)...";
       window.location.href = `mailto:${encodeURIComponent(EMAIL_KOORDYNATORA)}?subject=${temat}&body=${tresc}`;
     } else {
       const webOutlookUrl = `https://outlook.office.com/mail/deeplink/compose?to=${encodeURIComponent(EMAIL_KOORDYNATORA)}&subject=${temat}&body=${tresc}`;
       const okno = window.open(webOutlookUrl, '_blank');
-
       if (okno) {
         statusMsg.style.background = '#def7ec';
         statusMsg.style.color = '#03543f';
         statusMsg.style.border = '1px solid #bcf0da';
-        statusMsg.innerHTML = isEn
-          ? "✓ Opened a new tab in your Gdańsk Tech Outlook (M365). Review the text, attach your Dean's Office debt clearance slip (if selected), and click <strong>Send</strong>."
-          : "✓ Otwarto nową kartę w Twojej poczcie Outlook (M365). Sprawdź treść, dołącz plik/skan zaświadczenia z dziekanatu (jeśli wybrano tę opcję) i kliknij <strong>Wyślij</strong>.";
+        statusMsg.innerHTML = isEn ? "✓ Opened a new tab in Outlook M365." : "✓ Otwarto nową kartę w poczcie Outlook M365.";
       } else {
         statusMsg.style.background = '#fffbeb';
         statusMsg.style.color = '#92400e';
         statusMsg.style.border = '1px solid #fde68a';
-        statusMsg.innerHTML = isEn
-          ? `Pop-up blocked. <a href="${webOutlookUrl}" target="_blank" style="font-weight:700; color:#92400e; text-decoration:underline;">Click here to open Outlook M365</a> (the application text was also copied to your clipboard).`
-          : `Przeglądarka zablokowała wyskakujące okno. <a href="${webOutlookUrl}" target="_blank" style="font-weight:700; color:#92400e; text-decoration:underline;">Kliknij tutaj, aby przejść do Outlooka M365</a> (treść zgłoszenia została też skopiowana do schowka).`;
+        statusMsg.innerHTML = `<a href="${webOutlookUrl}" target="_blank" style="font-weight:700; color:#92400e; text-decoration:underline;">${isEn ? 'Click here to open Outlook M365' : 'Kliknij tutaj, aby otworzyć Outlook M365'}</a>`;
       }
     }
   }
@@ -1390,7 +1577,6 @@ ${nazwisko}`;
   function kopiujTrescMaila() {
     const isEn = (aktualnyJezyk === 'en');
     const zalacznikRadio = document.querySelector('input[name="zalacznik_tryb"]:checked');
-
     if (!zalacznikRadio) {
       alert(t[aktualnyJezyk].alertAttachmentMissing);
       document.getElementById('status-zalacznika').scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1399,14 +1585,12 @@ ${nazwisko}`;
 
     const dane = generujTrescZgloszenia();
     if (!dane || !dane.nazwisko || !dane.email) {
-      alert(isEn ? "Please enter at least your name and email." : "Uzupełnij przynajmniej swoje imię, nazwisko i e-mail.");
+      alert(isEn ? "Please enter at least your name and email." : "Uzupełnij przynajmniej imię, nazwisko i e-mail.");
       return;
     }
 
     navigator.clipboard.writeText(dane.plainText).then(() => {
-      alert(isEn 
-        ? "Application text successfully copied to clipboard! You can paste it (Ctrl+V) into any email client." 
-        : "Treść zgłoszenia została skopiowana do schowka! Możesz ją wkleić (Ctrl+V) w dowolnym programie pocztowym.");
+      alert(isEn ? "Application text copied to clipboard!" : "Treść zgłoszenia skopiowana do schowka!");
     });
   }
 
@@ -1418,6 +1602,7 @@ ${nazwisko}`;
     ustawJezyk(langParam === 'en' ? 'en' : 'pl');
 
     if (uniParam) {
+      document.querySelector('input[name="typ_mobilnosci"][value="studia"]').checked = true;
       document.getElementById('stud-uczelnia').value = uniParam;
       const radioTak = document.querySelector('input[name="umowa"][value="tak"]');
       if (radioTak) radioTak.checked = true;
