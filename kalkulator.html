@@ -516,256 +516,260 @@
     </div>
   </div>
 
-  <header>
-    <div class="badge" data-i18n="badge">Politechnika Gdańska</div>
-    <h1 data-i18n="title">Kwalifikacja Erasmus+</h1>
-    <p class="subtitle" data-i18n="subtitle">Wydział Chemiczny • Weryfikacja formalna kandydata</p>
-  </header>
+  <div style="max-width: 640px; margin: 0 auto;">
+  
+    <header>
+      <div class="badge" data-i18n="badge">Politechnika Gdańska</div>
+      <h1 data-i18n="title">Kwalifikacja Erasmus+</h1>
+      <p class="subtitle" data-i18n="subtitle">Wydział Chemiczny • Weryfikacja formalna kandydata</p>
+    </header>
 
-  <!-- Wizytówka koordynatora -->
-  <div class="contact-card">
-    <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-    <div>
-      <strong data-i18n="coordTitle">Koordynator Wydziałowy ds. Erasmus+ (WCh PG):</strong><br>
-      <span data-i18n="coordEmailLabel">Adres e-mail:</span> <span id="label-email" style="font-weight: 700;">joanna.grabowska@pg.edu.pl</span><br>
-    </div>
-  </div>
-
-  <!-- Pytanie 1: Umowa bilateralna -->
-  <div class="card">
-    <div class="card-title">
-      <span class="step-num">1</span>
-      <span data-i18n="q1">Czy uczelnia partnerska ma podpisaną umowę z WCh PG?</span>
-    </div>
-    <div class="tiles-grid">
-      <label class="tile-label">
-        <input type="radio" name="umowa" value="tak" checked onchange="obliczWynik()">
-        <div class="tile-content" data-i18n="q1_opt1">Tak, znajduje się na liście umów WCh</div>
-      </label>
-      <label class="tile-label">
-        <input type="radio" name="umowa" value="nie" onchange="obliczWynik()">
-        <div class="tile-content" data-i18n="q1_opt2">Nie ma podpisanej umowy z WCh</div>
-      </label>
-      <label class="tile-label">
-        <input type="radio" name="umowa" value="nie_wiem" onchange="obliczWynik()">
-        <div class="tile-content" data-i18n="q1_opt3">Nie wiem / chcę sprawdzić listę</div>
-      </label>
-      <label class="tile-label">
-        <input type="radio" name="umowa" value="nie_wybralem" onchange="obliczWynik()">
-        <div class="tile-content" data-i18n="q1_opt4">Jeszcze nie wybrałem/-am uczelni</div>
-      </label>
-    </div>
-    <div id="info-umowa" class="inline-hint-box"></div>
-  </div>
-
-  <!-- Pytanie 2: Termin planowanego wyjazdu -->
-  <div class="card">
-    <div class="card-title">
-      <span class="step-num">2</span>
-      <span data-i18n="q2">Kiedy planujesz rozpocząć wyjazd?</span>
-    </div>
-    <div class="tiles-grid tiles-grid-2">
-      <label class="tile-label">
-        <input type="radio" name="kiedy" value="najblizszy" checked onchange="obliczWynik()">
-        <div class="tile-content" data-i18n="q2_opt1">W nadchodzącym semestrze</div>
-      </label>
-      <label class="tile-label">
-        <input type="radio" name="kiedy" value="przyszlosc" onchange="obliczWynik()">
-        <div class="tile-content" data-i18n="q2_opt2">W dalszej przyszłości</div>
-      </label>
-    </div>
-  </div>
-
-  <!-- Pytanie 3: Okres pobytu -->
-  <div class="card">
-    <div class="card-title">
-      <span class="step-num">3</span>
-      <span data-i18n="q3">Na jaki okres planujesz wyjazd?</span>
-    </div>
-    <div class="tiles-grid tiles-grid-2">
-      <label class="tile-label">
-        <input type="radio" name="okres" value="1_semestr" checked onchange="obliczWynik()">
-        <div class="tile-content" data-i18n="q3_opt1">1 semestr (ok. 5 mies.)</div>
-      </label>
-      <label class="tile-label">
-        <input type="radio" name="okres" value="2_semestry" onchange="obliczWynik()">
-        <div class="tile-content" data-i18n="q3_opt2">Cały rok akademicki (2 sem.)</div>
-      </label>
-    </div>
-  </div>
-
-  <!-- Pytanie 4: Etap studiów -->
-  <div class="card">
-    <div class="card-title">
-      <span class="step-num">4</span>
-      <span data-i18n="q4">Aktualny etap i semestr studiów:</span>
-    </div>
-    <div class="tiles-grid">
-      <label class="tile-label">
-        <input type="radio" name="etap" value="lic_1" onchange="obliczWynik()">
-        <div class="tile-content" data-i18n="q4_opt1">I stopień (inż.): 1. lub 2. semestr</div>
-      </label>
-      <label class="tile-label">
-        <input type="radio" name="etap" value="lic_wyzej" checked onchange="obliczWynik()">
-        <div class="tile-content" data-i18n="q4_opt2">I stopień (inż.): 3. semestr lub wyższy</div>
-      </label>
-      <label class="tile-label">
-        <input type="radio" name="etap" value="mgr" onchange="obliczWynik()">
-        <div class="tile-content" data-i18n="q4_opt3">II stopień (studia magisterskie)</div>
-      </label>
-      <label class="tile-label">
-        <input type="radio" name="etap" value="dokt" onchange="obliczWynik()">
-        <div class="tile-content" data-i18n="q4_opt4">Szkoła Doktorska</div>
-      </label>
-    </div>
-    <div id="info-doktoranci" class="inline-hint-box"></div>
-  </div>
-
-  <!-- Pytanie 5: Zaległości / Dług ECTS -->
-  <div class="card">
-    <div class="card-title">
-      <span class="step-num">5</span>
-      <span data-i18n="q5">Czy masz niezaliczony przedmiot / dług punktowy ECTS?</span>
-    </div>
-    <div class="tiles-grid tiles-grid-2">
-      <label class="tile-label">
-        <input type="radio" name="zaleglosci" value="nie" checked onchange="obliczWynik()">
-        <div class="tile-content" data-i18n="q5_opt1">Nie (wszystko zaliczone)</div>
-      </label>
-      <label class="tile-label">
-        <input type="radio" name="zaleglosci" value="tak" onchange="obliczWynik()">
-        <div class="tile-content" data-i18n="q5_opt2">Tak (posiadam zaległość)</div>
-      </label>
-    </div>
-  </div>
-
-  <!-- Pytanie 6: Kapitał mobilności -->
-  <div class="card">
-    <div class="card-title">
-      <span class="step-num">6</span>
-      <span data-i18n="q6">Wcześniejsze wyjazdy Erasmus+ na OBECNYM stopniu studiów:</span>
-    </div>
-    <span class="hint-text" data-i18n="q6_hint">Maksymalny łączny kapitał mobilności to 12 miesięcy na danym stopniu studiów.</span>
-    <div class="stepper">
-      <button type="button" class="stepper-btn" onclick="zmienMiesiace(-1)">−</button>
-      <div class="stepper-value">
-        <span id="liczba-miesiecy">0</span>
-        <small id="stepper-label" data-i18n="stepper_unit">miesięcy wykorzystanych</small>
+    <!-- Wizytówka koordynatora -->
+    <div class="contact-card">
+      <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      <div>
+        <strong data-i18n="coordTitle">Koordynator Wydziałowy ds. Erasmus+ (WCh PG):</strong><br>
+        <span data-i18n="coordEmailLabel">Adres e-mail:</span> <span id="label-email" style="font-weight: 700;">joanna.grabowska@pg.edu.pl</span><br>
       </div>
-      <button type="button" class="stepper-btn" onclick="zmienMiesiace(1)">+</button>
-    </div>
-  </div>
-
-  <!-- Pytanie 7: Certyfikat językowy -->
-  <div class="card">
-    <div class="card-title">
-      <span class="step-num">7</span>
-      <span data-i18n="q7">Certyfikat językowy (język wykładowy uczelni przyjmującej):</span>
-    </div>
-    <div class="tiles-grid">
-      <label class="tile-label">
-        <input type="radio" name="jezyk" value="posiadam" checked onchange="obliczWynik()">
-        <div class="tile-content" data-i18n="q7_opt1">Posiadam wymagany certyfikat językowy</div>
-      </label>
-      <label class="tile-label">
-        <input type="radio" name="jezyk" value="nie_nie_wymaga" onchange="obliczWynik()">
-        <div class="tile-content" data-i18n="q7_opt2">Nie posiadam, a uczelnia przyjmująca go NIE wymaga</div>
-      </label>
-      <label class="tile-label">
-        <input type="radio" name="jezyk" value="nie_wymaga" onchange="obliczWynik()">
-        <div class="tile-content" data-i18n="q7_opt3">Nie posiadam, a uczelnia przyjmująca go WYMAGA</div>
-      </label>
-      <label class="tile-label">
-        <input type="radio" name="jezyk" value="nie_nie_wiem" onchange="obliczWynik()">
-        <div class="tile-content" data-i18n="q7_opt4">Nie posiadam i nie wiem, czy jest wymagany</div>
-      </label>
-    </div>
-    <div id="info-jezyk" class="inline-hint-box"></div>
-  </div>
-
-  <!-- Panel podsumowania i wyników -->
-  <div id="wynik-sekcja">
-    <div id="wynik-status" class="wynik-status"></div>
-    <div id="wynik-tresc"></div>
-
-    <!-- Przydatne linki -->
-    <div class="links-box">
-      <strong data-i18n="linksTitle">Oficjalne procedury Politechniki Gdańskiej:</strong>
-      <ul style="margin-left: 18px; margin-top: 6px;">
-        <li><a href="https://pg.edu.pl/inter-hub/erasmus/erasmus-mobilnosc-studentow/erasmus-studia-za-granica/zanim-wyjedziesz-ogolne-zasady" target="_blank" rel="noopener" data-i18n="link1">Zanim wyjedziesz – ogólne zasady</a></li>
-        <li><a href="https://pg.edu.pl/inter-hub/erasmus/erasmus-mobilnosc-studentow/erasmus-studia-za-granica/jak-wyjechac-krok-po-kroku" target="_blank" rel="noopener" data-i18n="link2">Jak wyjechać – krok po kroku</a></li>
-      </ul>
     </div>
 
-    <!-- Wyróżniony boks klauzuli informacyjnej i prywatności -->
-    <div class="disclaimer-card">
-      <strong data-i18n="disclaimerHeading">Informacja prawna i ochrona danych:</strong>
-      <p style="margin-bottom: 4px;" data-i18n="disclaimerText1">Wynik weryfikacji ma charakter wyłącznie informacyjny i nie stanowi oficjalnej decyzji o zakwalifikowaniu — ostateczną ocenę formalną zawsze przeprowadza Koordynator Wydziałowy.</p>
-      <p data-i18n="disclaimerText2">Narzędzie działa w 100% lokalnie w Twojej przeglądarce i nie rejestruje, nie przetwarza ani nie przechowuje żadnych danych osobowych.</p>
+    <!-- Pytanie 1: Umowa bilateralna -->
+    <div class="card">
+      <div class="card-title">
+        <span class="step-num">1</span>
+        <span data-i18n="q1">Czy uczelnia partnerska ma podpisaną umowę z WCh PG?</span>
+      </div>
+      <div class="tiles-grid">
+        <label class="tile-label">
+          <input type="radio" name="umowa" value="tak" checked onchange="obliczWynik()">
+          <div class="tile-content" data-i18n="q1_opt1">Tak, znajduje się na liście umów WCh</div>
+        </label>
+        <label class="tile-label">
+          <input type="radio" name="umowa" value="nie" onchange="obliczWynik()">
+          <div class="tile-content" data-i18n="q1_opt2">Nie ma podpisanej umowy z WCh</div>
+        </label>
+        <label class="tile-label">
+          <input type="radio" name="umowa" value="nie_wiem" onchange="obliczWynik()">
+          <div class="tile-content" data-i18n="q1_opt3">Nie wiem / chcę sprawdzić listę</div>
+        </label>
+        <label class="tile-label">
+          <input type="radio" name="umowa" value="nie_wybralem" onchange="obliczWynik()">
+          <div class="tile-content" data-i18n="q1_opt4">Jeszcze nie wybrałem/-am uczelni</div>
+        </label>
+      </div>
+      <div id="info-umowa" class="inline-hint-box"></div>
     </div>
 
-    <!-- Formularz wysyłki zgłoszenia do koordynatora -->
-    <div id="email-form-sekcja" style="display: none;">
-      <h3 style="font-size: 15px; margin-bottom: 4px; color: var(--primary);" data-i18n="formHeading">Prześlij zgłoszenie do Koordynatora Wydziałowego</h3>
-      <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 12px;" data-i18n="formDesc">Uzupełnij poniższe dane, aby wygenerować oficjalną wiadomość ze zgłoszeniem:</p>
+    <!-- Pytanie 2: Termin planowanego wyjazdu -->
+    <div class="card">
+      <div class="card-title">
+        <span class="step-num">2</span>
+        <span data-i18n="q2">Kiedy planujesz rozpocząć wyjazd?</span>
+      </div>
+      <div class="tiles-grid tiles-grid-2">
+        <label class="tile-label">
+          <input type="radio" name="kiedy" value="najblizszy" checked onchange="obliczWynik()">
+          <div class="tile-content" data-i18n="q2_opt1">W nadchodzącym semestrze</div>
+        </label>
+        <label class="tile-label">
+          <input type="radio" name="kiedy" value="przyszlosc" onchange="obliczWynik()">
+          <div class="tile-content" data-i18n="q2_opt2">W dalszej przyszłości</div>
+        </label>
+      </div>
+    </div>
+
+    <!-- Pytanie 3: Okres pobytu -->
+    <div class="card">
+      <div class="card-title">
+        <span class="step-num">3</span>
+        <span data-i18n="q3">Na jaki okres planujesz wyjazd?</span>
+      </div>
+      <div class="tiles-grid tiles-grid-2">
+        <label class="tile-label">
+          <input type="radio" name="okres" value="1_semestr" checked onchange="obliczWynik()">
+          <div class="tile-content" data-i18n="q3_opt1">1 semestr (ok. 5 mies.)</div>
+        </label>
+        <label class="tile-label">
+          <input type="radio" name="okres" value="2_semestry" onchange="obliczWynik()">
+          <div class="tile-content" data-i18n="q3_opt2">Cały rok akademicki (2 sem.)</div>
+        </label>
+      </div>
+    </div>
+
+    <!-- Pytanie 4: Etap studiów -->
+    <div class="card">
+      <div class="card-title">
+        <span class="step-num">4</span>
+        <span data-i18n="q4">Aktualny etap i semestr studiów:</span>
+      </div>
+      <div class="tiles-grid">
+        <label class="tile-label">
+          <input type="radio" name="etap" value="lic_1" onchange="obliczWynik()">
+          <div class="tile-content" data-i18n="q4_opt1">I stopień (inż.): 1. lub 2. semestr</div>
+        </label>
+        <label class="tile-label">
+          <input type="radio" name="etap" value="lic_wyzej" checked onchange="obliczWynik()">
+          <div class="tile-content" data-i18n="q4_opt2">I stopień (inż.): 3. semestr lub wyższy</div>
+        </label>
+        <label class="tile-label">
+          <input type="radio" name="etap" value="mgr" onchange="obliczWynik()">
+          <div class="tile-content" data-i18n="q4_opt3">II stopień (studia magisterskie)</div>
+        </label>
+        <label class="tile-label">
+          <input type="radio" name="etap" value="dokt" onchange="obliczWynik()">
+          <div class="tile-content" data-i18n="q4_opt4">Szkoła Doktorska</div>
+        </label>
+      </div>
+      <div id="info-doktoranci" class="inline-hint-box"></div>
+    </div>
+
+    <!-- Pytanie 5: Zaległości / Dług ECTS -->
+    <div class="card">
+      <div class="card-title">
+        <span class="step-num">5</span>
+        <span data-i18n="q5">Czy masz niezaliczony przedmiot / dług punktowy ECTS?</span>
+      </div>
+      <div class="tiles-grid tiles-grid-2">
+        <label class="tile-label">
+          <input type="radio" name="zaleglosci" value="nie" checked onchange="obliczWynik()">
+          <div class="tile-content" data-i18n="q5_opt1">Nie (wszystko zaliczone)</div>
+        </label>
+        <label class="tile-label">
+          <input type="radio" name="zaleglosci" value="tak" onchange="obliczWynik()">
+          <div class="tile-content" data-i18n="q5_opt2">Tak (posiadam zaległość)</div>
+        </label>
+      </div>
+    </div>
+
+    <!-- Pytanie 6: Kapitał mobilności -->
+    <div class="card">
+      <div class="card-title">
+        <span class="step-num">6</span>
+        <span data-i18n="q6">Wcześniejsze wyjazdy Erasmus+ na OBECNYM stopniu studiów:</span>
+      </div>
+      <span class="hint-text" data-i18n="q6_hint">Maksymalny łączny kapitał mobilności to 12 miesięcy na danym stopniu studiów.</span>
+      <div class="stepper">
+        <button type="button" class="stepper-btn" onclick="zmienMiesiace(-1)">−</button>
+        <div class="stepper-value">
+          <span id="liczba-miesiecy">0</span>
+          <small id="stepper-label" data-i18n="stepper_unit">miesięcy wykorzystanych</small>
+        </div>
+        <button type="button" class="stepper-btn" onclick="zmienMiesiace(1)">+</button>
+      </div>
+    </div>
+
+    <!-- Pytanie 7: Certyfikat językowy -->
+    <div class="card">
+      <div class="card-title">
+        <span class="step-num">7</span>
+        <span data-i18n="q7">Certyfikat językowy (język wykładowy uczelni przyjmującej):</span>
+      </div>
+      <div class="tiles-grid">
+        <label class="tile-label">
+          <input type="radio" name="jezyk" value="posiadam" checked onchange="obliczWynik()">
+          <div class="tile-content" data-i18n="q7_opt1">Posiadam wymagany certyfikat językowy</div>
+        </label>
+        <label class="tile-label">
+          <input type="radio" name="jezyk" value="nie_nie_wymaga" onchange="obliczWynik()">
+          <div class="tile-content" data-i18n="q7_opt2">Nie posiadam, a uczelnia przyjmująca go NIE wymaga</div>
+        </label>
+        <label class="tile-label">
+          <input type="radio" name="jezyk" value="nie_wymaga" onchange="obliczWynik()">
+          <div class="tile-content" data-i18n="q7_opt3">Nie posiadam, a uczelnia przyjmująca go WYMAGA</div>
+        </label>
+        <label class="tile-label">
+          <input type="radio" name="jezyk" value="nie_nie_wiem" onchange="obliczWynik()">
+          <div class="tile-content" data-i18n="q7_opt4">Nie posiadam i nie wiem, czy jest wymagany</div>
+        </label>
+      </div>
+      <div id="info-jezyk" class="inline-hint-box"></div>
+    </div>
+
+    <!-- Panel podsumowania i wyników -->
+    <div id="wynik-sekcja">
+      <div id="wynik-status" class="wynik-status"></div>
+      <div id="wynik-tresc"></div>
+
+      <!-- Przydatne linki -->
+      <div class="links-box">
+        <strong data-i18n="linksTitle">Oficjalne procedury Politechniki Gdańskiej:</strong>
+        <ul style="margin-left: 18px; margin-top: 6px;">
+          <li><a href="https://pg.edu.pl/inter-hub/erasmus/erasmus-mobilnosc-studentow/erasmus-studia-za-granica/zanim-wyjedziesz-ogolne-zasady" target="_blank" rel="noopener" data-i18n="link1">Zanim wyjedziesz – ogólne zasady</a></li>
+          <li><a href="https://pg.edu.pl/inter-hub/erasmus/erasmus-mobilnosc-studentow/erasmus-studia-za-granica/jak-wyjechac-krok-po-kroku" target="_blank" rel="noopener" data-i18n="link2">Jak wyjechać – krok po kroku</a></li>
+        </ul>
+      </div>
+
+      <!-- Wyróżniony boks klauzuli informacyjnej i prywatności -->
+      <div class="disclaimer-card">
+        <strong data-i18n="disclaimerHeading">Informacja prawna i ochrona danych:</strong>
+        <p style="margin-bottom: 4px;" data-i18n="disclaimerText1">Wynik weryfikacji ma charakter wyłącznie informacyjny i nie stanowi oficjalnej decyzji o zakwalifikowaniu — ostateczną ocenę formalną zawsze przeprowadza Koordynator Wydziałowy.</p>
+        <p data-i18n="disclaimerText2">Narzędzie działa w 100% lokalnie w Twojej przeglądarce i nie rejestruje, nie przetwarza ani nie przechowuje żadnych danych osobowych.</p>
+      </div>
+
+      <!-- Formularz wysyłki zgłoszenia do koordynatora -->
+      <div id="email-form-sekcja" style="display: none;">
+        <h3 style="font-size: 15px; margin-bottom: 4px; color: var(--primary);" data-i18n="formHeading">Prześlij zgłoszenie do Koordynatora Wydziałowego</h3>
+        <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 12px;" data-i18n="formDesc">Uzupełnij poniższe dane, aby wygenerować oficjalną wiadomość ze zgłoszeniem:</p>
       
-      <div class="form-group">
-        <label data-i18n="formName">Imię i nazwisko studenta:</label>
-        <input type="text" id="stud-nazwisko" class="form-control" placeholder="np. Jan Kowalski">
-      </div>
-      <div class="form-group">
-        <label data-i18n="formEmail">Twój studencki adres e-mail (@student.pg.edu.pl):</label>
-        <input type="email" id="stud-email" class="form-control" placeholder="np. s123456@student.pg.edu.pl">
-      </div>
-      <div class="form-group">
-        <label data-i18n="formField">Kierunek i aktualny semestr studiów:</label>
-        <input type="text" id="stud-kierunek" class="form-control" placeholder="np. Chemia, semestr 4 (I stopień)">
-      </div>
-      <div class="form-group">
-        <label data-i18n="formHost">Wybrana uczelnia zagraniczna (nazwa i kraj):</label>
-        <input type="text" id="stud-uczelnia" class="form-control" placeholder="np. Universitat de València (Hiszpania)">
-      </div>
-
-      <!-- Wybór dotyczący dołączenia zaświadczenia z dziekanatu (BEZ DOMYŚLNEGO WYBORU) -->
-      <div class="form-group">
-        <label data-i18n="formAttachmentLabel">Zaświadczenie z dziekanatu o braku długu ECTS:</label>
-        <div class="tiles-grid">
-          <label class="tile-label">
-            <input type="radio" name="zalacznik_tryb" value="teraz" onchange="zaktualizujStatusZalacznika()">
-            <div class="tile-content" data-i18n="formAttachmentNow" style="min-height: 44px; font-size: 13px;">
-              Dołączę zaświadczenie od razu jako załącznik do tego maila
-            </div>
-          </label>
-          <label class="tile-label">
-            <input type="radio" name="zalacznik_tryb" value="pozniej" onchange="zaktualizujStatusZalacznika()">
-            <div class="tile-content" data-i18n="formAttachmentLater" style="min-height: 44px; font-size: 13px;">
-              Prześlę / dostarczę zaświadczenie w późniejszym terminie
-            </div>
-          </label>
+        <div class="form-group">
+          <label data-i18n="formName">Imię i nazwisko studenta:</label>
+          <input type="text" id="stud-nazwisko" class="form-control" placeholder="np. Jan Kowalski">
         </div>
-        <!-- Dynamiczny boks statusu wyboru deklaracji -->
-        <div id="status-zalacznika" style="margin-top: 6px; padding: 7px 10px; border-radius: 8px; font-size: 12px; background: #fffbeb; border: 1px solid #fde68a; color: #92400e; font-weight: 600;">
-          ⚠️ <span data-i18n="formAttachmentNone">Nie wybrano żadnej opcji – zaznacz jedną z deklaracji powyżej.</span>
+        <div class="form-group">
+          <label data-i18n="formEmail">Twój studencki adres e-mail (@student.pg.edu.pl):</label>
+          <input type="email" id="stud-email" class="form-control" placeholder="np. s123456@student.pg.edu.pl">
         </div>
+        <div class="form-group">
+          <label data-i18n="formField">Kierunek i aktualny semestr studiów:</label>
+          <input type="text" id="stud-kierunek" class="form-control" placeholder="np. Chemia, semestr 4 (I stopień)">
+        </div>
+        <div class="form-group">
+          <label data-i18n="formHost">Wybrana uczelnia zagraniczna (nazwa i kraj):</label>
+          <input type="text" id="stud-uczelnia" class="form-control" placeholder="np. Universitat de València (Hiszpania)">
+        </div>
+
+        <!-- Wybór dotyczący dołączenia zaświadczenia z dziekanatu (BEZ DOMYŚLNEGO WYBORU) -->
+        <div class="form-group">
+          <label data-i18n="formAttachmentLabel">Zaświadczenie z dziekanatu o braku długu ECTS:</label>
+          <div class="tiles-grid">
+            <label class="tile-label">
+              <input type="radio" name="zalacznik_tryb" value="teraz" onchange="zaktualizujStatusZalacznika()">
+              <div class="tile-content" data-i18n="formAttachmentNow" style="min-height: 44px; font-size: 13px;">
+                Dołączę zaświadczenie od razu jako załącznik do tego maila
+              </div>
+            </label>
+            <label class="tile-label">
+              <input type="radio" name="zalacznik_tryb" value="pozniej" onchange="zaktualizujStatusZalacznika()">
+              <div class="tile-content" data-i18n="formAttachmentLater" style="min-height: 44px; font-size: 13px;">
+                Prześlę / dostarczę zaświadczenie w późniejszym terminie
+              </div>
+            </label>
+          </div>
+          <!-- Dynamiczny boks statusu wyboru deklaracji -->
+          <div id="status-zalacznika" style="margin-top: 6px; padding: 7px 10px; border-radius: 8px; font-size: 12px; background: #fffbeb; border: 1px solid #fde68a; color: #92400e; font-weight: 600;">
+            ⚠️ <span data-i18n="formAttachmentNone">Nie wybrano żadnej opcji – zaznacz jedną z deklaracji powyżej.</span>
+          </div>
+        </div>
+
+        <button type="button" id="btn-submit" class="btn-send" onclick="wyslijFormularzAutomatycznie()">
+          <svg style="width:18px;height:18px;fill:currentColor" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+          <span data-i18n="btnSubmit">Generuj i wyślij zgłoszenie</span>
+        </button>
+
+        <button type="button" class="btn-secondary" onclick="kopiujTrescMaila()" data-i18n="btnCopy">
+          Skopiuj treść zgłoszenia do schowka
+        </button>
+
+        <div id="send-status-msg"></div>
+        <p style="font-size: 11px; color: var(--text-muted); margin-top: 8px; text-align: center;" data-i18n="formNotice">Pamiętaj: Warunkiem koniecznym do zakwalifikowania jest dostarczenie potwierdzenia braku długu punktowego!</p>
       </div>
-
-      <button type="button" id="btn-submit" class="btn-send" onclick="wyslijFormularzAutomatycznie()">
-        <svg style="width:18px;height:18px;fill:currentColor" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
-        <span data-i18n="btnSubmit">Generuj i wyślij zgłoszenie</span>
-      </button>
-
-      <button type="button" class="btn-secondary" onclick="kopiujTrescMaila()" data-i18n="btnCopy">
-        Skopiuj treść zgłoszenia do schowka
-      </button>
-
-      <div id="send-status-msg"></div>
-      <p style="font-size: 11px; color: var(--text-muted); margin-top: 8px; text-align: center;" data-i18n="formNotice">Pamiętaj: Warunkiem koniecznym do zakwalifikowania jest dostarczenie potwierdzenia braku długu punktowego!</p>
     </div>
+
+    <footer>
+      <span data-i18n="footerText">Wydział Chemiczny Politechniki Gdańskiej • Program Erasmus+</span>
+    </footer>
   </div>
 
-  <footer>
-    <span data-i18n="footerText">Wydział Chemiczny Politechniki Gdańskiej • Program Erasmus+</span>
-  </footer>
 </div>
 
 <script>
