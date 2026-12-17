@@ -561,13 +561,13 @@
           <input type="radio" name="typ_mobilnosci" value="studia" checked onchange="obliczWynik()">
           <div class="tile-content tile-content-stack">
             <span data-i18n="q0_opt1_title">Wyjazd na studia (długa mobilność)</span>
-            <span class="tile-sub" data-i18n="q0_opt1_sub">1 lub 2 semestry na uczelni partnerskiej z umowy WCh</span>
+            <span class="tile-sub" data-i18n="q0_opt1_sub">1 lub 2 semestry na uczelni partnerskiej (zgodnie z listą umów WCh)</span>
           </div>
         </label>
         <label class="tile-label">
           <input type="radio" name="typ_mobilnosci" value="praktyki" onchange="obliczWynik()">
           <div class="tile-content tile-content-stack">
-            <span data-i18n="q0_opt2_title">Praktyki zagraniczne (powyżej 30 dni)</span>
+            <span data-i18n="q0_opt2_title">Praktyki zagraniczne (powyżej 60 dni)</span>
             <span class="tile-sub" data-i18n="q0_opt2_sub">Standardowo min. 2 miesiące w firmie, laboratorium lub instytucie</span>
           </div>
         </label>
@@ -633,7 +633,7 @@
       <div class="tiles-grid tiles-grid-2">
         <label class="tile-label">
           <input type="radio" name="okres" value="1_semestr" checked onchange="obliczWynik()">
-          <div class="tile-content" data-i18n="q3_opt1">1 semestr (ok. 5 mies.)</div>
+          <div class="tile-content" data-i18n="q3_opt1">1 semestr</div>
         </label>
         <label class="tile-label">
           <input type="radio" name="okres" value="2_semestry" onchange="obliczWynik()">
@@ -642,21 +642,25 @@
       </div>
     </div>
 
-    <!-- ========== SEKCJA: PRAKTYKI (>30 DNI) ========== -->
+    <!-- ========== SEKCJA: PRAKTYKI (>60 DNI) ========== -->
     <div class="card" id="card-praktyki-miejsce" style="display: none;">
       <div class="card-title">
         <span class="step-num" data-step="p_miejsce">1</span>
         <span data-i18n="qp1">Czy masz już wybraną firmę, laboratorium lub instytut przyjmujący?</span>
       </div>
       <span class="hint-text" data-i18n="qp1_hint">Na praktyki Erasmus+ nie jest wymagana wcześniejsza umowa bilateralna WCh PG.</span>
-      <div class="tiles-grid tiles-grid-2">
+      <div class="tiles-grid">
         <label class="tile-label">
-          <input type="radio" name="prak_miejsce" value="tak" checked onchange="obliczWynik()">
-          <div class="tile-content" data-i18n="qp1_opt1">Tak, mam już miejsce</div>
+          <input type="radio" name="prak_miejsce" value="tak_list" checked onchange="obliczWynik()">
+          <div class="tile-content" data-i18n="qp1_opt1">Tak, mam firmę oraz invitation letter</div>
+        </label>
+        <label class="tile-label">
+          <input type="radio" name="prak_miejsce" value="tak_bez_listu" onchange="obliczWynik()">
+          <div class="tile-content" data-i18n="qp1_opt2">Tak, mam wybraną firmę, ale nie mam jeszcze invitation letter</div>
         </label>
         <label class="tile-label">
           <input type="radio" name="prak_miejsce" value="szukam" onchange="obliczWynik()">
-          <div class="tile-content" data-i18n="qp1_opt2">Nie, dopiero szukam</div>
+          <div class="tile-content" data-i18n="qp1_opt3">Nie, dopiero szukam</div>
         </label>
       </div>
       <div id="info-prak-miejsce" class="inline-hint-box"></div>
@@ -749,7 +753,7 @@
           <div class="tile-content" data-i18n="q4_opt4">Szkoła Doktorska</div>
         </label>
       </div>
-      <div id="info-doktoranci" class="inline-hint-box"></div>
+      <div id="info-etap" class="inline-hint-box"></div>
     </div>
 
     <div class="card" id="card-zaleglosci">
@@ -767,6 +771,7 @@
           <div class="tile-content" data-i18n="q5_opt2">Tak (posiadam zaległość)</div>
         </label>
       </div>
+      <div id="info-zaleglosci" class="inline-hint-box"></div>
     </div>
 
     <div class="card" id="card-kapital">
@@ -912,8 +917,8 @@
       coordEmailLabel: "Adres e-mail:",
       q0: "Jaki rodzaj wyjazdu Erasmus+ planujesz?",
       q0_opt1_title: "Wyjazd na studia (długa mobilność)",
-      q0_opt1_sub: "1 lub 2 semestry na uczelni partnerskiej z umowy WCh",
-      q0_opt2_title: "Praktyki zagraniczne (powyżej 30 dni)",
+      q0_opt1_sub: "1 lub 2 semestry na uczelni partnerskiej (zgodnie z listą umów WCh)",
+      q0_opt2_title: "Praktyki zagraniczne (powyżej 60 dni)",
       q0_opt2_sub: "Standardowo min. 2 miesiące w firmie, laboratorium lub instytucie",
       q0_opt3_title: "Krótka mobilność (5–30 dni + komponent wirtualny)",
       q0_opt3_sub: "BIP, szkoły letnie, krótkie praktyki łączone z częścią online",
@@ -926,12 +931,13 @@
       q2_opt1: "W nadchodzącym semestrze",
       q2_opt2: "W dalszej przyszłości",
       q3: "Na jaki okres planujesz wyjazd?",
-      q3_opt1: "1 semestr (ok. 5 mies.)",
+      q3_opt1: "1 semestr",
       q3_opt2: "Cały rok akademicki (2 sem.)",
       qp1: "Czy masz już wybraną firmę, laboratorium lub instytut przyjmujący?",
       qp1_hint: "Na praktyki Erasmus+ nie jest wymagana wcześniejsza umowa bilateralna WCh PG.",
-      qp1_opt1: "Tak, mam już miejsce",
-      qp1_opt2: "Nie, dopiero szukam",
+      qp1_opt1: "Tak, mam firmę oraz invitation letter",
+      qp1_opt2: "Tak, mam wybraną firmę, ale nie mam jeszcze invitation letter",
+      qp1_opt3: "Nie, dopiero szukam",
       qp2: "Kiedy planujesz realizować praktyki?",
       qp2_opt1: "W trakcie trwania semestru lub w wakacje",
       qp2_opt2: "Jako absolwent (do 12 miesięcy po obronie)",
@@ -999,7 +1005,7 @@
       q0: "What type of Erasmus+ mobility are you planning?",
       q0_opt1_title: "Study mobility (long-term)",
       q0_opt1_sub: "1 or 2 semesters at a Faculty partner university",
-      q0_opt2_title: "Traineeship abroad (over 30 days)",
+      q0_opt2_title: "Traineeship abroad (over 60 days)",
       q0_opt2_sub: "Typically min. 2 months at a company, lab, or research institute",
       q0_opt3_title: "Short-term mobility (5–30 days + virtual component)",
       q0_opt3_sub: "BIP, summer schools, short traineeships combined with online tasks",
@@ -1012,12 +1018,13 @@
       q2_opt1: "In the upcoming semester",
       q2_opt2: "In the further future",
       q3: "Planned duration of the stay:",
-      q3_opt1: "1 semester (approx. 5 months)",
+      q3_opt1: "1 semester",
       q3_opt2: "Full academic year (2 semesters)",
       qp1: "Have you already found a host company, lab, or institute?",
       qp1_hint: "No prior bilateral agreement with our Faculty is required for Erasmus+ traineeships.",
-      qp1_opt1: "Yes, I have a host institution",
-      qp1_opt2: "No, I am still searching",
+      qp1_opt1: "Yes, I have a company and an invitation letter",
+      qp1_opt2: "Yes, I have chosen a company, but I don't have an invitation letter yet",
+      qp1_opt3: "No, I am still searching",
       qp2: "When do you plan to carry out the traineeship?",
       qp2_opt1: "During the semester or summer break",
       qp2_opt2: "As a recent graduate (within 12 months after graduation)",
@@ -1133,23 +1140,24 @@
     const dzis = new Date();
     const rok = dzis.getFullYear();
 
-    const terminMaj = new Date(rok, 4, 15, 23, 59, 59);
-    const terminListopad = new Date(rok, 10, 15, 23, 59, 59);
+    // Zaktualizowane terminy: semestr letni do 5 marca, semestr zimowy do 15 października
+    const terminMarzec = new Date(rok, 2, 5, 23, 59, 59);
+    const terminPazdziernik = new Date(rok, 9, 15, 23, 59, 59);
 
     let najblizszyTermin, semestrDocelowyPL, semestrDocelowyEN;
 
-    if (dzis <= terminMaj) {
-      najblizszyTermin = terminMaj;
-      semestrDocelowyPL = "semestr zimowy nadchodzącego roku akademickiego";
-      semestrDocelowyEN = "the winter semester of the upcoming academic year";
-    } else if (dzis <= terminListopad) {
-      najblizszyTermin = terminListopad;
-      semestrDocelowyPL = "semestr letni bieżącego roku akademickiego";
-      semestrDocelowyEN = "the summer semester of the current academic year";
+    if (dzis <= terminMarzec) {
+      najblizszyTermin = terminMarzec;
+      semestrDocelowyPL = "semestr letni (nabór trwa od początku semestru)";
+      semestrDocelowyEN = "the summer semester (applications open from the start of the semester)";
+    } else if (dzis <= terminPazdziernik) {
+      najblizszyTermin = terminPazdziernik;
+      semestrDocelowyPL = "semestr zimowy (nabór trwa od początku semestru)";
+      semestrDocelowyEN = "the winter semester (applications open from the start of the semester)";
     } else {
-      najblizszyTermin = new Date(rok + 1, 4, 15, 23, 59, 59);
-      semestrDocelowyPL = "semestr zimowy kolejnego roku akademickiego";
-      semestrDocelowyEN = "the winter semester of the following academic year";
+      najblizszyTermin = new Date(rok + 1, 2, 5, 23, 59, 59);
+      semestrDocelowyPL = "semestr letni kolejnego roku (nabór rusza wraz z początkiem semestru)";
+      semestrDocelowyEN = "the summer semester of the next year (applications open at the start of the semester)";
     }
 
     const pozostaleDni = Math.max(0, Math.ceil((najblizszyTermin - dzis) / (1000 * 60 * 60 * 24)));
@@ -1159,12 +1167,12 @@
     const dataDzisTekst = dzis.toLocaleDateString(locale, opcjeFormat);
 
     if (aktualnyJezyk === 'en') {
-      return `<strong>Recruitment Status at Gdańsk Tech:</strong> Today is <strong>${dataDzisTekst}</strong>. The active round is for <strong>${semestrDocelowyEN}</strong>.<br>` +
+      return `<strong>Recruitment Status at Gdańsk Tech:</strong> Today is <strong>${dataDzisTekst}</strong>. The nearest round is for <strong>${semestrDocelowyEN}</strong>.<br>` +
              `Faculty application deadline: <strong>${dataGranicznaTekst}</strong> (<strong>${pozostaleDni} days remaining</strong>).<br>` +
              `<span style="display:inline-block; margin-top:4px; font-size:12.5px; color:#b45309;">⚠️ <strong>Important:</strong> Partner universities often have earlier nomination deadlines! Check your host university's website immediately.</span>`;
     }
 
-    return `<strong>Status naboru na WCh PG:</strong> Dzisiaj jest <strong>${dataDzisTekst}</strong>. Aktualna tura dotyczy wyjazdów na <strong>${semestrDocelowyPL}</strong>.<br>` +
+    return `<strong>Status naboru na WCh PG:</strong> Dzisiaj jest <strong>${dataDzisTekst}</strong>. Najbliższa tura dotyczy rekrutacji na <strong>${semestrDocelowyPL}</strong>.<br>` +
            `Termin składania dokumentów upływa <strong>${dataGranicznaTekst}</strong> (pozostało: <strong>${pozostaleDni} dni</strong>).<br>` +
            `<span style="display:inline-block; margin-top:4px; font-size:12.5px; color:#b45309;">⚠️ <strong>Ważne:</strong> Terminy nominacji na uczelniach zagranicznych mogą upływać wcześniej niż termin wydziałowy! Sprawdź stronę uczelni partnerskiej.</span>`;
   }
@@ -1283,12 +1291,12 @@
         terminyWskazowki.push(sprawdzTerminRekrutacji());
       } else {
         terminyWskazowki.push(isEn
-          ? "Deadlines at Gdańsk Tech close on <strong>November 15th</strong> (summer sem.) and <strong>May 15th</strong> (winter sem.)."
-          : "Nabory na WCh PG zamykają się <strong>15 listopada</strong> (semestr letni) oraz <strong>15 maja</strong> (semestr zimowy).");
+          ? "Applications open at the beginning of each semester and close on <strong>October 15th</strong> (winter semester) and <strong>March 5th</strong> (summer semester)."
+          : "Zbieranie zgłoszeń zaczyna się wraz z początkiem danego semestru i trwa do <strong>15 października</strong> (semestr zimowy) oraz do <strong>5 marca</strong> (semestr letni).");
       }
     }
 
-    // --- ŚCIEŻKA: PRAKTYKI (>30 DNI) ---
+    // --- ŚCIEŻKA: PRAKTYKI (>60 DNI) ---
     if (typ === 'praktyki') {
       const prakMiejsce = document.querySelector('input[name="prak_miejsce"]:checked').value;
       const prakKiedy = document.querySelector('input[name="prak_kiedy"]:checked').value;
@@ -1301,9 +1309,18 @@
         infoPrakMiejsce.style.border = '1px solid #bfdbfe';
         infoPrakMiejsce.style.color = '#1e40af';
         infoPrakMiejsce.innerHTML = isEn
-          ? `Tip: Check portals like <em>erasmusintern.org</em> or ask Faculty lecturers about cooperating labs abroad.`
-          : `Wskazówka: Sprawdź oferty na <em>erasmusintern.org</em> lub zapytaj prowadzących na WCh o współpracujące laboratoria za granicą.`;
+          ? `Tip: Check offers at <a href="https://erasmusintern.org" target="_blank" rel="noopener" style="font-weight:700; text-decoration:underline;">erasmusintern.org</a> or ask Faculty lecturers about cooperating labs abroad.`
+          : `Wskazówka: Sprawdź oferty na <a href="https://erasmusintern.org" target="_blank" rel="noopener" style="font-weight:700; text-decoration:underline;">erasmusintern.org</a> lub zapytaj prowadzących na WCh o współpracujące laboratoria za granicą.`;
         blokady.push(isEn ? "You need to find a host company/lab before submitting formal traineeship documents." : "Przed złożeniem wniosku musisz znaleźć instytucję przyjmującą gotową przyjąć Cię na praktyki.");
+      } else if (prakMiejsce === 'tak_bez_listu') {
+        infoPrakMiejsce.style.display = 'block';
+        infoPrakMiejsce.style.background = '#fffbeb';
+        infoPrakMiejsce.style.border = '1px solid #fde68a';
+        infoPrakMiejsce.style.color = '#92400e';
+        infoPrakMiejsce.innerHTML = isEn
+          ? `<strong>Important:</strong> An <em>invitation letter</em> from the host institution will be required at the recruitment stage.`
+          : `<strong>Ważne:</strong> Dokument <em>invitation letter</em> (list intencyjny / potwierdzenie przyjęcia) będzie wymagany na etapie rekrutacji.`;
+        blokady.push(isEn ? "An invitation letter from the host institution is required at the recruitment stage." : "Na etapie rekrutacji wymagane jest posiadanie listu intencyjnego (invitation letter) od instytucji przyjmującej.");
       } else {
         infoPrakMiejsce.style.display = 'none';
       }
@@ -1338,8 +1355,8 @@
         infoKrotkie.style.border = '1px solid #bfdbfe';
         infoKrotkie.style.color = '#1e40af';
         infoKrotkie.innerHTML = isEn
-          ? `Follow announcements from Gdańsk Tech IRO (DMWA) and the ENHANCE alliance for upcoming BIPs and summer schools.`
-          : `Śledź ogłoszenia Działu Współpracy Międzynarodowej (DMWA PG) oraz sojuszu ENHANCE dotyczące nadchodzących kursów BIP i szkół letnich.`;
+          ? `Follow announcements from Gdańsk Tech IRO (DMWA) and the ENHANCE alliance, or browse the list of BIPs at <a href="https://erasmusbip.org/list-of-bips/" target="_blank" rel="noopener" style="font-weight:700; text-decoration:underline;">erasmusbip.org/list-of-bips/</a>.`
+          : `Śledź ogłoszenia Działu Współpracy Międzynarodowej (DMWA PG) oraz sojuszu ENHANCE lub przejrzyj listę dostępnych kursów BIP na stronie <a href="https://erasmusbip.org/list-of-bips/" target="_blank" rel="noopener" style="font-weight:700; text-decoration:underline;">erasmusbip.org/list-of-bips/</a>.`;
         blokady.push(isEn ? "You need a confirmed BIP, summer school, or short-term programme invitation to apply." : "Do złożenia wniosku potrzebujesz konkretnego wydarzenia (BIP, szkoły letniej) lub zaproszenia od instytucji organizującej.");
       } else {
         infoKrotkie.style.display = 'none';
@@ -1351,33 +1368,47 @@
     }
 
     // --- WALIDACJE WSPÓLNE ---
-    const infoDoktoranci = document.getElementById('info-doktoranci');
+    const infoEtap = document.getElementById('info-etap');
     if (etap === 'dokt') {
-      infoDoktoranci.style.display = 'block';
-      infoDoktoranci.style.background = '#fffbeb';
-      infoDoktoranci.style.border = '1px solid #fde68a';
-      infoDoktoranci.style.color = '#92400e';
-      infoDoktoranci.innerHTML = isEn
+      infoEtap.style.display = 'block';
+      infoEtap.style.background = '#fffbeb';
+      infoEtap.style.border = '1px solid #fde68a';
+      infoEtap.style.color = '#92400e';
+      infoEtap.innerHTML = isEn
         ? `<strong>Notice for PhD students:</strong> For mobilities within the Doctoral School, please contact the <strong>Gdańsk Tech Doctoral School Office</strong> directly.`
         : `<strong>Informacja dla doktorantów:</strong> Koordynator wydziałowy obsługuje studentów I i II stopnia. Skontaktuj się bezpośrednio z <strong>Biurem Szkoły Doktorskiej PG</strong>.`;
       blokady.push(isEn
         ? "You are a Doctoral School student. Please contact the Doctoral School Office."
         : "Jesteś doktorantem w Szkole Doktorskiej. Kwalifikację prowadzi Szkoła Doktorska PG.");
-    } else {
-      infoDoktoranci.style.display = 'none';
-    }
-
-    if (typ === 'studia' && etap === 'lic_1') {
+    } else if (etap === 'lic_1') {
+      infoEtap.style.display = 'block';
+      infoEtap.style.background = '#fffbeb';
+      infoEtap.style.border = '1px solid #fde68a';
+      infoEtap.style.color = '#92400e';
+      infoEtap.innerHTML = isEn
+        ? `<strong>Important notice:</strong> You can take part in the recruitment starting from the <strong>3rd semester</strong> of 1st cycle studies.`
+        : `<strong>Ważna informacja:</strong> W rekrutacji na wyjazd możesz wziąć udział dopiero będąc na <strong>3. semestrze</strong> studiów I stopnia.`;
       blokady.push(isEn
-        ? "Study mobility during 1st cycle studies is permitted starting from the 2nd year (3rd semester)."
-        : "Wyjazd na studia na I stopniu jest możliwy najwcześniej od 2. roku (od 3. semestru).");
+        ? "Participation in the recruitment is possible starting from the 3rd semester of 1st cycle studies."
+        : "W rekrutacji można wziąć udział dopiero będąc na 3. semestrze studiów I stopnia.");
+    } else {
+      infoEtap.style.display = 'none';
     }
 
+    const infoZaleglosci = document.getElementById('info-zaleglosci');
     if (zaleglosci === 'tak') {
+      infoZaleglosci.style.display = 'block';
+      infoZaleglosci.style.background = '#fef2f2';
+      infoZaleglosci.style.border = '1px solid #fecaca';
+      infoZaleglosci.style.color = '#991b1b';
+      infoZaleglosci.innerHTML = isEn
+        ? `<strong>Important notice:</strong> To go on an exchange, you must have <strong>passed all courses (no ECTS credit debt)</strong>.`
+        : `<strong>Ważna informacja:</strong> Aby wyjechać, należy mieć <strong>zaliczone wszystkie przedmioty (brak długu punktowego ECTS)</strong>.`;
       blokady.push(isEn
         ? "Having course deficits or ECTS debt generally disqualifies you until all courses are passed."
         : "Posiadanie zaległości punktowych / warunku wyklucza z rekrutacji do czasu ich uregulowania.");
     } else {
+      infoZaleglosci.style.display = 'none';
       formalneWymogi.push(isEn
         ? "<strong>Zero ECTS debt:</strong> Deliver official confirmation from the Faculty Dean's Office."
         : "<strong>Brak długu punktowego:</strong> Do dokumentów dołącz potwierdzenie braku zaległości z dziekanatu WCh PG.");
@@ -1499,14 +1530,14 @@
       szczegolyPL = `- Uczelnia partnerska: ${uczelnia}\n- Planowany okres: ${okres}`;
       szczegolyEN = `- Host University: ${uczelnia}\n- Duration: ${okres}`;
     } else if (typ === 'praktyki') {
-      typNazwaPL = "Praktyki zagraniczne (>30 dni)";
-      typNazwaEN = "Traineeship (>30 days, SMP)";
+      typNazwaPL = "Praktyki zagraniczne (>60 dni)";
+      typNazwaEN = "Traineeship (>60 days, SMP)";
       const prakOkres = document.querySelector('input[name="prak_okres"]:checked').value;
       const prakKiedy = document.querySelector('input[name="prak_kiedy"]:checked').value === 'absolwent'
         ? (isEn ? 'Recent graduate (within 12 mos.)' : 'Absolwenckie (do 12 mies. po obronie)')
         : (isEn ? 'During studies / summer break' : 'W trakcie studiów / wakacje');
-      szczegolyPL = `- Instytucja / firma: ${uczelnia}\n- Tryb praktyk: ${prakKiedy}\n- Czas trwania: ok. ${prakOkres} mies.`;
-      szczegolyEN = `- Host institution / company: ${uczelnia}\n- Timing: ${prakKiedy}\n- Duration: approx. ${prakOkres} mos.`;
+      szczegolyPL = `- Instytucja / firma: ${uczelnia}\n- Invitation letter: Tak, posiadam\n- Tryb praktyk: ${prakKiedy}\n- Czas trwania: ok. ${prakOkres} mies.`;
+      szczegolyEN = `- Host institution / company: ${uczelnia}\n- Invitation letter: Yes, obtained\n- Timing: ${prakKiedy}\n- Duration: approx. ${prakOkres} mos.`;
     } else {
       typNazwaPL = "Krótka mobilność (BIP / 5–30 dni + komponent wirtualny)";
       typNazwaEN = "Short-term blended mobility (BIP / 5–30 days)";
