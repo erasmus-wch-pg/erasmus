@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Erasmus+ | Wydział Chemiczny PG</title>
+  <style>
+    :root {
+      --primary: #003366;
+      --primary-light: #e6f0fa;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --info-bg: #eff6ff;
+      --info-border: #bfdbfe;
+      --info-text: #1e40af;
+      --accent-blue: #0284c7;
+      --accent-blue-bg: #f0f9ff;
+      --accent-green: #059669;
+      --accent-green-bg: #ecfdf5;
+      --accent-amber: #d97706;
+      --accent-amber-bg: #fffbeb;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* UJEDNOLICONA TYPOGRAFIA */
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding: 16px 12px 60px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+    }
+
+    /* UJEDNOLICONA NAWIGACJA */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .nav-tabs {
+      display: inline-flex;
+      background: #e2e8f0;
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .nav-tab {
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 7px 13px;
+      border-radius: 9px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .nav-tab:hover {
+      color: var(--primary);
+    }
+
+    .nav-tab.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      background: #e2e8f0;
+      border-radius: 20px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 4px 12px;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+
+    /* NAGŁÓWEK */
+    header {
+      text-align: center;
+      margin: 12px 0 28px;
+      padding: 4px;
+    }
+
+    .badge-header {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 5px 12px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    p.subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* SIATKA KAFELKÓW */
+    .tiles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 720px) {
+      .tiles-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tile-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tile-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    /* Kolorowe paski akcentowe po lewej stronie */
+    .tile-navy { border-left: 5px solid var(--primary); }
+    .tile-blue { border-left: 5px solid var(--accent-blue); }
+    .tile-green { border-left: 5px solid var(--accent-green); }
+    .tile-amber { border-left: 5px solid var(--accent-amber); }
+
+    .tile-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .tile-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .tile-navy .tile-num { background: var(--primary-light); color: var(--primary); }
+    .tile-blue .tile-num { background: var(--accent-blue-bg); color: var(--accent-blue); }
+    .tile-green .tile-num { background: var(--accent-green-bg); color: var(--accent-green); }
+    .tile-amber .tile-num { background: var(--accent-amber-bg); color: var(--accent-amber); }
+
+    .tile-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .tile-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .tile-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .tile-action {
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tile-navy .tile-action { color: var(--primary); }
+    .tile-blue .tile-action { color: var(--accent-blue); }
+    .tile-green .tile-action { color: var(--accent-green); }
+    .tile-amber .tile-action { color: var(--accent-amber); }
+
+    /* Sekcja z terminami i kontaktem */
+    .info-panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .info-panel {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .deadlines-list {
+      list-style: none;
+      margin-top: 8px;
+      font-size: 13.5px;
+    }
+
+    .deadlines-list li {
+      margin-bottom: 6px;
+      color: #334155;
+    }
+
+    .contact-box {
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 13px;
+      color: var(--info-text);
+    }
+
+    .contact-box a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .contact-box a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Pasek nawigacji + Przełącznik języka -->
+  <div class="top-bar">
+    <nav class="nav-tabs">
+      <a href="index.html" class="nav-tab active" id="nav-home" data-i18n="navHome">Start</a>
+      <a href="kalkulator.html" class="nav-tab" id="nav-calc" data-i18n="navCalc">1. Kalkulator</a>
+      <a href="uczelnie.html" class="nav-tab" id="nav-unis" data-i18n="navUnis">2. Baza uczelni</a>
+      <a href="przewodnik.html" class="nav-tab" id="nav-guide" data-i18n="navGuide">3. Przewodnik i Q&A</a>
+    </nav>
+
+    <div class="lang-switcher">
+      <button type="button" class="lang-btn active" id="btn-lang-pl" onclick="ustawJezyk('pl')">PL</button>
+      <button type="button" class="lang-btn" id="btn-lang-en" onclick="ustawJezyk('en')">EN</button>
+    </div>
+  </div>
+
+  <header>
+    <div class="badge-header" data-i18n="badge">Wydział Chemiczny • Politechnika Gdańska</div>
+    <h1 data-i18n="title">Twoja ścieżka do wyjazdu na Erasmus+</h1>
+    <p class="subtitle" data-i18n="subtitle">Niezależnie od tego, czy dopiero rozważasz wyjazd, czy masz już wybraną uczelnię — przejdź przez poniższe kroki, aby szybko sprawdzić wymagania i przygotować zgłoszenie.</p>
+  </header>
+
+  <!-- Główne kafelki nawigacyjne -->
+  <section class="tiles-grid">
+    <!-- Kafelek 1: Kalkulator -->
+    <a href="kalkulator.html" class="tile-card tile-navy" id="tile-calc">
+      <div>
+        <div class="tile-top">
+          <span class="tile-num">1</span>
+          <span class="tile-kicker" data-i18n="t1Kicker">Krok pierwszy</span>
+        </div>
+        <h2 class="tile-title" data-i18n="t1Title">Sprawdź, czy możesz wyjechać</h2>
+        <p class="tile-desc" data-i18n="t1Desc">Odpowiedz na 7 krótkich pytań i w 30 sekund sprawdź wymagania formalne (semestr, dług ECTS, kapitał mobilności, język). Na końcu wygenerujesz gotowego maila ze zgłoszeniem.</p>
+      </div>
+      <span class="tile-action" data-i18n="t1Action">Otwórz kalkulator kwalifikacji →</span>
+    </a>
+
+    <!-- Kafelek 2: Baza uczelni -->
+    <a href="uczelnie.html" class="tile-card tile-blue" id="tile-unis">
+      <div>
+        <div class="tile-top">
+          <span class="tile-num">2</span>
+          <span class="tile-kicker" data-i18n="t2Kicker">Wybór miejsca</span>
+        </div>
+        <h2 class="tile-title" data-i18n="t2Title">Znajdź uczelnię partnerską WCh</h2>
+        <p class="tile-desc" data-i18n="t2Desc">Przeszukuj interaktywną bazę 32 uczelni partnerskich Wydziału Chemicznego według kraju, miasta lub dyscypliny (chemia, inżynieria chemiczna, biotechnologia, ochrona środowiska).</p>
+      </div>
+      <span class="tile-action" data-i18n="t2Action">Przeglądaj bazę uczelni →</span>
+    </a>
+
+    <!-- Kafelek 3: Przewodnik i Q&A -->
+    <a href="przewodnik.html" class="tile-card tile-green" id="tile-guide">
+      <div>
+        <div class="tile-top">
+          <span class="tile-num">3</span>
+          <span class="tile-kicker" data-i18n="t3Kicker">Procedura i obawy</span>
+        </div>
+        <h2 class="tile-title" data-i18n="t3Title">Ścieżka wyjazdu krok po kroku & Q&A</h2>
+        <p class="tile-desc" data-i18n="t3Desc">Dowiedz się, jak ułożyć Learning Agreement, czy stracisz stypendium na PG, jak wyjechać na badania do pracy dyplomowej oraz czym różnią się studia od praktyk Erasmus+.</p>
+      </div>
+      <span class="tile-action" data-i18n="t3Action">Czytaj przewodnik i Q&A →</span>
+    </a>
+
+    <!-- Kafelek 4: Terminy i kontakt -->
+    <div class="tile-card tile-amber" style="cursor: default;">
+      <div>
+        <div class="tile-top">
+          <span class="tile-num">!</span>
+          <span class="tile-kicker" data-i18n="t4Kicker">Ważne terminy</span>
+        </div>
+        <h2 class="tile-title" data-i18n="t4Title">Kiedy składać dokumenty?</h2>
+        <ul class="deadlines-list">
+          <li data-i18n="t4Line1">• <strong>Do 15 maja</strong> – nabór na semestr zimowy</li>
+          <li data-i18n="t4Line2">• <strong>Do 15 listopada</strong> – nabór na semestr letni</li>
+          <li data-i18n="t4Line3">• <strong>Praktyki (SMP)</strong> – nabór ciągły w trakcie roku</li>
+        </ul>
+      </div>
+      <div class="contact-box" style="margin-top: 12px;">
+        <span data-i18n="t4ContactLabel">Koordynator Wydziałowy (I i II stopień):</span><br>
+        <a href="mailto:joanna.grabowska@pg.edu.pl">joanna.grabowska@pg.edu.pl</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stopka z informacją o prywatności -->
+  <div class="info-panel">
+    <div>
+      <strong style="color: var(--primary); font-size: 14px;" data-i18n="infoTitle">Nie wiesz, od czego zacząć?</strong>
+      <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;" data-i18n="infoDesc">Jeśli to Twój pierwszy kontakt z programem Erasmus+, najpierw zajrzyj do <strong>Przewodnika i Q&A</strong> lub sprawdź listę dostępnych krajów w <strong>Bazie uczelni</strong>. Dopiero gdy wybierzesz 1–2 kierunki, uruchom Kalkulator.</p>
+    </div>
+    <div class="contact-box" data-i18n="privacyNote">
+      <strong>Prywatność i RODO:</strong> Wszystkie narzędzia na tej stronie działają lokalnie w Twojej przeglądarce i nie rejestrują, nie przetwarzają ani nie zapisują żadnych danych osobowych.
+    </div>
+  </div>
+
+  <footer>
+    <span data-i18n="footerText">Wydział Chemiczny Politechniki Gdańskiej • Program Erasmus+</span>
+  </footer>
+</div>
+
+<script>
+  var t = {
+    pl: {
+      navHome: "Start",
+      navCalc: "1. Kalkulator",
+      navUnis: "2. Baza uczelni",
+      navGuide: "3. Przewodnik i Q&A",
+      badge: "Wydział Chemiczny • Politechnika Gdańska",
+      title: "Twoja ścieżka do wyjazdu na Erasmus+",
+      subtitle: "Niezależnie od tego, czy dopiero rozważasz wyjazd, czy masz już wybraną uczelnię — przejdź przez poniższe kroki, aby szybko sprawdzić wymagania i przygotować zgłoszenie.",
+      t1Kicker: "Krok pierwszy",
+      t1Title: "Sprawdź, czy możesz wyjechać",
+      t1Desc: "Odpowiedz na 7 krótkich pytań i w 30 sekund sprawdź wymagania formalne (semestr, dług ECTS, kapitał mobilności, język). Na końcu wygenerujesz gotowego maila ze zgłoszeniem.",
+      t1Action: "Otwórz kalkulator kwalifikacji →",
+      t2Kicker: "Wybór miejsca",
+      t2Title: "Znajdź uczelnię partnerską WCh",
+      t2Desc: "Przeszukuj interaktywną bazę 32 uczelni partnerskich Wydziału Chemicznego według kraju, miasta lub dyscypliny (chemia, inżynieria chemiczna, biotechnologia, ochrona środowiska).",
+      t2Action: "Przeglądaj bazę uczelni →",
+      t3Kicker: "Procedura i obawy",
+      t3Title: "Ścieżka wyjazdu krok po kroku & Q&A",
+      t3Desc: "Dowiedz się, jak ułożyć Learning Agreement, czy stracisz stypendium na PG, jak wyjechać na badania do pracy dyplomowej oraz czym różnią się studia od praktyk Erasmus+.",
+      t3Action: "Czytaj przewodnik i Q&A →",
+      t4Kicker: "Ważne terminy",
+      t4Title: "Kiedy składać dokumenty?",
+      t4Line1: "• <strong>Do 15 maja</strong> – nabór na semestr zimowy",
+      t4Line2: "• <strong>Do 15 listopada</strong> – nabór na semestr letni",
+      t4Line3: "• <strong>Praktyki (SMP)</strong> – nabór ciągły w trakcie roku",
+      t4ContactLabel: "Koordynator Wydziałowy (I i II stopień):",
+      infoTitle: "Nie wiesz, od czego zacząć?",
+      infoDesc: "Jeśli to Twój pierwszy kontakt z programem Erasmus+, najpierw zajrzyj do <strong>Przewodnika i Q&A</strong> lub sprawdź listę dostępnych krajów w <strong>Bazie uczelni</strong>. Dopiero gdy wybierzesz 1–2 kierunki, uruchom Kalkulator.",
+      privacyNote: "<strong>Prywatność i RODO:</strong> Wszystkie narzędzia na tej stronie działają lokalnie w Twojej przeglądarce i nie rejestrują, nie przetwarzają ani nie zapisują żadnych danych osobowych.",
+      footerText: "Wydział Chemiczny Politechniki Gdańskiej • Program Erasmus+"
+    },
+    en: {
+      navHome: "Home",
+      navCalc: "1. Calculator",
+      navUnis: "2. Universities",
+      navGuide: "3. Guide & Q&A",
+      badge: "Faculty of Chemistry • Gdańsk Tech",
+      title: "Your path to Erasmus+ mobility",
+      subtitle: "Whether you are just exploring the idea or already have a destination in mind — follow these steps to quickly check eligibility and prepare your application.",
+      t1Kicker: "First step",
+      t1Title: "Check if you are eligible",
+      t1Desc: "Answer 7 short questions and verify formal requirements in 30 seconds (semester, ECTS debt, mobility capital, language). Generate a ready-to-send email at the end.",
+      t1Action: "Open eligibility calculator →",
+      t2Kicker: "Destination",
+      t2Title: "Find a partner university",
+      t2Desc: "Search our interactive database of 32 Faculty of Chemistry partner universities by country, city, or discipline (chemistry, chemical engineering, biotechnology, environment).",
+      t2Action: "Browse partner universities →",
+      t3Kicker: "Procedure & FAQ",
+      t3Title: "Step-by-step guide & Q&A",
+      t3Desc: "Learn how to prepare a Learning Agreement, keep your Gdańsk Tech scholarships, do thesis research abroad, and understand the difference between studies and traineeships.",
+      t3Action: "Read guide & Q&A →",
+      t4Kicker: "Key deadlines",
+      t4Title: "When to apply?",
+      t4Line1: "• <strong>By May 15</strong> – winter semester applications",
+      t4Line2: "• <strong>By November 15</strong> – summer semester applications",
+      t4Line3: "• <strong>Traineeships (SMP)</strong> – rolling applications",
+      t4ContactLabel: "Departmental Coordinator (1st & 2nd cycle):",
+      infoTitle: "Not sure where to start?",
+      infoDesc: "If this is your first time considering Erasmus+, start with the <strong>Guide & Q&A</strong> or explore available countries in the <strong>Universities Database</strong>. Once you pick 1–2 options, run the Calculator.",
+      privacyNote: "<strong>Privacy & GDPR:</strong> All tools on this site run 100% locally in your browser and do not collect, process, or store any personal data.",
+      footerText: "Faculty of Chemistry, Gdańsk University of Technology • Erasmus+ Programme"
+    }
+  };
+
+  function ustawJezyk(lang) {
+    document.documentElement.lang = lang;
+    document.getElementById('btn-lang-pl').classList.toggle('active', lang === 'pl');
+    document.getElementById('btn-lang-en').classList.toggle('active', lang === 'en');
+
+    var els = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < els.length; i++) {
+      var key = els[i].getAttribute('data-i18n');
+      if (t[lang][key]) {
+        els[i].innerHTML = t[lang][key];
+      }
+    }
+
+    document.getElementById('nav-home').href = 'index.html?lang=' + lang;
+    document.getElementById('nav-calc').href = 'kalkulator.html?lang=' + lang;
+    document.getElementById('nav-unis').href = 'uczelnie.html?lang=' + lang;
+    document.getElementById('nav-guide').href = 'przewodnik.html?lang=' + lang;
+    document.getElementById('tile-calc').href = 'kalkulator.html?lang=' + lang;
+    document.getElementById('tile-unis').href = 'uczelnie.html?lang=' + lang;
+    document.getElementById('tile-guide').href = 'przewodnik.html?lang=' + lang;
+  }
+
+  (function init() {
+    var langParam = 'pl';
+    try {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('lang') === 'en') langParam = 'en';
+    } catch (e) {}
+    ustawJezyk(langParam);
+  })();
+</script>
+
+</body>
+</html>
