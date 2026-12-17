@@ -293,6 +293,7 @@
       margin-left: 8px;
     }
 
+    /* Podpowiedź pod całą listą (dla kafelków 2-kolumnowych) */
     .inline-hint-box {
       margin-top: 10px;
       padding: 11px 13px;
@@ -301,6 +302,35 @@
       line-height: 1.45;
       display: none;
       animation: fadeIn 0.2s ease-out;
+    }
+
+    /* Podpowiedź bezpośrednio pod wybranym kafelkiem (dla list jednokolumnowych) */
+    .tile-option-hint {
+      display: none;
+      margin: -2px 0 4px 0;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    .hint-info {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+    }
+
+    .hint-warn {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+    }
+
+    .hint-danger {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
     }
 
     @keyframes fadeIn {
@@ -413,7 +443,7 @@
       font-size: 13px;
     }
 
-    .links-box a, .inline-hint-box a {
+    .links-box a, .inline-hint-box a, .tile-option-hint a {
       color: var(--primary);
       font-weight: 600;
       word-break: break-word;
@@ -592,20 +622,25 @@
           <input type="radio" name="umowa" value="tak" checked onchange="obliczWynik()">
           <div class="tile-content" data-i18n="q1_opt1">Tak, znajduje się na liście umów WCh</div>
         </label>
+
         <label class="tile-label">
           <input type="radio" name="umowa" value="nie" onchange="obliczWynik()">
           <div class="tile-content" data-i18n="q1_opt2">Nie ma podpisanej umowy z WCh</div>
         </label>
+        <div id="info-umowa-nie" class="tile-option-hint hint-danger"></div>
+
         <label class="tile-label">
           <input type="radio" name="umowa" value="nie_wiem" onchange="obliczWynik()">
           <div class="tile-content" data-i18n="q1_opt3">Nie wiem / chcę sprawdzić listę</div>
         </label>
+        <div id="info-umowa-niewiem" class="tile-option-hint hint-info"></div>
+
         <label class="tile-label">
           <input type="radio" name="umowa" value="nie_wybralem" onchange="obliczWynik()">
           <div class="tile-content" data-i18n="q1_opt4">Jeszcze nie wybrałem/-am uczelni</div>
         </label>
+        <div id="info-umowa-niewybralem" class="tile-option-hint hint-warn"></div>
       </div>
-      <div id="info-umowa" class="inline-hint-box"></div>
     </div>
 
     <div class="card" id="card-studia-kiedy">
@@ -654,16 +689,19 @@
           <input type="radio" name="prak_miejsce" value="tak_list" checked onchange="obliczWynik()">
           <div class="tile-content" data-i18n="qp1_opt1">Tak, mam firmę oraz invitation letter</div>
         </label>
+
         <label class="tile-label">
           <input type="radio" name="prak_miejsce" value="tak_bez_listu" onchange="obliczWynik()">
           <div class="tile-content" data-i18n="qp1_opt2">Tak, mam wybraną firmę, ale nie mam jeszcze invitation letter</div>
         </label>
+        <div id="info-prak-bezlistu" class="tile-option-hint hint-warn"></div>
+
         <label class="tile-label">
           <input type="radio" name="prak_miejsce" value="szukam" onchange="obliczWynik()">
           <div class="tile-content" data-i18n="qp1_opt3">Nie, dopiero szukam</div>
         </label>
+        <div id="info-prak-szukam" class="tile-option-hint hint-info"></div>
       </div>
-      <div id="info-prak-miejsce" class="inline-hint-box"></div>
     </div>
 
     <div class="card" id="card-praktyki-kiedy" style="display: none;">
@@ -676,12 +714,13 @@
           <input type="radio" name="prak_kiedy" value="studia" checked onchange="obliczWynik()">
           <div class="tile-content" data-i18n="qp2_opt1">W trakcie trwania semestru lub w wakacje</div>
         </label>
+
         <label class="tile-label">
           <input type="radio" name="prak_kiedy" value="absolwent" onchange="obliczWynik()">
           <div class="tile-content" data-i18n="qp2_opt2">Jako absolwent (do 12 miesięcy po obronie)</div>
         </label>
+        <div id="info-prak-absolwent" class="tile-option-hint hint-warn"></div>
       </div>
-      <div id="info-prak-kiedy" class="inline-hint-box"></div>
     </div>
 
     <div class="card" id="card-praktyki-okres" style="display: none;">
@@ -740,20 +779,24 @@
           <input type="radio" name="etap" value="lic_1" onchange="obliczWynik()">
           <div class="tile-content" data-i18n="q4_opt1">I stopień (inż.): 1. lub 2. semestr</div>
         </label>
+        <div id="info-etap-lic1" class="tile-option-hint hint-warn"></div>
+
         <label class="tile-label">
           <input type="radio" name="etap" value="lic_wyzej" checked onchange="obliczWynik()">
           <div class="tile-content" data-i18n="q4_opt2">I stopień (inż.): 3. semestr lub wyższy</div>
         </label>
+
         <label class="tile-label">
           <input type="radio" name="etap" value="mgr" onchange="obliczWynik()">
           <div class="tile-content" data-i18n="q4_opt3">II stopień (studia magisterskie)</div>
         </label>
+
         <label class="tile-label">
           <input type="radio" name="etap" value="dokt" onchange="obliczWynik()">
           <div class="tile-content" data-i18n="q4_opt4">Szkoła Doktorska</div>
         </label>
+        <div id="info-etap-dokt" class="tile-option-hint hint-warn"></div>
       </div>
-      <div id="info-etap" class="inline-hint-box"></div>
     </div>
 
     <div class="card" id="card-zaleglosci">
@@ -800,20 +843,25 @@
           <input type="radio" name="jezyk" value="posiadam" checked onchange="obliczWynik()">
           <div class="tile-content" data-i18n="q7_opt1">Posiadam wymagany certyfikat językowy</div>
         </label>
+
         <label class="tile-label">
           <input type="radio" name="jezyk" value="nie_nie_wymaga" onchange="obliczWynik()">
           <div class="tile-content" data-i18n="q7_opt2">Nie posiadam, a instytucja przyjmująca go NIE wymaga</div>
         </label>
+        <div id="info-jezyk-nieniewymaga" class="tile-option-hint hint-info"></div>
+
         <label class="tile-label">
           <input type="radio" name="jezyk" value="nie_wymaga" onchange="obliczWynik()">
           <div class="tile-content" data-i18n="q7_opt3">Nie posiadam, a instytucja przyjmująca go WYMAGA</div>
         </label>
+        <div id="info-jezyk-niewymaga" class="tile-option-hint hint-warn"></div>
+
         <label class="tile-label">
           <input type="radio" name="jezyk" value="nie_nie_wiem" onchange="obliczWynik()">
           <div class="tile-content" data-i18n="q7_opt4">Nie posiadam i nie wiem, czy jest wymagany</div>
         </label>
+        <div id="info-jezyk-nieniewiem" class="tile-option-hint hint-danger"></div>
       </div>
-      <div id="info-jezyk" class="inline-hint-box"></div>
     </div>
 
     <!-- Panel podsumowania i wyników -->
@@ -1140,7 +1188,6 @@
     const dzis = new Date();
     const rok = dzis.getFullYear();
 
-    // Zaktualizowane terminy: semestr letni do 5 marca, semestr zimowy do 15 października
     const terminMarzec = new Date(rok, 2, 5, 23, 59, 59);
     const terminPazdziernik = new Date(rok, 9, 15, 23, 59, 59);
 
@@ -1183,6 +1230,13 @@
     obliczWynik();
   }
 
+  function setHint(id, show, html) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.style.display = show ? 'block' : 'none';
+    if (show && html !== undefined) el.innerHTML = html;
+  }
+
   function zaktualizujWidocznoscINumeracje(typ) {
     const show = (id, visible) => {
       document.getElementById(id).style.display = visible ? 'block' : 'none';
@@ -1198,7 +1252,6 @@
 
     show('card-krotkie-program', typ === 'krotkie');
 
-    // Aktualizacja numeracji pytań
     const setNum = (attr, num) => {
       const el = document.querySelector(`[data-step="${attr}"]`);
       if (el) el.innerText = num;
@@ -1212,7 +1265,6 @@
       setNum('etap', '2'); setNum('zaleglosci', '3'); setNum('kapital', '4'); setNum('jezyk', '5');
     }
 
-    // Aktualizacja etykiety i placeholdera dla instytucji przyjmującej w formularzu mailowym
     const labelHost = document.getElementById('label-host');
     const inputHost = document.getElementById('stud-uczelnia');
     const isEn = (aktualnyJezyk === 'en');
@@ -1250,34 +1302,17 @@
       const okres = document.querySelector('input[name="okres"]:checked').value;
       planowaneMiesiace = (okres === '2_semestry') ? 10 : 5;
 
-      const infoUmowa = document.getElementById('info-umowa');
-      if (umowa === 'nie_wiem') {
-        infoUmowa.style.display = 'block';
-        infoUmowa.style.background = '#eff6ff';
-        infoUmowa.style.border = '1px solid #bfdbfe';
-        infoUmowa.style.color = '#1e40af';
-        infoUmowa.innerHTML = isEn
-          ? `Browse available agreements: <a href="uczelnie.html?lang=en" style="font-weight:700; text-decoration:underline;">Faculty of Chemistry Partner Universities Database →</a>`
-          : `Sprawdź dostępne umowy: <a href="uczelnie.html?lang=pl" style="font-weight:700; text-decoration:underline;">Wyszukiwarka uczelni partnerskich WCh PG →</a>`;
-      } else if (umowa === 'nie') {
-        infoUmowa.style.display = 'block';
-        infoUmowa.style.background = '#fef2f2';
-        infoUmowa.style.border = '1px solid #fecaca';
-        infoUmowa.style.color = '#991b1b';
-        infoUmowa.innerHTML = isEn
-          ? `<strong>Important:</strong> Contact the coordinator to check if a new agreement can be initiated (takes many months).`
-          : `<strong>Ważne:</strong> Skontaktuj się z koordynatorem w celu ustalenia, czy możliwe jest podpisanie nowej umowy (proces trwa wiele miesięcy).`;
-      } else if (umowa === 'nie_wybralem') {
-        infoUmowa.style.display = 'block';
-        infoUmowa.style.background = '#fffbeb';
-        infoUmowa.style.border = '1px solid #fde68a';
-        infoUmowa.style.color = '#92400e';
-        infoUmowa.innerHTML = isEn
-          ? `Start by choosing a host university from the <a href="uczelnie.html?lang=en" style="font-weight:700; text-decoration:underline;">Faculty's agreements list</a>.`
-          : `Zacznij od wyboru uczelni z <a href="uczelnie.html?lang=pl" style="font-weight:700; text-decoration:underline;">bazy uczelni partnerskich WCh</a>.`;
-      } else {
-        infoUmowa.style.display = 'none';
-      }
+      setHint('info-umowa-nie', umowa === 'nie', isEn
+        ? `<strong>Important:</strong> Contact the coordinator to check if a new agreement can be initiated (takes many months).`
+        : `<strong>Ważne:</strong> Skontaktuj się z koordynatorem w celu ustalenia, czy możliwe jest podpisanie nowej umowy (proces trwa wiele miesięcy).`);
+
+      setHint('info-umowa-niewiem', umowa === 'nie_wiem', isEn
+        ? `Browse available agreements: <a href="uczelnie.html?lang=en" style="font-weight:700; text-decoration:underline;">Faculty of Chemistry Partner Universities Database →</a>`
+        : `Sprawdź dostępne umowy: <a href="uczelnie.html?lang=pl" style="font-weight:700; text-decoration:underline;">Wyszukiwarka uczelni partnerskich WCh PG →</a>`);
+
+      setHint('info-umowa-niewybralem', umowa === 'nie_wybralem', isEn
+        ? `Start by choosing a host university from the <a href="uczelnie.html?lang=en" style="font-weight:700; text-decoration:underline;">Faculty's agreements list</a>.`
+        : `Zacznij od wyboru uczelni z <a href="uczelnie.html?lang=pl" style="font-weight:700; text-decoration:underline;">bazy uczelni partnerskich WCh</a>.`);
 
       if (umowa === 'nie_wiem') {
         blokady.push(isEn ? "Check whether an active bilateral agreement exists with your chosen university." : "Musisz najpierw sprawdzić, czy wybrana uczelnia znajduje się na liście umów WCh PG.");
@@ -1302,41 +1337,23 @@
       const prakKiedy = document.querySelector('input[name="prak_kiedy"]:checked').value;
       planowaneMiesiace = parseInt(document.querySelector('input[name="prak_okres"]:checked').value, 10);
 
-      const infoPrakMiejsce = document.getElementById('info-prak-miejsce');
+      setHint('info-prak-bezlistu', prakMiejsce === 'tak_bez_listu', isEn
+        ? `<strong>Important:</strong> An <em>invitation letter</em> from the host institution will be required at the recruitment stage.`
+        : `<strong>Ważne:</strong> Dokument <em>invitation letter</em> (list intencyjny / potwierdzenie przyjęcia) będzie wymagany na etapie rekrutacji.`);
+
+      setHint('info-prak-szukam', prakMiejsce === 'szukam', isEn
+        ? `Tip: Check offers at <a href="https://erasmusintern.org" target="_blank" rel="noopener" style="font-weight:700; text-decoration:underline;">erasmusintern.org</a> or ask Faculty lecturers about cooperating labs abroad.`
+        : `Wskazówka: Sprawdź oferty na <a href="https://erasmusintern.org" target="_blank" rel="noopener" style="font-weight:700; text-decoration:underline;">erasmusintern.org</a> lub zapytaj prowadzących na WCh o współpracujące laboratoria za granicą.`);
+
       if (prakMiejsce === 'szukam') {
-        infoPrakMiejsce.style.display = 'block';
-        infoPrakMiejsce.style.background = '#eff6ff';
-        infoPrakMiejsce.style.border = '1px solid #bfdbfe';
-        infoPrakMiejsce.style.color = '#1e40af';
-        infoPrakMiejsce.innerHTML = isEn
-          ? `Tip: Check offers at <a href="https://erasmusintern.org" target="_blank" rel="noopener" style="font-weight:700; text-decoration:underline;">erasmusintern.org</a> or ask Faculty lecturers about cooperating labs abroad.`
-          : `Wskazówka: Sprawdź oferty na <a href="https://erasmusintern.org" target="_blank" rel="noopener" style="font-weight:700; text-decoration:underline;">erasmusintern.org</a> lub zapytaj prowadzących na WCh o współpracujące laboratoria za granicą.`;
         blokady.push(isEn ? "You need to find a host company/lab before submitting formal traineeship documents." : "Przed złożeniem wniosku musisz znaleźć instytucję przyjmującą gotową przyjąć Cię na praktyki.");
       } else if (prakMiejsce === 'tak_bez_listu') {
-        infoPrakMiejsce.style.display = 'block';
-        infoPrakMiejsce.style.background = '#fffbeb';
-        infoPrakMiejsce.style.border = '1px solid #fde68a';
-        infoPrakMiejsce.style.color = '#92400e';
-        infoPrakMiejsce.innerHTML = isEn
-          ? `<strong>Important:</strong> An <em>invitation letter</em> from the host institution will be required at the recruitment stage.`
-          : `<strong>Ważne:</strong> Dokument <em>invitation letter</em> (list intencyjny / potwierdzenie przyjęcia) będzie wymagany na etapie rekrutacji.`;
         blokady.push(isEn ? "An invitation letter from the host institution is required at the recruitment stage." : "Na etapie rekrutacji wymagane jest posiadanie listu intencyjnego (invitation letter) od instytucji przyjmującej.");
-      } else {
-        infoPrakMiejsce.style.display = 'none';
       }
 
-      const infoPrakKiedy = document.getElementById('info-prak-kiedy');
-      if (prakKiedy === 'absolwent') {
-        infoPrakKiedy.style.display = 'block';
-        infoPrakKiedy.style.background = '#fffbeb';
-        infoPrakKiedy.style.border = '1px solid #fde68a';
-        infoPrakKiedy.style.color = '#92400e';
-        infoPrakKiedy.innerHTML = isEn
-          ? `<strong>Crucial rule:</strong> Graduate traineeships must be applied for and qualified <strong>BEFORE your thesis defense</strong>!`
-          : `<strong>Bardzo ważne:</strong> Wniosek na praktyki absolwenckie musisz złożyć i uzyskać kwalifikację <strong>jeszcze PRZED obroną pracy dyplomowej</strong>!`;
-      } else {
-        infoPrakKiedy.style.display = 'none';
-      }
+      setHint('info-prak-absolwent', prakKiedy === 'absolwent', isEn
+        ? `<strong>Crucial rule:</strong> Graduate traineeships must be applied for and qualified <strong>BEFORE your thesis defense</strong>!`
+        : `<strong>Bardzo ważne:</strong> Wniosek na praktyki absolwenckie musisz złożyć i uzyskać kwalifikację <strong>jeszcze PRZED obroną pracy dyplomowej</strong>!`);
 
       terminyWskazowki.push(isEn
         ? "<strong>Rolling recruitment:</strong> Applications for traineeships are accepted continuously (typically submit documents at least ~4–6 weeks before departure)."
@@ -1346,7 +1363,7 @@
     // --- ŚCIEŻKA: KRÓTKIE MOBILNOŚCI (5–30 DNI + VIRTUAL) ---
     if (typ === 'krotkie') {
       const krotkieProg = document.querySelector('input[name="krotkie_prog"]:checked').value;
-      planowaneMiesiace = 1; // przybliżenie do weryfikacji limitu 12 mies.
+      planowaneMiesiace = 1;
 
       const infoKrotkie = document.getElementById('info-krotkie-prog');
       if (krotkieProg === 'nie') {
@@ -1368,31 +1385,22 @@
     }
 
     // --- WALIDACJE WSPÓLNE ---
-    const infoEtap = document.getElementById('info-etap');
+    setHint('info-etap-lic1', etap === 'lic_1', isEn
+      ? `<strong>Important notice:</strong> You can take part in the recruitment starting from the <strong>3rd semester</strong> of 1st cycle studies.`
+      : `<strong>Ważna informacja:</strong> W rekrutacji na wyjazd możesz wziąć udział dopiero będąc na <strong>3. semestrze</strong> studiów I stopnia.`);
+
+    setHint('info-etap-dokt', etap === 'dokt', isEn
+      ? `<strong>Notice for PhD students:</strong> For mobilities within the Doctoral School, please contact the <strong>Gdańsk Tech Doctoral School Office</strong> directly.`
+      : `<strong>Informacja dla doktorantów:</strong> Koordynator wydziałowy obsługuje studentów I i II stopnia. Skontaktuj się bezpośrednio z <strong>Biurem Szkoły Doktorskiej PG</strong>.`);
+
     if (etap === 'dokt') {
-      infoEtap.style.display = 'block';
-      infoEtap.style.background = '#fffbeb';
-      infoEtap.style.border = '1px solid #fde68a';
-      infoEtap.style.color = '#92400e';
-      infoEtap.innerHTML = isEn
-        ? `<strong>Notice for PhD students:</strong> For mobilities within the Doctoral School, please contact the <strong>Gdańsk Tech Doctoral School Office</strong> directly.`
-        : `<strong>Informacja dla doktorantów:</strong> Koordynator wydziałowy obsługuje studentów I i II stopnia. Skontaktuj się bezpośrednio z <strong>Biurem Szkoły Doktorskiej PG</strong>.`;
       blokady.push(isEn
         ? "You are a Doctoral School student. Please contact the Doctoral School Office."
         : "Jesteś doktorantem w Szkole Doktorskiej. Kwalifikację prowadzi Szkoła Doktorska PG.");
     } else if (etap === 'lic_1') {
-      infoEtap.style.display = 'block';
-      infoEtap.style.background = '#fffbeb';
-      infoEtap.style.border = '1px solid #fde68a';
-      infoEtap.style.color = '#92400e';
-      infoEtap.innerHTML = isEn
-        ? `<strong>Important notice:</strong> You can take part in the recruitment starting from the <strong>3rd semester</strong> of 1st cycle studies.`
-        : `<strong>Ważna informacja:</strong> W rekrutacji na wyjazd możesz wziąć udział dopiero będąc na <strong>3. semestrze</strong> studiów I stopnia.`;
       blokady.push(isEn
         ? "Participation in the recruitment is possible starting from the 3rd semester of 1st cycle studies."
         : "W rekrutacji można wziąć udział dopiero będąc na 3. semestrze studiów I stopnia.");
-    } else {
-      infoEtap.style.display = 'none';
     }
 
     const infoZaleglosci = document.getElementById('info-zaleglosci');
@@ -1425,34 +1433,17 @@
         : `Planowany wyjazd (~${planowaneMiesiace} mies.) przekracza pozostały kapitał (${pozostalyKapital} mies.).`);
     }
 
-    const infoJezyk = document.getElementById('info-jezyk');
-    if (jezyk === 'nie_nie_wymaga') {
-      infoJezyk.style.display = 'block';
-      infoJezyk.style.background = '#eff6ff';
-      infoJezyk.style.border = '1px solid #bfdbfe';
-      infoJezyk.style.color = '#1e40af';
-      infoJezyk.innerHTML = isEn
-        ? `<strong>Important notice:</strong> Before qualification, you may need a <strong>brief language interview with the Faculty Coordinator</strong>.`
-        : `<strong>Ważna informacja:</strong> Przed kwalifikacją odbędziesz <strong>krótką rozmowę z koordynatorem wydziałowym w języku obcym</strong>, aby potwierdzić jego znajomość.`;
-    } else if (jezyk === 'nie_wymaga') {
-      infoJezyk.style.display = 'block';
-      infoJezyk.style.background = '#fffbeb';
-      infoJezyk.style.border = '1px solid #fde68a';
-      infoJezyk.style.color = '#92400e';
-      infoJezyk.innerHTML = isEn
-        ? `You can take an exam at the Gdańsk Tech Language Centre (CJO), though note that not all hosts accept internal certificates.`
-        : `Możesz uzyskać zaświadczenie w CJO PG, jednak pamiętaj, że nie wszystkie instytucje zagraniczne honorują egzaminy uczelniane.`;
-    } else if (jezyk === 'nie_nie_wiem') {
-      infoJezyk.style.display = 'block';
-      infoJezyk.style.background = '#fef2f2';
-      infoJezyk.style.border = '1px solid #fecaca';
-      infoJezyk.style.color = '#991b1b';
-      infoJezyk.innerHTML = isEn
-        ? `Verify language requirements directly with the host institution.`
-        : `Sprawdź jak najszybciej wymogi językowe na stronie instytucji przyjmującej.`;
-    } else {
-      infoJezyk.style.display = 'none';
-    }
+    setHint('info-jezyk-nieniewymaga', jezyk === 'nie_nie_wymaga', isEn
+      ? `<strong>Important notice:</strong> Before qualification, you may need a <strong>brief language interview with the Faculty Coordinator</strong>.`
+      : `<strong>Ważna informacja:</strong> Przed kwalifikacją odbędziesz <strong>krótką rozmowę z koordynatorem wydziałowym w języku obcym</strong>, aby potwierdzić jego znajomość.`);
+
+    setHint('info-jezyk-niewymaga', jezyk === 'nie_wymaga', isEn
+      ? `You can take an exam at the Gdańsk Tech Language Centre (CJO), though note that not all hosts accept internal certificates.`
+      : `Możesz uzyskać zaświadczenie w CJO PG, jednak pamiętaj, że nie wszystkie instytucje zagraniczne honorują egzaminy uczelniane.`);
+
+    setHint('info-jezyk-nieniewiem', jezyk === 'nie_nie_wiem', isEn
+      ? `Verify language requirements directly with the host institution.`
+      : `Sprawdź jak najszybciej wymogi językowe na stronie instytucji przyjmującej.`);
 
     // --- WYŚWIETLENIE WYNIKU ---
     const sekcja = document.getElementById('wynik-sekcja');
