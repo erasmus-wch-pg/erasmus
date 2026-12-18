@@ -31,7 +31,6 @@
       padding: 0;
     }
 
-
     /* UJEDNOLICONA TYPOGRAFIA I NAWIGACJA DLA WSZYSTKICH STRON */
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -41,6 +40,11 @@
       padding: 16px 12px 60px;
       display: flex;
       justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
     }
 
     .top-bar {
@@ -70,38 +74,6 @@
       border-radius: 9px;
       transition: all 0.15s ease;
       white-space: nowrap;
-    }
-
-    .nav-tab.active {
-      background: #fff;
-      color: var(--primary);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-    }
-
-    h1 {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--primary);
-      line-height: 1.3;
-      margin-bottom: 6px;
-    }
-
-    p.subtitle {
-      font-size: 13.5px;
-      color: var(--text-muted);
-    }
-    
-    .container {
-      width: 100%;
-      max-width: 960px;
-    }
-
-    .nav-tabs {
-      display: inline-flex;
-      background: #e2e8f0;
-      border-radius: 12px;
-      padding: 4px;
-      gap: 4px;
     }
 
     .nav-tab:hover {
@@ -157,6 +129,19 @@
       padding: 5px 12px;
       border-radius: 20px;
       margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    p.subtitle {
+      font-size: 13.5px;
+      color: var(--text-muted);
     }
 
     .info-banner {
@@ -375,7 +360,7 @@
   </header>
 
   <div class="info-banner" data-i18n="banner">
-    <strong>Wskazówka:</strong> Przefiltruj listę według kraju lub dyscypliny. Kliknij <strong>„Wybierz →”</strong> przy wybranej uczelni, aby automatycznie przenieść jej nazwę do formularza kwalifikacyjnego. Przed złożeniem dokumentów zawsze zweryfikuj ofertę przedmiotów (<em>Incoming Students</em>) i wymogi językowe na stronie wybranej uczelni.
+    <strong>Wskazówka:</strong> Poniższa baza dotyczy <strong>wyjazdów na studia (długich)</strong>. Przefiltruj listę według kraju lub dyscypliny i kliknij <strong>„Wybierz →”</strong>, aby przenieść uczelnię do kalkulatora. Planujesz praktyki lub BIP? Nie musisz wybierać instytucji z tej listy — możesz aplikować do dowolnej firmy lub laboratorium w Europie.
   </div>
 
   <section class="filters-card">
@@ -432,13 +417,14 @@
 
   var t = {
     pl: {
-      navCalc: "1. Kalkulator kwalifikacji",
-      navUnis: "2. Baza uczelni WCh",
+      navHome: "Start",
+      navCalc: "1. Kalkulator",
+      navUnis: "2. Baza uczelni",
       navGuide: "3. Przewodnik i Q&A",
       badge: "Politechnika Gdańska",
       title: "Uczelnie Partnerskie Erasmus+",
       subtitle: "Wydział Chemiczny • Wykaz aktywnych umów bilateralnych (stan na 19.10.2026)",
-      banner: "<strong>Wskazówka:</strong> Przefiltruj listę według kraju lub dyscypliny. Kliknij <strong>„Wybierz →”</strong> przy wybranej uczelni, aby automatycznie przenieść jej nazwę do formularza kwalifikacyjnego. Przed złożeniem dokumentów zawsze zweryfikuj ofertę przedmiotów (<em>Incoming Students</em>) i wymogi językowe na stronie wybranej uczelni.",
+      banner: "<strong>Wskazówka:</strong> Poniższa baza dotyczy <strong>wyjazdów na studia (długich)</strong>. Przefiltruj listę według kraju lub dyscypliny i kliknij <strong>„Wybierz →”</strong>, aby przenieść uczelnię do kalkulatora. Planujesz praktyki lub BIP? Nie musisz wybierać instytucji z tej listy — możesz aplikować do dowolnej firmy lub laboratorium w Europie.",
       filterSearchLabel: "Szukaj (uczelnia, miasto, kod)",
       searchPlaceholder: "np. Barcelona, Chalmers, E GRANADA01...",
       filterCountryLabel: "Kraj",
@@ -457,13 +443,14 @@
       footerText: "Wydział Chemiczny Politechniki Gdańskiej • Program Erasmus+ (narzędzie nie gromadzi danych osobowych)"
     },
     en: {
-      navCalc: "1. Eligibility Calculator",
-      navUnis: "2. Faculty Agreements List",
-      navGuide: "3. Step-by-Step & Q&A",
+      navHome: "Home",
+      navCalc: "1. Calculator",
+      navUnis: "2. Universities",
+      navGuide: "3. Guide & Q&A",
       badge: "Gdańsk University of Technology",
       title: "Erasmus+ Partner Universities",
       subtitle: "Faculty of Chemistry • Active bilateral agreements (as of 19.10.2026)",
-      banner: "<strong>Tip:</strong> Filter the list by country or study field. Click <strong>“Select →”</strong> next to your chosen university to automatically pre-fill its name in the eligibility calculator. Always verify the course catalogue (<em>Incoming Students</em>) and language requirements on the host university's website before applying.",
+      banner: "<strong>Tip:</strong> This database covers <strong>long-term study mobility</strong>. Filter by country or discipline and click <strong>“Select →”</strong> to pre-fill your university in the calculator. Planning a traineeship or BIP? You do not need to pick from this list — you can apply to any company or lab in Europe.",
       filterSearchLabel: "Search (university, city, code)",
       searchPlaceholder: "e.g. Barcelona, Chalmers, E GRANADA01...",
       filterCountryLabel: "Country",
@@ -543,7 +530,6 @@
     var prevField = fieldFilter.value;
     var isEn = (aktualnyJezyk === 'en');
 
-    // Lista unikalnych krajów
     var countrySet = {};
     for (var i = 0; i < universities.length; i++) {
       var cName = isEn ? universities[i].countryEN : universities[i].countryPL;
@@ -564,7 +550,6 @@
       countryFilter.value = prevCountry;
     }
 
-    // Lista obszarów
     fieldFilter.innerHTML = '<option value="">' + t[aktualnyJezyk].allFields + '</option>';
     for (var k = 0; k < fieldsMap.length; k++) {
       var fOpt = document.createElement("option");
@@ -633,7 +618,7 @@
         var partnerBadge = uni.isPartnerCountry ? '<span class="tag tag-partner">' + t[aktualnyJezyk].partnerBadge + '</span>' : '';
         var noteHtml = nText ? '<div class="uni-note">' + nText + '</div>' : '';
         var uniParam = encodeURIComponent(uni.name + ' (' + cName + ')');
-        var selectUrl = 'index.html?uni=' + uniParam + '&lang=' + aktualnyJezyk;
+        var selectUrl = 'kalkulator.html?uni=' + uniParam + '&lang=' + aktualnyJezyk;
 
         var row = document.createElement("tr");
         row.innerHTML =
@@ -665,6 +650,10 @@
 
     document.getElementById('btn-lang-pl').classList.toggle('active', lang === 'pl');
     document.getElementById('btn-lang-en').classList.toggle('active', lang === 'en');
+
+    document.getElementById('nav-home').href = 'index.html?lang=' + lang;
+    document.getElementById('nav-calc').href = 'kalkulator.html?lang=' + lang;
+    document.getElementById('nav-unis').href = 'uczelnie.html?lang=' + lang;
     document.getElementById('nav-guide').href = 'przewodnik.html?lang=' + lang;
 
     var elements = document.querySelectorAll('[data-i18n]');
@@ -676,13 +665,11 @@
     }
 
     document.getElementById("searchInput").placeholder = t[lang].searchPlaceholder;
-    document.getElementById('nav-calc').href = 'index.html?lang=' + lang;
 
     populateFilters();
     renderTable();
   }
 
-  // Natychmiastowa inicjalizacja po załadowaniu dokumentu
   (function init() {
     var langParam = 'pl';
     try {
