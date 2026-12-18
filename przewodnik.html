@@ -22,8 +22,6 @@
       --success-bg: #ecfdf5;
       --success-border: #a7f3d0;
       --success-text: #065f46;
-      --danger-bg: #fef2f2;
-      --danger-text: #991b1b;
       --radius: 14px;
     }
 
@@ -148,7 +146,7 @@
       font-size: 16px;
       font-weight: 800;
       color: var(--primary);
-      margin: 26px 0 12px 2px;
+      margin: 24px 0 12px 2px;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -157,10 +155,9 @@
     .table-card {
       background: var(--card-bg);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+      border-radius: 10px;
       overflow-x: auto;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     table {
@@ -217,6 +214,11 @@
       margin-bottom: 10px;
       box-shadow: 0 1px 3px rgba(0,0,0,0.03);
       overflow: hidden;
+    }
+
+    .accordion-item.highlight {
+      border-color: #bfdbfe;
+      background: #fdfeff;
     }
 
     .accordion-header {
@@ -339,130 +341,24 @@
       color: var(--warning-text);
     }
 
-    /* ========== GENERATOR TABELI PRZEDMIOTÓW (LA) ========== */
-    .la-builder-card {
-      background: var(--card-bg);
-      border: 2px solid var(--primary);
-      border-radius: var(--radius);
-      padding: 20px;
-      margin-top: 14px;
-      box-shadow: 0 4px 12px rgba(0, 51, 102, 0.06);
-    }
-
-    .la-meta-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    @media (max-width: 640px) {
-      .la-meta-grid { grid-template-columns: 1fr; }
-    }
-
-    .la-field label {
-      display: block;
-      font-size: 11.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    .la-input {
-      width: 100%;
-      padding: 9px 11px;
-      border: 1.5px solid var(--border);
-      border-radius: 8px;
-      font-size: 13px;
-      font-family: inherit;
-      color: var(--text-main);
-      background: #fff;
-    }
-
-    .la-input:focus {
-      outline: none;
-      border-color: var(--primary);
-    }
-
-    .la-input-ects {
-      width: 72px;
-      text-align: center;
-      font-weight: 700;
-    }
-
-    .btn-remove-row {
-      background: var(--danger-bg);
-      color: var(--danger-text);
-      border: 1px solid #fecaca;
-      border-radius: 6px;
-      padding: 6px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-add-row {
+    .inline-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 9px 14px;
       background: var(--primary-light);
       color: var(--primary);
-      border: 1.5px dashed var(--primary);
-      border-radius: 8px;
-      padding: 9px 14px;
+      border: 1.5px solid var(--primary);
+      border-radius: 9px;
       font-size: 13px;
       font-weight: 700;
-      cursor: pointer;
-      width: 100%;
-      margin: 10px 0 14px;
+      text-decoration: none;
     }
 
-    .la-totals-row td {
-      background: #f1f5f9;
-      font-weight: 800;
-      color: var(--primary);
-      font-size: 13.5px;
-    }
-
-    .la-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 14px;
-    }
-
-    .btn-primary {
+    .inline-cta-btn:hover {
       background: var(--primary);
       color: #fff;
-      text-decoration: none;
-      padding: 10px 16px;
-      border-radius: 9px;
-      font-size: 13px;
-      font-weight: 700;
-      border: none;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .btn-outline {
-      background: #fff;
-      color: var(--primary);
-      border: 1.5px solid var(--primary);
-      text-decoration: none;
-      padding: 9px 16px;
-      border-radius: 9px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .print-only-header,
-    .print-only-signatures {
-      display: none;
     }
 
     .cta-card {
@@ -493,79 +389,32 @@
       flex-wrap: wrap;
     }
 
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      text-decoration: none;
+      padding: 9px 16px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
     footer {
       text-align: center;
       margin-top: 30px;
       font-size: 12px;
       color: var(--text-muted);
-    }
-
-    /* ========== STYLE WYDRUKU / ZAPISU DO PDF ========== */
-    @media print {
-      body {
-        background: #fff;
-        padding: 0;
-      }
-      .top-bar,
-      header,
-      .section-heading,
-      #schedule-container,
-      #steps-container,
-      #scoring-container,
-      #qa-container,
-      .cta-card,
-      footer,
-      .no-print {
-        display: none !important;
-      }
-      #la-print-section {
-        display: block !important;
-        border: none !important;
-        box-shadow: none !important;
-        padding: 0 !important;
-        margin: 0 !important;
-      }
-      .print-only-header {
-        display: block !important;
-        text-align: center;
-        margin-bottom: 18px;
-        border-bottom: 2px solid #003366;
-        padding-bottom: 10px;
-      }
-      .print-only-header h2 {
-        font-size: 18px;
-        color: #003366;
-        margin-bottom: 4px;
-      }
-      .print-only-signatures {
-        display: grid !important;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 24px;
-        margin-top: 40px;
-        font-size: 11px;
-        text-align: center;
-      }
-      .sig-line {
-        border-top: 1px solid #334155;
-        padding-top: 6px;
-        margin-top: 36px;
-      }
-      .la-input {
-        border: none !important;
-        padding: 2px 0 !important;
-        background: transparent !important;
-        font-size: 12px !important;
-      }
-      .table-card {
-        border: 1px solid #94a3b8 !important;
-        box-shadow: none !important;
-        overflow: visible !important;
-      }
-      th, td {
-        border: 1px solid #94a3b8 !important;
-        padding: 7px 9px !important;
-        font-size: 11.5px !important;
-      }
     }
   </style>
 </head>
@@ -579,6 +428,7 @@
       <a href="kalkulator.html" class="nav-tab" id="nav-calc" data-i18n="navCalc">1. Kalkulator</a>
       <a href="uczelnie.html" class="nav-tab" id="nav-unis" data-i18n="navUnis">2. Baza uczelni</a>
       <a href="przewodnik.html" class="nav-tab active" id="nav-guide" data-i18n="navGuide">3. Przewodnik i Q&A</a>
+      <a href="program.html" class="nav-tab" id="nav-la" data-i18n="navLa">4. Program (PDF)</a>
     </nav>
 
     <div class="lang-switcher">
@@ -593,104 +443,28 @@
     <p class="subtitle" data-i18n="subtitle">Wydział Chemiczny • Zasady rekrutacji i realizacji wyjazdów na studia Erasmus+ (SMS)</p>
   </header>
 
-  <!-- SEKCJA 1: HARMONOGRAM REKRUTACJI -->
-  <div class="section-heading" data-i18n="secScheduleTitle">Harmonogram rekrutacji wydziałowej</div>
+  <!-- ZWIJANY HARMONOGRAM REKRUTACJI (domyślnie zamknięty, oszczędza miejsce na mobile) -->
   <div id="schedule-container"></div>
 
-  <!-- SEKCJA 2: ŚCIEŻKA KROK PO KROKU -->
+  <!-- SEKCJA 1: ŚCIEŻKA KROK PO KROKU -->
   <div class="section-heading" data-i18n="secStepsTitle">Ścieżka wyjazdu na studia – 5 kroków</div>
   <div id="steps-container"></div>
 
-  <!-- SEKCJA 3: INTERAKTYWNY GENERATOR TABELI PRZEDMIOTÓW (PDF + MAIL) -->
-  <div class="section-heading" id="la-heading" data-i18n="secLaTitle">Generator wstępnego programu studiów (Tabela A / B → PDF)</div>
-  <div class="la-builder-card" id="la-print-section">
-    <!-- Nagłówek widoczny wyłącznie w wygenerowanym PDF -->
-    <div class="print-only-header">
-      <h2 data-i18n="laPrintTitle">Wstępny program studiów (Erasmus+ SMS) – Wydział Chemiczny PG</h2>
-      <div style="font-size: 12px; color: #475569;" data-i18n="laPrintSubtitle">Zestawienie przedmiotów do weryfikacji przez Koordynatora i Prodziekana ds. studenckich</div>
-    </div>
-
-    <p class="no-print" style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;" data-i18n="laIntro">
-      Uzupełnij poniższą tabelę przedmiotów, aby łatwo porównać kursy z uczelni zagranicznej i WCh PG. Kliknij <strong>„Zapisz jako PDF”</strong>, a następnie <strong>„Otwórz szkic maila”</strong> i załącz zapisany plik PDF.
-    </p>
-
-    <div class="la-meta-grid">
-      <div class="la-field">
-        <label for="la-student" data-i18n="laLabelStudent">Imię i nazwisko studenta</label>
-        <input type="text" id="la-student" class="la-input" placeholder="np. Jan Kowalski">
-      </div>
-      <div class="la-field">
-        <label for="la-email" data-i18n="laLabelEmail">E-mail studencki (@student.pg.edu.pl)</label>
-        <input type="email" id="la-email" class="la-input" placeholder="np. s123456@student.pg.edu.pl">
-      </div>
-      <div class="la-field">
-        <label for="la-field" data-i18n="laLabelField">Kierunek, stopień i semestr wyjazdu</label>
-        <input type="text" id="la-field" class="la-input" placeholder="np. Chemia, I st., sem. 5">
-      </div>
-      <div class="la-field">
-        <label for="la-uni" data-i18n="laLabelUni">Uczelnia zagraniczna i kraj</label>
-        <input type="text" id="la-uni" class="la-input" placeholder="np. Universitat de València (Hiszpania)">
-      </div>
-    </div>
-
-    <div class="table-card" style="margin-bottom: 6px;">
-      <table id="la-table">
-        <thead>
-          <tr>
-            <th data-i18n="laColHostCourse">Tabela A: Przedmiot na uczelni zagranicznej (kod / nazwa)</th>
-            <th style="width: 85px; text-align: center;">ECTS (A)</th>
-            <th data-i18n="laColPgCourse">Tabela B: Odpowiednik na WCh PG</th>
-            <th style="width: 85px; text-align: center;">ECTS (B)</th>
-            <th class="no-print" style="width: 48px;"></th>
-          </tr>
-        </thead>
-        <tbody id="la-tbody"></tbody>
-        <tfoot>
-          <tr class="la-totals-row">
-            <td style="text-align: right;" data-i18n="laTotalLabel">Suma punktów ECTS:</td>
-            <td style="text-align: center;" id="la-total-a">0</td>
-            <td style="text-align: right;" data-i18n="laTotalLabel">Suma punktów ECTS:</td>
-            <td style="text-align: center;" id="la-total-b">0</td>
-            <td class="no-print"></td>
-          </tr>
-        </tfoot>
-      </table>
-    </div>
-
-    <button type="button" class="btn-add-row no-print" onclick="addLaRow()" data-i18n="laBtnAdd">+ Dodaj kolejny przedmiot do tabeli</button>
-
-    <div id="la-ects-note" class="tip-box no-print" style="margin-top: 4px; display: none;"></div>
-
-    <div class="la-actions no-print">
-      <button type="button" class="btn-primary" onclick="zapiszLaJakoPdf()" data-i18n="laBtnPdf">📄 Zapisz tabelę jako PDF (Drukuj)</button>
-      <button type="button" class="btn-outline" onclick="wyslijLaMailem()" data-i18n="laBtnMail">✉️ Otwórz szkic maila do Koordynatora</button>
-    </div>
-
-    <div id="la-status-msg" class="tip-box no-print" style="display: none; margin-top: 12px;"></div>
-
-    <!-- Podpisy widoczne wyłącznie w wygenerowanym PDF -->
-    <div class="print-only-signatures">
-      <div><div class="sig-line" data-i18n="sigStudent">Podpis studenta / data</div></div>
-      <div><div class="sig-line" data-i18n="sigCoord">Weryfikacja Koordynatora WCh PG</div></div>
-      <div><div class="sig-line" data-i18n="sigDean">Akceptacja Prodziekana ds. studenckich</div></div>
-    </div>
-  </div>
-
-  <!-- SEKCJA 4: KRYTERIA PUNKTOWE -->
+  <!-- SEKCJA 2: KRYTERIA PUNKTOWE -->
   <div class="section-heading" data-i18n="secScoringTitle">Kryteria oceny punktowej (max 100 pkt)</div>
   <div id="scoring-container"></div>
 
-  <!-- SEKCJA 5: Q&A -->
+  <!-- SEKCJA 3: Q&A -->
   <div class="section-heading" data-i18n="secQaTitle">Najczęstsze pytania studentów (Q&A)</div>
   <div id="qa-container"></div>
 
   <!-- Karta podsumowująca -->
   <div class="cta-card">
     <h3 data-i18n="ctaTitle">Gotowy/-a na pierwszy krok?</h3>
-    <p data-i18n="ctaDesc">Sprawdź w 30 sekund, czy spełniasz wymogi formalne lub przejrzyj listę uczelni partnerskich Wydziału Chemicznego.</p>
+    <p data-i18n="ctaDesc">Sprawdź wymagania formalne, przejrzyj bazę uczelni lub przygotuj tabelę przedmiotów do PDF.</p>
     <div class="cta-buttons">
       <a href="kalkulator.html" class="btn-primary" id="cta-btn-calc" data-i18n="ctaBtnCalc">Przejdź do Kalkulatora →</a>
-      <a href="uczelnie.html" class="btn-outline" id="cta-btn-unis" data-i18n="ctaBtnUnis">Przeglądaj uczelnie WCh →</a>
+      <a href="program.html" class="btn-outline" id="cta-btn-la" data-i18n="ctaBtnLa">Generator programu (PDF) →</a>
     </div>
   </div>
 
@@ -700,7 +474,6 @@
 </div>
 
 <script>
-  var EMAIL_KOORDYNATORA = "joanna.grabowska@pg.edu.pl";
   var aktualnyJezyk = 'pl';
 
   var contentData = {
@@ -709,54 +482,51 @@
       navCalc: "1. Kalkulator",
       navUnis: "2. Baza uczelni",
       navGuide: "3. Przewodnik i Q&A",
+      navLa: "4. Program (PDF)",
       badge: "Politechnika Gdańska",
       title: "Przewodnik Krok po Kroku & Q&A",
       subtitle: "Wydział Chemiczny • Zasady rekrutacji i realizacji wyjazdów na studia Erasmus+ (SMS)",
-      secScheduleTitle: "Harmonogram rekrutacji wydziałowej",
       secStepsTitle: "Ścieżka wyjazdu na studia – 5 kroków",
-      secLaTitle: "Generator wstępnego programu studiów (Tabela A / B → PDF)",
       secScoringTitle: "Kryteria oceny punktowej (max 100 pkt)",
       secQaTitle: "Najczęstsze pytania studentów (Q&A)",
-      laPrintTitle: "Wstępny program studiów (Erasmus+ SMS) – Wydział Chemiczny PG",
-      laPrintSubtitle: "Zestawienie przedmiotów do weryfikacji przez Koordynatora i Prodziekana ds. studenckich",
-      laIntro: "Uzupełnij poniższą tabelę przedmiotów, aby łatwo porównać kursy z uczelni zagranicznej i WCh PG. Kliknij <strong>„Zapisz tabelę jako PDF”</strong>, a następnie <strong>„Otwórz szkic maila”</strong> i załącz zapisany plik PDF.",
-      laLabelStudent: "Imię i nazwisko studenta",
-      laLabelEmail: "E-mail studencki (@student.pg.edu.pl)",
-      laLabelField: "Kierunek, stopień i semestr wyjazdu",
-      laLabelUni: "Uczelnia zagraniczna i kraj",
-      laColHostCourse: "Tabela A: Przedmiot na uczelni zagranicznej (kod / nazwa)",
-      laColPgCourse: "Tabela B: Odpowiednik na WCh PG",
-      laTotalLabel: "Suma punktów ECTS:",
-      laBtnAdd: "+ Dodaj kolejny przedmiot do tabeli",
-      laBtnPdf: "📄 Zapisz tabelę jako PDF (Drukuj)",
-      laBtnMail: "✉️ Otwórz szkic maila do Koordynatora",
-      sigStudent: "Podpis studenta / data",
-      sigCoord: "Weryfikacja Koordynatora WCh PG",
-      sigDean: "Akceptacja Prodziekana ds. studenckich",
       ctaTitle: "Gotowy/-a na pierwszy krok?",
-      ctaDesc: "Sprawdź w 30 sekund, czy spełniasz wymogi formalne lub przejrzyj listę uczelni partnerskich Wydziału Chemicznego.",
+      ctaDesc: "Sprawdź wymagania formalne, przejrzyj bazę uczelni lub przygotuj tabelę przedmiotów do PDF.",
       ctaBtnCalc: "Przejdź do Kalkulatora →",
-      ctaBtnUnis: "Przeglądaj uczelnie WCh →",
+      ctaBtnLa: "Generator programu (PDF) →",
       footerText: "Wydział Chemiczny Politechniki Gdańskiej • Program Erasmus+ (materiał opracowany na podstawie projektu regulaminu wydziałowego)",
       scheduleHtml:
-        '<div class="table-card">' +
-          '<table>' +
-            '<thead>' +
-              '<tr>' +
-                '<th>Etap rekrutacji</th>' +
-                '<th>Rekrutacja wiosenna<br><span style="font-weight:500;text-transform:none;">(wyjazd w semestrze zimowym kolejnego roku)</span></th>' +
-                '<th>Rekrutacja jesienna<br><span style="font-weight:500;text-transform:none;">(wyjazd w semestrze letnim bieżącego roku)</span></th>' +
-              '</tr>' +
-            '</thead>' +
-            '<tbody>' +
-              '<tr><td><strong>Zakończenie przyjmowania zgłoszeń</strong></td><td>5 marca</td><td><strong>15 października</strong></td></tr>' +
-              '<tr><td><strong>Weryfikacja dokumentów i rozmowy kwalifikacyjne</strong></td><td>6–10 marca</td><td>po 15 października</td></tr>' +
-              '<tr><td><strong>Sporządzenie listy rankingowej i rezerwowej</strong></td><td>do 12 marca</td><td>zgodnie z harmonogramem WCh</td></tr>' +
-              '<tr><td><strong>Przekazanie listy rankingowej do Inter Hubu PG</strong></td><td>do 15 marca</td><td>zgodnie z terminem Inter Hubu</td></tr>' +
-            '</tbody>' +
-          '</table>' +
-        '</div>' +
-        '<div class="warn-box"><strong>Uwaga na terminy uczelni zagranicznych:</strong> Jeśli termin nominacji lub aplikacji na wybranej uczelni partnerskiej przypada przed zakończeniem rekrutacji wydziałowej, skontaktuj się z Koordynatorami odpowiednio wcześniej.</div>',
+        '<div class="accordion-item highlight">' +
+          '<button type="button" class="accordion-header" onclick="toggleAccordion(this)">' +
+            '<div class="step-left">' +
+              '<span class="qa-badge">📅</span>' +
+              '<div>' +
+                '<span class="step-title">Harmonogram rekrutacji wydziałowej</span>' +
+                '<span class="step-meta">Zgłoszenia: do 5 marca (wiosenna) lub do 15 października (jesienna)</span>' +
+              '</div>' +
+            '</div>' +
+            '<span class="chevron">▼</span>' +
+          '</button>' +
+          '<div class="accordion-body" style="padding-left:16px;">' +
+            '<div class="table-card">' +
+              '<table>' +
+                '<thead>' +
+                  '<tr>' +
+                    '<th>Etap rekrutacji</th>' +
+                    '<th>Rekrutacja wiosenna<br><span style="font-weight:500;text-transform:none;">(sem. zimowy kolejnego roku)</span></th>' +
+                    '<th>Rekrutacja jesienna<br><span style="font-weight:500;text-transform:none;">(sem. letni bieżącego roku)</span></th>' +
+                  '</tr>' +
+                '</thead>' +
+                '<tbody>' +
+                  '<tr><td><strong>Zakończenie przyjmowania zgłoszeń</strong></td><td>5 marca</td><td><strong>15 października</strong></td></tr>' +
+                  '<tr><td><strong>Weryfikacja dokumentów i rozmowy</strong></td><td>6–10 marca</td><td>po 15 października</td></tr>' +
+                  '<tr><td><strong>Lista rankingowa i rezerwowa</strong></td><td>do 12 marca</td><td>zgodnie z harmonogramem WCh</td></tr>' +
+                  '<tr><td><strong>Przekazanie listy do Inter Hubu PG</strong></td><td>do 15 marca</td><td>zgodnie z terminem Inter Hubu</td></tr>' +
+                '</tbody>' +
+              '</table>' +
+            '</div>' +
+            '<div class="warn-box"><strong>Uwaga na terminy uczelni zagranicznych:</strong> Jeśli termin nominacji lub aplikacji na wybranej uczelni partnerskiej przypada przed zakończeniem rekrutacji wydziałowej, skontaktuj się z Koordynatorami odpowiednio wcześniej.</div>' +
+          '</div>' +
+        '</div>',
       scoringHtml:
         '<div class="formula-box">' +
           '<code>P = 60 × (S / 5,00) + 25 × (A / 40) + 15 × M</code>' +
@@ -819,9 +589,10 @@
         {
           num: "3",
           title: "Wstępny program studiów (tabela przedmiotów) i nominacja",
-          meta: "Użyj generatora tabeli PDF poniżej • Akceptacja Prodziekana ds. studenckich",
-          body: '<p>Po zakwalifikowaniu przygotuj wstępny program studiów obejmujący listę przedmiotów zagranicznych (Tabela A) i ich odpowiedników na WCh PG (Tabela B) wraz z punktami ECTS i sylabusami. Możesz w tym celu skorzystać z <strong>interaktywnego generatora tabeli PDF poniżej</strong>.</p>' +
+          meta: "Weryfikacja przez Koordynatorów i akceptacja Prodziekana ds. studenckich",
+          body: '<p>Po zakwalifikowaniu przygotuj wstępny program studiów obejmujący listę przedmiotów zagranicznych (Tabela A) i ich odpowiedników na WCh PG (Tabela B) wraz z punktami ECTS.</p>' +
                 '<p>Zaleca się zaplanowanie nieco większej liczby punktów ECTS niż wymagana do zaliczenia odpowiedniego semestru na WCh PG. Nominacja przekazywana jest przez Koordynatorów po akceptacji programu przez Prodziekana oraz potwierdzeniu z dziekanatu braku długu punktowego.</p>' +
+                '<a href="program.html?lang=pl" class="inline-cta-btn">📄 Otwórz generator tabeli przedmiotów (PDF) →</a>' +
                 '<div class="warn-box"><strong>Pamiętaj:</strong> Nominacja nie jest równoznaczna z przyjęciem — ostateczną decyzję podejmuje uczelnia przyjmująca.</div>'
         },
         {
@@ -875,54 +646,51 @@
       navCalc: "1. Calculator",
       navUnis: "2. Universities",
       navGuide: "3. Guide & Q&A",
+      navLa: "4. Courses (PDF)",
       badge: "Gdańsk University of Technology",
       title: "Step-by-Step Guide & Q&A",
       subtitle: "Faculty of Chemistry • Rules for Erasmus+ Study Mobility (SMS) recruitment and implementation",
-      secScheduleTitle: "Faculty recruitment schedule",
       secStepsTitle: "Study mobility path – 5 steps",
-      secLaTitle: "Draft Study Programme Generator (Table A / B → PDF)",
       secScoringTitle: "Scoring criteria (max 100 pts)",
       secQaTitle: "Frequently Asked Questions (Q&A)",
-      laPrintTitle: "Draft Study Programme (Erasmus+ SMS) – Faculty of Chemistry, Gdańsk Tech",
-      laPrintSubtitle: "Course comparison table for verification by the Coordinator and Vice-Dean for Student Affairs",
-      laIntro: "Fill in the course table below to compare host university courses with Gdańsk Tech equivalents. Click <strong>“Save table as PDF”</strong>, then <strong>“Open email draft”</strong> and attach the saved PDF file.",
-      laLabelStudent: "Student's full name",
-      laLabelEmail: "University email (@student.pg.edu.pl)",
-      laLabelField: "Field, cycle & target semester",
-      laLabelUni: "Host university & country",
-      laColHostCourse: "Table A: Host university course (code / title)",
-      laColPgCourse: "Table B: Equivalent at Faculty of Chemistry PG",
-      laTotalLabel: "Total ECTS:",
-      laBtnAdd: "+ Add another course row",
-      laBtnPdf: "📄 Save table as PDF (Print)",
-      laBtnMail: "✉️ Open email draft to Coordinator",
-      sigStudent: "Student signature / date",
-      sigCoord: "Coordinator verification",
-      sigDean: "Vice-Dean approval",
       ctaTitle: "Ready to take the first step?",
-      ctaDesc: "Check your formal eligibility in 30 seconds or browse the Faculty of Chemistry partner universities.",
+      ctaDesc: "Check your eligibility, browse partner universities, or prepare your course comparison table in PDF.",
       ctaBtnCalc: "Go to Calculator →",
-      ctaBtnUnis: "Browse Universities →",
+      ctaBtnLa: "Course table (PDF) →",
       footerText: "Faculty of Chemistry, Gdańsk University of Technology • Erasmus+ Programme (based on the draft Faculty regulations)",
       scheduleHtml:
-        '<div class="table-card">' +
-          '<table>' +
-            '<thead>' +
-              '<tr>' +
-                '<th>Recruitment stage</th>' +
-                '<th>Spring round<br><span style="font-weight:500;text-transform:none;">(mobility in the next winter semester)</span></th>' +
-                '<th>Autumn round<br><span style="font-weight:500;text-transform:none;">(mobility in the current summer semester)</span></th>' +
-              '</tr>' +
-            '</thead>' +
-            '<tbody>' +
-              '<tr><td><strong>Application deadline</strong></td><td>March 5</td><td><strong>October 15</strong></td></tr>' +
-              '<tr><td><strong>Document check & interviews</strong></td><td>March 6–10</td><td>after October 15</td></tr>' +
-              '<tr><td><strong>Ranking & reserve lists prepared</strong></td><td>by March 12</td><td>per Faculty schedule</td></tr>' +
-              '<tr><td><strong>Ranking list sent to Gdańsk Tech Inter Hub</strong></td><td>by March 15</td><td>per Inter Hub deadline</td></tr>' +
-            '</tbody>' +
-          '</table>' +
-        '</div>' +
-        '<div class="warn-box"><strong>Watch out for host deadlines:</strong> If the nomination or application deadline at your chosen partner university falls before the end of Faculty recruitment, contact the Coordinators well in advance.</div>',
+        '<div class="accordion-item highlight">' +
+          '<button type="button" class="accordion-header" onclick="toggleAccordion(this)">' +
+            '<div class="step-left">' +
+              '<span class="qa-badge">📅</span>' +
+              '<div>' +
+                '<span class="step-title">Faculty recruitment schedule</span>' +
+                '<span class="step-meta">Deadlines: March 5 (spring round) or October 15 (autumn round)</span>' +
+              '</div>' +
+            '</div>' +
+            '<span class="chevron">▼</span>' +
+          '</button>' +
+          '<div class="accordion-body" style="padding-left:16px;">' +
+            '<div class="table-card">' +
+              '<table>' +
+                '<thead>' +
+                  '<tr>' +
+                    '<th>Recruitment stage</th>' +
+                    '<th>Spring round<br><span style="font-weight:500;text-transform:none;">(next winter semester)</span></th>' +
+                    '<th>Autumn round<br><span style="font-weight:500;text-transform:none;">(current summer semester)</span></th>' +
+                  '</tr>' +
+                '</thead>' +
+                '<tbody>' +
+                  '<tr><td><strong>Application deadline</strong></td><td>March 5</td><td><strong>October 15</strong></td></tr>' +
+                  '<tr><td><strong>Document check & interviews</strong></td><td>March 6–10</td><td>after October 15</td></tr>' +
+                  '<tr><td><strong>Ranking & reserve lists</strong></td><td>by March 12</td><td>per Faculty schedule</td></tr>' +
+                  '<tr><td><strong>List sent to Inter Hub PG</strong></td><td>by March 15</td><td>per Inter Hub deadline</td></tr>' +
+                '</tbody>' +
+              '</table>' +
+            '</div>' +
+            '<div class="warn-box"><strong>Watch out for host deadlines:</strong> If the nomination or application deadline at your chosen partner university falls before the end of Faculty recruitment, contact the Coordinators well in advance.</div>' +
+          '</div>' +
+        '</div>',
       scoringHtml:
         '<div class="formula-box">' +
           '<code>P = 60 × (S / 5.00) + 25 × (A / 40) + 15 × M</code>' +
@@ -984,9 +752,10 @@
         {
           num: "3",
           title: "Draft study programme (course table) & nomination",
-          meta: "Use the PDF table generator below • Approved by Vice-Dean for Student Affairs",
-          body: '<p>After qualification, prepare a draft study programme comparing planned host courses (Table A) and corresponding Gdańsk Tech courses (Table B) with ECTS credits and syllabi. You can use the <strong>interactive PDF generator below</strong>.</p>' +
+          meta: "Verified by Coordinators, approved by Vice-Dean for Student Affairs",
+          body: '<p>After qualification, prepare a draft study programme comparing planned host courses (Table A) and corresponding Gdańsk Tech courses (Table B) with ECTS credits.</p>' +
                 '<p>It is recommended to select slightly more ECTS credits than required for the semester at Gdańsk Tech. Nomination is sent once approved by the Vice-Dean and after the Dean\'s Office confirms zero ECTS debt.</p>' +
+                '<a href="program.html?lang=en" class="inline-cta-btn">📄 Open course table generator (PDF) →</a>' +
                 '<div class="warn-box"><strong>Note:</strong> Nomination does not equal acceptance — the final admission decision belongs to the host university.</div>'
         },
         {
@@ -1039,114 +808,6 @@
 
   function toggleAccordion(el) {
     el.parentElement.classList.toggle('open');
-  }
-
-  /* ====== LOGIKA GENERATORA TABELI PRZEDMIOTÓW (LA) ====== */
-  function addLaRow(hostVal, ectsAVal, pgVal, ectsBVal) {
-    var tbody = document.getElementById('la-tbody');
-    var tr = document.createElement('tr');
-    tr.className = 'la-row';
-    tr.innerHTML =
-      '<td><input type="text" class="la-input la-host" placeholder="' + (aktualnyJezyk === 'en' ? 'e.g. Organic Chemistry II' : 'np. Chemia organiczna II') + '" value="' + (hostVal || '') + '"></td>' +
-      '<td style="text-align:center;"><input type="number" min="0" step="0.5" class="la-input la-input-ects la-ects-a" value="' + (ectsAVal || '') + '" oninput="recalcLaEcts()"></td>' +
-      '<td><input type="text" class="la-input la-pg" placeholder="' + (aktualnyJezyk === 'en' ? 'e.g. Organic Chemistry' : 'np. Chemia organiczna') + '" value="' + (pgVal || '') + '"></td>' +
-      '<td style="text-align:center;"><input type="number" min="0" step="0.5" class="la-input la-input-ects la-ects-b" value="' + (ectsBVal || '') + '" oninput="recalcLaEcts()"></td>' +
-      '<td class="no-print" style="text-align:center;"><button type="button" class="btn-remove-row" onclick="removeLaRow(this)" title="Usuń">✕</button></td>';
-    tbody.appendChild(tr);
-    recalcLaEcts();
-  }
-
-  function removeLaRow(btn) {
-    var rows = document.querySelectorAll('#la-tbody .la-row');
-    if (rows.length <= 1) return;
-    btn.closest('tr').remove();
-    recalcLaEcts();
-  }
-
-  function recalcLaEcts() {
-    var sumA = 0, sumB = 0;
-    document.querySelectorAll('.la-ects-a').forEach(function(inp) {
-      var v = parseFloat(inp.value);
-      if (!isNaN(v)) sumA += v;
-    });
-    document.querySelectorAll('.la-ects-b').forEach(function(inp) {
-      var v = parseFloat(inp.value);
-      if (!isNaN(v)) sumB += v;
-    });
-    document.getElementById('la-total-a').innerText = Number(sumA.toFixed(1));
-    document.getElementById('la-total-b').innerText = Number(sumB.toFixed(1));
-
-    var note = document.getElementById('la-ects-note');
-    if (sumA > 0 || sumB > 0) {
-      note.style.display = 'block';
-      if (sumA < sumB) {
-        note.style.background = 'var(--warning-bg)';
-        note.style.borderColor = 'var(--warning-border)';
-        note.style.color = 'var(--warning-text)';
-        note.innerHTML = aktualnyJezyk === 'en'
-          ? '<strong>Note:</strong> Your host ECTS total (<strong>' + sumA + '</strong>) is lower than Gdańsk Tech ECTS (<strong>' + sumB + '</strong>). Consider adding a course.'
-          : '<strong>Uwaga:</strong> Suma ECTS na uczelni zagranicznej (<strong>' + sumA + '</strong>) jest niższa niż na WCh PG (<strong>' + sumB + '</strong>). Zaleca się dobranie dodatkowego przedmiotu.';
-      } else {
-        note.style.background = 'var(--success-bg)';
-        note.style.borderColor = 'var(--success-border)';
-        note.style.color = 'var(--success-text)';
-        note.innerHTML = aktualnyJezyk === 'en'
-          ? '<strong>OK:</strong> Host ECTS total (<strong>' + sumA + '</strong>) covers your Gdańsk Tech ECTS total (<strong>' + sumB + '</strong>).'
-          : '<strong>OK:</strong> Suma ECTS za granicą (<strong>' + sumA + '</strong>) pokrywa wymaganą sumę na WCh PG (<strong>' + sumB + '</strong>).';
-      }
-    } else {
-      note.style.display = 'none';
-    }
-  }
-
-  function zapiszLaJakoPdf() {
-    var student = document.getElementById('la-student').value.trim();
-    var uni = document.getElementById('la-uni').value.trim();
-    if (!student || !uni) {
-      alert(aktualnyJezyk === 'en'
-        ? 'Please enter your name and host university before saving the PDF.'
-        : 'Przed zapisaniem do PDF uzupełnij przynajmniej imię, nazwisko oraz uczelnię zagraniczną.');
-      return;
-    }
-    window.print();
-  }
-
-  function wyslijLaMailem() {
-    var isEn = (aktualnyJezyk === 'en');
-    var student = document.getElementById('la-student').value.trim();
-    var email = document.getElementById('la-email').value.trim();
-    var field = document.getElementById('la-field').value.trim();
-    var uni = document.getElementById('la-uni').value.trim();
-    var sumA = document.getElementById('la-total-a').innerText;
-    var sumB = document.getElementById('la-total-b').innerText;
-
-    if (!student || !email || !uni) {
-      alert(isEn
-        ? 'Please fill in your name, email, and host university first.'
-        : 'Uzupełnij przynajmniej imię i nazwisko, e-mail oraz uczelnię zagraniczną.');
-      return;
-    }
-
-    var subject = isEn
-      ? 'Erasmus+ WCh PG - Draft Learning Agreement (PDF): ' + student
-      : 'Erasmus+ WCh PG - Wstępny program studiów (PDF): ' + student;
-
-    var body = isEn
-      ? 'Dear Coordinator,\n\nPlease find attached the PDF table with my draft study programme (Table A / Table B) for verification.\n\nStudent: ' + student + '\nEmail: ' + email + '\nField & semester: ' + field + '\nHost university: ' + uni + '\nTotal ECTS (Host / PG): ' + sumA + ' / ' + sumB + '\n\n[Remember to attach the saved PDF file and course syllabi]\n\nSincerely,\n' + student
-      : 'Dzień dobry,\n\nW załączniku przesyłam wygenerowaną tabelę PDF ze wstępnym programem studiów (Tabela A / Tabela B) do weryfikacji.\n\nStudent: ' + student + '\nE-mail: ' + email + '\nKierunek i semestr: ' + field + '\nUczelnia zagraniczna: ' + uni + '\nSuma ECTS (Uczelnia zagraniczna / PG): ' + sumA + ' / ' + sumB + '\n\n[Pamiętaj o dołączeniu zapisanego pliku PDF oraz sylabusów]\n\nZ poważaniem,\n' + student;
-
-    var statusMsg = document.getElementById('la-status-msg');
-    statusMsg.style.display = 'block';
-    statusMsg.innerHTML = isEn
-      ? '✓ Opening email draft. <strong>Don\'t forget to attach the saved PDF file</strong> (and syllabi) before clicking Send.'
-      : '✓ Otwieranie szkicu wiadomości. <strong>Pamiętaj, aby ręcznie dołączyć zapisany plik PDF</strong> (oraz sylabusy przedmiotów) przed wysłaniem.';
-
-    var isMobile = /Android|iPhone|iPad|iPod|webOS|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-    if (isMobile) {
-      window.location.href = 'mailto:' + encodeURIComponent(EMAIL_KOORDYNATORA) + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    } else {
-      window.open('https://outlook.office.com/mail/deeplink/compose?to=' + encodeURIComponent(EMAIL_KOORDYNATORA) + '&subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body), '_blank');
-    }
   }
 
   function renderSections(lang) {
@@ -1204,8 +865,9 @@
     document.getElementById('nav-calc').href = 'kalkulator.html?lang=' + lang;
     document.getElementById('nav-unis').href = 'uczelnie.html?lang=' + lang;
     document.getElementById('nav-guide').href = 'przewodnik.html?lang=' + lang;
+    document.getElementById('nav-la').href = 'program.html?lang=' + lang;
     document.getElementById('cta-btn-calc').href = 'kalkulator.html?lang=' + lang;
-    document.getElementById('cta-btn-unis').href = 'uczelnie.html?lang=' + lang;
+    document.getElementById('cta-btn-la').href = 'program.html?lang=' + lang;
 
     var elements = document.querySelectorAll('[data-i18n]');
     for (var i = 0; i < elements.length; i++) {
@@ -1216,7 +878,6 @@
     }
 
     renderSections(lang);
-    recalcLaEcts();
   }
 
   (function init() {
@@ -1225,10 +886,6 @@
       var params = new URLSearchParams(window.location.search);
       if (params.get('lang') === 'en') langParam = 'en';
     } catch (e) {}
-    // Startowe 3 puste wiersze tabeli
-    addLaRow();
-    addLaRow();
-    addLaRow();
     ustawJezyk(langParam);
   })();
 </script>
