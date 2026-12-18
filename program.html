@@ -174,7 +174,8 @@
       margin-bottom: 4px;
     }
 
-    .la-input {
+    .la-input,
+    .la-textarea {
       width: 100%;
       padding: 9px 11px;
       border: 1.5px solid var(--border);
@@ -185,7 +186,13 @@
       background: #fff;
     }
 
-    .la-input:focus {
+    .la-textarea {
+      min-height: 74px;
+      resize: vertical;
+    }
+
+    .la-input:focus,
+    .la-textarea:focus {
       outline: none;
       border-color: var(--primary);
     }
@@ -196,14 +203,39 @@
       font-weight: 700;
     }
 
-    /* Dodatkowe zabezpieczenie usuwające ewentualne strzałki w polach liczbowych */
-    input::-webkit-outer-spin-button,
-    input::-webkit-inner-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
+    /* Przełącznik 1 / 2 semestry */
+    .la-period-switch {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
     }
-    input[type="number"] {
-      -moz-appearance: textfield;
+
+    .la-period-btn {
+      flex: 1;
+      min-width: 170px;
+      padding: 10px 12px;
+      border: 2px solid var(--border);
+      background: #fff;
+      color: var(--text-muted);
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .la-period-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .la-sem-heading {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 12px 0 8px;
     }
 
     .table-card {
@@ -276,7 +308,7 @@
       font-weight: 700;
       cursor: pointer;
       width: 100%;
-      margin: 10px 0 14px;
+      margin: 8px 0 12px;
     }
 
     .la-totals-row td {
@@ -287,7 +319,8 @@
     }
 
     .tip-box {
-      margin-top: 10px;
+      margin-top: 6px;
+      margin-bottom: 10px;
       padding: 10px 12px;
       border-radius: 9px;
       font-size: 12.5px;
@@ -301,7 +334,7 @@
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
-      margin-top: 14px;
+      margin-top: 16px;
     }
 
     .btn-primary {
@@ -375,6 +408,30 @@
         background: transparent !important;
         font-size: 12px !important;
       }
+      .la-textarea {
+        border: 1px solid #94a3b8 !important;
+        background: transparent !important;
+        font-size: 11.5px !important;
+        min-height: auto !important;
+      }
+      /* Ukrywa podpowiedzi w pustych polach podczas druku / zapisu PDF */
+      .la-input::placeholder,
+      .la-textarea::placeholder {
+        color: transparent !important;
+        opacity: 0 !important;
+      }
+      .la-input::-webkit-input-placeholder,
+      .la-textarea::-webkit-input-placeholder {
+        color: transparent !important;
+      }
+      .la-input::-moz-placeholder,
+      .la-textarea::-moz-placeholder {
+        color: transparent !important;
+        opacity: 0 !important;
+      }
+      #la-notes-wrapper.empty-notes {
+        display: none !important;
+      }
       .table-card {
         border: 1px solid #94a3b8 !important;
         overflow: visible !important;
@@ -384,17 +441,6 @@
         border: 1px solid #94a3b8 !important;
         padding: 7px 9px !important;
         font-size: 11.5px !important;
-      }
-      /* Ukrywa podpowiedzi (np. "np. Chemia organiczna", "0") w wydruku / PDF */
-      .la-input::placeholder {
-        color: transparent !important;
-      }
-      .la-input::-webkit-input-placeholder {
-        color: transparent !important;
-      }
-      .la-input::-moz-placeholder {
-        color: transparent !important;
-        opacity: 0 !important;
       }
     }
   </style>
@@ -452,10 +498,18 @@
       </div>
     </div>
 
+    <!-- Przełącznik okresu wyjazdu -->
+    <div class="la-period-switch no-print">
+      <button type="button" class="la-period-btn active" id="btn-sem-1" onclick="ustawLiczbeSemestrow(1)" data-i18n="laSem1Btn">Wyjazd na 1 semestr</button>
+      <button type="button" class="la-period-btn" id="btn-sem-2" onclick="ustawLiczbeSemestrow(2)" data-i18n="laSem2Btn">Wyjazd na 2 semestry (rok akademicki)</button>
+    </div>
+
     <div class="mobile-scroll-hint no-print" data-i18n="mobileScrollHint">← Przesuń tabelę w bok, aby zobaczyć wszystkie kolumny →</div>
 
+    <!-- SEMESTR 1 -->
+    <div class="la-sem-heading" id="la-sem1-heading" style="display: none;" data-i18n="laSem1Heading">Semestr 1</div>
     <div class="table-card">
-      <table id="la-table">
+      <table>
         <thead>
           <tr>
             <th data-i18n="laColPgCourse">Przedmiot na WCh PG (kod / nazwa)</th>
@@ -465,22 +519,56 @@
             <th class="no-print" style="width: 46px;"></th>
           </tr>
         </thead>
-        <tbody id="la-tbody"></tbody>
+        <tbody id="la-tbody-1"></tbody>
         <tfoot>
           <tr class="la-totals-row">
             <td style="text-align: right;" data-i18n="laTotalLabel">Suma punktów ECTS:</td>
-            <td style="text-align: center;" id="la-total-pg">0</td>
+            <td style="text-align: center;" id="la-total-pg-1">0</td>
             <td style="text-align: right;" data-i18n="laTotalLabel">Suma punktów ECTS:</td>
-            <td style="text-align: center;" id="la-total-host">0</td>
+            <td style="text-align: center;" id="la-total-host-1">0</td>
             <td class="no-print"></td>
           </tr>
         </tfoot>
       </table>
     </div>
+    <button type="button" class="btn-add-row no-print" onclick="addLaRow(1)" data-i18n="laBtnAdd">+ Dodaj kolejny przedmiot do tabeli</button>
+    <div id="la-ects-note-1" class="tip-box no-print" style="display: none;"></div>
 
-    <button type="button" class="btn-add-row no-print" onclick="addLaRow()" data-i18n="laBtnAdd">+ Dodaj kolejny przedmiot do tabeli</button>
+    <!-- SEMESTR 2 (pokazywany przy wyborze 2 semestrów) -->
+    <div id="la-sem2-section" style="display: none; margin-top: 18px;">
+      <div class="la-sem-heading" data-i18n="laSem2Heading">Semestr 2</div>
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="laColPgCourse">Przedmiot na WCh PG (kod / nazwa)</th>
+              <th style="width: 82px; text-align: center;">ECTS (PG)</th>
+              <th data-i18n="laColHostCourse">Przedmiot na uczelni zagranicznej</th>
+              <th style="width: 82px; text-align: center;">ECTS (Host)</th>
+              <th class="no-print" style="width: 46px;"></th>
+            </tr>
+          </thead>
+          <tbody id="la-tbody-2"></tbody>
+          <tfoot>
+            <tr class="la-totals-row">
+              <td style="text-align: right;" data-i18n="laTotalLabel">Suma punktów ECTS:</td>
+              <td style="text-align: center;" id="la-total-pg-2">0</td>
+              <td style="text-align: right;" data-i18n="laTotalLabel">Suma punktów ECTS:</td>
+              <td style="text-align: center;" id="la-total-host-2">0</td>
+              <td class="no-print"></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <button type="button" class="btn-add-row no-print" onclick="addLaRow(2)" data-i18n="laBtnAdd">+ Dodaj kolejny przedmiot do tabeli</button>
+      <div id="la-ects-note-2" class="tip-box no-print" style="display: none;"></div>
+    </div>
 
-    <div id="la-ects-note" class="tip-box no-print" style="margin-top: 4px; display: none;"></div>
+    <!-- Pole na uwagi -->
+    <div class="la-field empty-notes" id="la-notes-wrapper" style="margin-top: 16px;">
+      <label for="la-notes" data-i18n="laNotesLabel">Uwagi / informacje dodatkowe (opcjonalnie)</label>
+      <textarea id="la-notes" class="la-textarea" placeholder="np. realizacja badań do pracy dyplomowej, język wykładowy, łączenie 2 przedmiotów w 1..." oninput="aktualizujStanUwag()"></textarea>
+    </div>
 
     <div class="la-actions no-print">
       <button type="button" class="btn-primary" onclick="zapiszLaJakoPdf()" data-i18n="laBtnPdf">📄 Zapisz tabelę jako PDF (Drukuj)</button>
@@ -502,6 +590,7 @@
 
 <script>
   var aktualnyJezyk = 'pl';
+  var liczbaSemestrow = 1;
 
   var t = {
     pl: {
@@ -520,11 +609,17 @@
       laLabelEmail: "E-mail studencki (@student.pg.edu.pl)",
       laLabelField: "Kierunek, stopień i semestr wyjazdu",
       laLabelUni: "Uczelnia zagraniczna i kraj",
+      laSem1Btn: "Wyjazd na 1 semestr",
+      laSem2Btn: "Wyjazd na 2 semestry (rok akademicki)",
+      laSem1Heading: "Semestr 1",
+      laSem2Heading: "Semestr 2",
       mobileScrollHint: "← Przesuń tabelę w bok, aby zobaczyć wszystkie kolumny →",
       laColPgCourse: "Przedmiot na WCh PG (kod / nazwa)",
       laColHostCourse: "Przedmiot na uczelni zagranicznej",
       laTotalLabel: "Suma punktów ECTS:",
       laBtnAdd: "+ Dodaj kolejny przedmiot do tabeli",
+      laNotesLabel: "Uwagi / informacje dodatkowe (opcjonalnie)",
+      laNotesPlaceholder: "np. realizacja badań do pracy dyplomowej, język wykładowy, łączenie 2 przedmiotów w 1...",
       laBtnPdf: "📄 Zapisz tabelę jako PDF (Drukuj)",
       sendInstruction: "<strong>Co dalej?</strong> Po zapisaniu pliku PDF prześlij go do Koordynatora Wydziałowego (<strong>joanna.grabowska@pg.edu.pl</strong>) jako załącznik — <strong>koniecznie w odpowiedzi w tym samym wątku mailowym</strong>, w którym wysłałeś(-aś) swoje zgłoszenie rekrutacyjne.",
       mobilePdfHint: "<strong>Na telefonie:</strong> w Androidzie (Chrome) wybierz <em>„Zapisz jako PDF”</em> w oknie druku; na iPhonie (Safari) powiększ podgląd dwoma palcami i wybierz <em>„Zachowaj w Plikach”</em>.",
@@ -546,11 +641,17 @@
       laLabelEmail: "University email (@student.pg.edu.pl)",
       laLabelField: "Field, cycle & target semester",
       laLabelUni: "Host university & country",
+      laSem1Btn: "1-semester mobility",
+      laSem2Btn: "2-semester mobility (full year)",
+      laSem1Heading: "Semester 1",
+      laSem2Heading: "Semester 2",
       mobileScrollHint: "← Scroll table sideways to see all columns →",
       laColPgCourse: "Course at Faculty of Chemistry PG (code / title)",
       laColHostCourse: "Equivalent at host university",
       laTotalLabel: "Total ECTS:",
       laBtnAdd: "+ Add another course row",
+      laNotesLabel: "Notes / additional information (optional)",
+      laNotesPlaceholder: "e.g. thesis research abroad, language of instruction, combining 2 courses into 1...",
       laBtnPdf: "📄 Save table as PDF (Print)",
       sendInstruction: "<strong>Next step:</strong> After saving the PDF, send it to the Departmental Coordinator (<strong>joanna.grabowska@pg.edu.pl</strong>) as an attachment — <strong>please reply within the same email thread</strong> where you submitted your initial recruitment application.",
       mobilePdfHint: "<strong>On mobile:</strong> on Android (Chrome) select <em>“Save as PDF”</em> in the print dialog; on iPhone (Safari) pinch out on the preview and choose <em>“Save to Files”</em>.",
@@ -558,25 +659,42 @@
     }
   };
 
-  function addLaRow(pgVal, ectsPgVal, hostVal, ectsHostVal) {
-    var tbody = document.getElementById('la-tbody');
+  function ustawLiczbeSemestrow(n) {
+    liczbaSemestrow = n;
+    document.getElementById('btn-sem-1').classList.toggle('active', n === 1);
+    document.getElementById('btn-sem-2').classList.toggle('active', n === 2);
+    document.getElementById('la-sem1-heading').style.display = (n === 2) ? 'block' : 'none';
+    document.getElementById('la-sem2-section').style.display = (n === 2) ? 'block' : 'none';
+    if (n === 2 && document.querySelectorAll('#la-tbody-2 .la-row').length === 0) {
+      addLaRow(2);
+      addLaRow(2);
+      addLaRow(2);
+    }
+    recalcLaEcts(1);
+    recalcLaEcts(2);
+  }
+
+  function addLaRow(sem) {
+    var s = (sem === 2) ? 2 : 1;
+    var tbody = document.getElementById('la-tbody-' + s);
     var tr = document.createElement('tr');
     tr.className = 'la-row';
     tr.innerHTML =
-      '<td><input type="text" class="la-input la-pg" placeholder="' + (aktualnyJezyk === 'en' ? 'e.g. Organic Chemistry' : 'np. Chemia organiczna') + '" value="' + (pgVal || '') + '"></td>' +
-      '<td style="text-align:center;"><input type="text" inputmode="decimal" class="la-input la-input-ects la-ects-pg" placeholder="0" value="' + (ectsPgVal || '') + '" oninput="recalcLaEcts()"></td>' +
-      '<td><input type="text" class="la-input la-host" placeholder="' + (aktualnyJezyk === 'en' ? 'e.g. Organic Chemistry II' : 'np. Chemia organiczna II') + '" value="' + (hostVal || '') + '"></td>' +
-      '<td style="text-align:center;"><input type="text" inputmode="decimal" class="la-input la-input-ects la-ects-host" placeholder="0" value="' + (ectsHostVal || '') + '" oninput="recalcLaEcts()"></td>' +
-      '<td class="no-print" style="text-align:center;"><button type="button" class="btn-remove-row" onclick="removeLaRow(this)" title="Usuń">✕</button></td>';
+      '<td><input type="text" class="la-input la-pg" placeholder="' + (aktualnyJezyk === 'en' ? 'e.g. Organic Chemistry' : 'np. Chemia organiczna') + '"></td>' +
+      '<td style="text-align:center;"><input type="text" inputmode="decimal" class="la-input la-input-ects la-ects-pg" placeholder="0" oninput="recalcLaEcts(' + s + ')"></td>' +
+      '<td><input type="text" class="la-input la-host" placeholder="' + (aktualnyJezyk === 'en' ? 'e.g. Organic Chemistry II' : 'np. Chemia organiczna II') + '"></td>' +
+      '<td style="text-align:center;"><input type="text" inputmode="decimal" class="la-input la-input-ects la-ects-host" placeholder="0" oninput="recalcLaEcts(' + s + ')"></td>' +
+      '<td class="no-print" style="text-align:center;"><button type="button" class="btn-remove-row" onclick="removeLaRow(this, ' + s + ')" title="Usuń">✕</button></td>';
     tbody.appendChild(tr);
-    recalcLaEcts();
+    recalcLaEcts(s);
   }
 
-  function removeLaRow(btn) {
-    var rows = document.querySelectorAll('#la-tbody .la-row');
+  function removeLaRow(btn, sem) {
+    var s = (sem === 2) ? 2 : 1;
+    var rows = document.querySelectorAll('#la-tbody-' + s + ' .la-row');
     if (rows.length <= 1) return;
     btn.closest('tr').remove();
-    recalcLaEcts();
+    recalcLaEcts(s);
   }
 
   function parseEcts(val) {
@@ -585,18 +703,19 @@
     return isNaN(num) ? 0 : num;
   }
 
-  function recalcLaEcts() {
+  function recalcLaEcts(sem) {
+    var s = (sem === 2) ? 2 : 1;
     var sumPg = 0, sumHost = 0;
-    document.querySelectorAll('.la-ects-pg').forEach(function(inp) {
+    document.querySelectorAll('#la-tbody-' + s + ' .la-ects-pg').forEach(function(inp) {
       sumPg += parseEcts(inp.value);
     });
-    document.querySelectorAll('.la-ects-host').forEach(function(inp) {
+    document.querySelectorAll('#la-tbody-' + s + ' .la-ects-host').forEach(function(inp) {
       sumHost += parseEcts(inp.value);
     });
-    document.getElementById('la-total-pg').innerText = Number(sumPg.toFixed(1));
-    document.getElementById('la-total-host').innerText = Number(sumHost.toFixed(1));
+    document.getElementById('la-total-pg-' + s).innerText = Number(sumPg.toFixed(1));
+    document.getElementById('la-total-host-' + s).innerText = Number(sumHost.toFixed(1));
 
-    var note = document.getElementById('la-ects-note');
+    var note = document.getElementById('la-ects-note-' + s);
     if (sumPg > 0 || sumHost > 0) {
       note.style.display = 'block';
       if (sumHost < sumPg) {
@@ -604,7 +723,7 @@
         note.style.borderColor = 'var(--warning-border)';
         note.style.color = 'var(--warning-text)';
         note.innerHTML = aktualnyJezyk === 'en'
-          ? '<strong>Note:</strong> Your host ECTS total (<strong>' + Number(sumHost.toFixed(1)) + '</strong>) is lower than Gdańsk Tech ECTS (<strong>' + Number(sumPg.toFixed(1)) + '</strong>). Consider adding a course.'
+          ? '<strong>Note:</strong> Host ECTS total (<strong>' + Number(sumHost.toFixed(1)) + '</strong>) is lower than Gdańsk Tech ECTS (<strong>' + Number(sumPg.toFixed(1)) + '</strong>). Consider adding a course.'
           : '<strong>Uwaga:</strong> Suma ECTS na uczelni zagranicznej (<strong>' + Number(sumHost.toFixed(1)) + '</strong>) jest niższa niż na WCh PG (<strong>' + Number(sumPg.toFixed(1)) + '</strong>). Zaleca się dobranie dodatkowego przedmiotu.';
       } else {
         note.style.background = 'var(--success-bg)';
@@ -619,6 +738,11 @@
     }
   }
 
+  function aktualizujStanUwag() {
+    var val = document.getElementById('la-notes').value.trim();
+    document.getElementById('la-notes-wrapper').classList.toggle('empty-notes', !val);
+  }
+
   function zapiszLaJakoPdf() {
     var student = document.getElementById('la-student').value.trim();
     var uni = document.getElementById('la-uni').value.trim();
@@ -628,6 +752,7 @@
         : 'Przed zapisaniem do PDF uzupełnij przynajmniej imię, nazwisko oraz uczelnię zagraniczną.');
       return;
     }
+    aktualizujStanUwag();
     window.print();
   }
 
@@ -652,7 +777,9 @@
       }
     }
 
-    recalcLaEcts();
+    document.getElementById('la-notes').placeholder = t[lang].laNotesPlaceholder;
+    recalcLaEcts(1);
+    recalcLaEcts(2);
   }
 
   (function init() {
@@ -661,9 +788,9 @@
       var params = new URLSearchParams(window.location.search);
       if (params.get('lang') === 'en') langParam = 'en';
     } catch (e) {}
-    addLaRow();
-    addLaRow();
-    addLaRow();
+    addLaRow(1);
+    addLaRow(1);
+    addLaRow(1);
     ustawJezyk(langParam);
   })();
 </script>
