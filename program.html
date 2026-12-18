@@ -196,6 +196,16 @@
       font-weight: 700;
     }
 
+    /* Dodatkowe zabezpieczenie usuwające ewentualne strzałki w polach liczbowych */
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
     .table-card {
       background: var(--card-bg);
       border: 1px solid var(--border);
@@ -287,12 +297,6 @@
       line-height: 1.45;
     }
 
-    .tip-box a {
-      color: var(--primary);
-      font-weight: 700;
-      text-decoration: underline;
-    }
-
     .la-actions {
       display: flex;
       gap: 10px;
@@ -304,9 +308,9 @@
       background: var(--primary);
       color: #fff;
       text-decoration: none;
-      padding: 11px 16px;
+      padding: 11px 18px;
       border-radius: 9px;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 700;
       border: none;
       cursor: pointer;
@@ -315,23 +319,19 @@
       gap: 6px;
     }
 
-    .btn-outline {
-      background: #fff;
-      color: var(--primary);
-      border: 1.5px solid var(--primary);
-      text-decoration: none;
-      padding: 10px 16px;
-      border-radius: 9px;
+    .send-instruction-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      color: var(--warning-text);
       font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      line-height: 1.5;
     }
 
     .mobile-pdf-hint {
-      margin-top: 8px;
+      margin-top: 10px;
       font-size: 12px;
       color: var(--text-muted);
       line-height: 1.45;
@@ -419,7 +419,7 @@
     </div>
 
     <p class="no-print" style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;" data-i18n="laIntro">
-      Uzupełnij tabelę przedmiotów, aby łatwo porównać kursy na WCh PG i uczelni zagranicznej. Kliknij <strong>„Zapisz tabelę jako PDF”</strong>, a następnie <strong>„Otwórz szkic maila”</strong> i załącz zapisany plik PDF.
+      Uzupełnij tabelę przedmiotów, aby łatwo porównać kursy na WCh PG i uczelni zagranicznej. Po uzupełnieniu kliknij <strong>„Zapisz tabelę jako PDF”</strong>.
     </p>
 
     <div class="la-meta-grid">
@@ -473,15 +473,15 @@
 
     <div class="la-actions no-print">
       <button type="button" class="btn-primary" onclick="zapiszLaJakoPdf()" data-i18n="laBtnPdf">📄 Zapisz tabelę jako PDF (Drukuj)</button>
-      <a href="#" id="btn-mail-link" class="btn-outline" target="_blank" rel="noopener" onclick="return przygotujLinkMaila(event)" data-i18n="laBtnMail">✉️ Otwórz szkic maila do Koordynatora</a>
-      <button type="button" class="btn-outline" onclick="kopiujLaTresc()" data-i18n="laBtnCopy">📋 Skopiuj treść maila</button>
+    </div>
+
+    <div class="send-instruction-box no-print" data-i18n="sendInstruction">
+      <strong>Co dalej?</strong> Po zapisaniu pliku PDF prześlij go do Koordynatora Wydziałowego (<strong>joanna.grabowska@pg.edu.pl</strong>) jako załącznik — <strong>koniecznie w odpowiedzi w tym samym wątku mailowym</strong>, w którym wysłałeś(-aś) swoje zgłoszenie rekrutacyjne.
     </div>
 
     <p class="mobile-pdf-hint no-print" data-i18n="mobilePdfHint">
       <strong>Na telefonie:</strong> w Androidzie (Chrome) wybierz <em>„Zapisz jako PDF”</em> w oknie druku; na iPhonie (Safari) powiększ podgląd dwoma palcami i wybierz <em>„Zachowaj w Plikach”</em>.
     </p>
-
-    <div id="la-status-msg" class="tip-box no-print" style="display: none; margin-top: 12px;"></div>
   </div>
 
   <footer>
@@ -490,7 +490,6 @@
 </div>
 
 <script>
-  var EMAIL_KOORDYNATORA = "joanna.grabowska@pg.edu.pl";
   var aktualnyJezyk = 'pl';
 
   var t = {
@@ -505,7 +504,7 @@
       subtitle: "Wydział Chemiczny • Porównanie przedmiotów do wyjazdu Erasmus+ SMS z eksportem do PDF",
       laPrintTitle: "Wstępny program studiów (Erasmus+ SMS) – Wydział Chemiczny PG",
       laPrintSubtitle: "Zestawienie przedmiotów do weryfikacji przez Koordynatora i Prodziekana ds. studenckich",
-      laIntro: "Uzupełnij tabelę przedmiotów, aby łatwo porównać kursy na WCh PG i uczelni zagranicznej. Kliknij <strong>„Zapisz tabelę jako PDF”</strong>, a następnie <strong>„Otwórz szkic maila”</strong> i załącz zapisany plik PDF.",
+      laIntro: "Uzupełnij tabelę przedmiotów, aby łatwo porównać kursy na WCh PG i uczelni zagranicznej. Po uzupełnieniu kliknij <strong>„Zapisz tabelę jako PDF”</strong>.",
       laLabelStudent: "Imię i nazwisko studenta",
       laLabelEmail: "E-mail studencki (@student.pg.edu.pl)",
       laLabelField: "Kierunek, stopień i semestr wyjazdu",
@@ -516,8 +515,7 @@
       laTotalLabel: "Suma punktów ECTS:",
       laBtnAdd: "+ Dodaj kolejny przedmiot do tabeli",
       laBtnPdf: "📄 Zapisz tabelę jako PDF (Drukuj)",
-      laBtnMail: "✉️ Otwórz szkic maila do Koordynatora",
-      laBtnCopy: "📋 Skopiuj treść maila",
+      sendInstruction: "<strong>Co dalej?</strong> Po zapisaniu pliku PDF prześlij go do Koordynatora Wydziałowego (<strong>joanna.grabowska@pg.edu.pl</strong>) jako załącznik — <strong>koniecznie w odpowiedzi w tym samym wątku mailowym</strong>, w którym wysłałeś(-aś) swoje zgłoszenie rekrutacyjne.",
       mobilePdfHint: "<strong>Na telefonie:</strong> w Androidzie (Chrome) wybierz <em>„Zapisz jako PDF”</em> w oknie druku; na iPhonie (Safari) powiększ podgląd dwoma palcami i wybierz <em>„Zachowaj w Plikach”</em>.",
       footerText: "Wydział Chemiczny Politechniki Gdańskiej • Program Erasmus+ (narzędzie działa lokalnie i nie zapisuje danych osobowych)"
     },
@@ -532,7 +530,7 @@
       subtitle: "Faculty of Chemistry • Course comparison for Erasmus+ SMS with PDF export",
       laPrintTitle: "Draft Study Programme (Erasmus+ SMS) – Faculty of Chemistry, Gdańsk Tech",
       laPrintSubtitle: "Course comparison table for verification by the Coordinator and Vice-Dean for Student Affairs",
-      laIntro: "Fill in the course table below to compare Gdańsk Tech courses with host university equivalents. Click <strong>“Save table as PDF”</strong>, then <strong>“Open email draft”</strong> and attach the saved PDF file.",
+      laIntro: "Fill in the course table below to compare Gdańsk Tech courses with host university equivalents. When ready, click <strong>“Save table as PDF”</strong>.",
       laLabelStudent: "Student's full name",
       laLabelEmail: "University email (@student.pg.edu.pl)",
       laLabelField: "Field, cycle & target semester",
@@ -543,8 +541,7 @@
       laTotalLabel: "Total ECTS:",
       laBtnAdd: "+ Add another course row",
       laBtnPdf: "📄 Save table as PDF (Print)",
-      laBtnMail: "✉️ Open email draft to Coordinator",
-      laBtnCopy: "📋 Copy email text",
+      sendInstruction: "<strong>Next step:</strong> After saving the PDF, send it to the Departmental Coordinator (<strong>joanna.grabowska@pg.edu.pl</strong>) as an attachment — <strong>please reply within the same email thread</strong> where you submitted your initial recruitment application.",
       mobilePdfHint: "<strong>On mobile:</strong> on Android (Chrome) select <em>“Save as PDF”</em> in the print dialog; on iPhone (Safari) pinch out on the preview and choose <em>“Save to Files”</em>.",
       footerText: "Faculty of Chemistry, Gdańsk University of Technology • Erasmus+ Programme (runs locally, no personal data stored)"
     }
@@ -556,9 +553,9 @@
     tr.className = 'la-row';
     tr.innerHTML =
       '<td><input type="text" class="la-input la-pg" placeholder="' + (aktualnyJezyk === 'en' ? 'e.g. Organic Chemistry' : 'np. Chemia organiczna') + '" value="' + (pgVal || '') + '"></td>' +
-      '<td style="text-align:center;"><input type="number" min="0" step="0.5" class="la-input la-input-ects la-ects-pg" value="' + (ectsPgVal || '') + '" oninput="recalcLaEcts()"></td>' +
+      '<td style="text-align:center;"><input type="text" inputmode="decimal" class="la-input la-input-ects la-ects-pg" placeholder="0" value="' + (ectsPgVal || '') + '" oninput="recalcLaEcts()"></td>' +
       '<td><input type="text" class="la-input la-host" placeholder="' + (aktualnyJezyk === 'en' ? 'e.g. Organic Chemistry II' : 'np. Chemia organiczna II') + '" value="' + (hostVal || '') + '"></td>' +
-      '<td style="text-align:center;"><input type="number" min="0" step="0.5" class="la-input la-input-ects la-ects-host" value="' + (ectsHostVal || '') + '" oninput="recalcLaEcts()"></td>' +
+      '<td style="text-align:center;"><input type="text" inputmode="decimal" class="la-input la-input-ects la-ects-host" placeholder="0" value="' + (ectsHostVal || '') + '" oninput="recalcLaEcts()"></td>' +
       '<td class="no-print" style="text-align:center;"><button type="button" class="btn-remove-row" onclick="removeLaRow(this)" title="Usuń">✕</button></td>';
     tbody.appendChild(tr);
     recalcLaEcts();
@@ -571,15 +568,19 @@
     recalcLaEcts();
   }
 
+  function parseEcts(val) {
+    if (!val) return 0;
+    var num = parseFloat(String(val).replace(',', '.'));
+    return isNaN(num) ? 0 : num;
+  }
+
   function recalcLaEcts() {
     var sumPg = 0, sumHost = 0;
     document.querySelectorAll('.la-ects-pg').forEach(function(inp) {
-      var v = parseFloat(inp.value);
-      if (!isNaN(v)) sumPg += v;
+      sumPg += parseEcts(inp.value);
     });
     document.querySelectorAll('.la-ects-host').forEach(function(inp) {
-      var v = parseFloat(inp.value);
-      if (!isNaN(v)) sumHost += v;
+      sumHost += parseEcts(inp.value);
     });
     document.getElementById('la-total-pg').innerText = Number(sumPg.toFixed(1));
     document.getElementById('la-total-host').innerText = Number(sumHost.toFixed(1));
@@ -592,42 +593,19 @@
         note.style.borderColor = 'var(--warning-border)';
         note.style.color = 'var(--warning-text)';
         note.innerHTML = aktualnyJezyk === 'en'
-          ? '<strong>Note:</strong> Your host ECTS total (<strong>' + sumHost + '</strong>) is lower than Gdańsk Tech ECTS (<strong>' + sumPg + '</strong>). Consider adding a course.'
-          : '<strong>Uwaga:</strong> Suma ECTS na uczelni zagranicznej (<strong>' + sumHost + '</strong>) jest niższa niż na WCh PG (<strong>' + sumPg + '</strong>). Zaleca się dobranie dodatkowego przedmiotu.';
+          ? '<strong>Note:</strong> Your host ECTS total (<strong>' + Number(sumHost.toFixed(1)) + '</strong>) is lower than Gdańsk Tech ECTS (<strong>' + Number(sumPg.toFixed(1)) + '</strong>). Consider adding a course.'
+          : '<strong>Uwaga:</strong> Suma ECTS na uczelni zagranicznej (<strong>' + Number(sumHost.toFixed(1)) + '</strong>) jest niższa niż na WCh PG (<strong>' + Number(sumPg.toFixed(1)) + '</strong>). Zaleca się dobranie dodatkowego przedmiotu.';
       } else {
         note.style.background = 'var(--success-bg)';
         note.style.borderColor = 'var(--success-border)';
         note.style.color = 'var(--success-text)';
         note.innerHTML = aktualnyJezyk === 'en'
-          ? '<strong>OK:</strong> Host ECTS total (<strong>' + sumHost + '</strong>) covers your Gdańsk Tech ECTS total (<strong>' + sumPg + '</strong>).'
-          : '<strong>OK:</strong> Suma ECTS za granicą (<strong>' + sumHost + '</strong>) pokrywa wymaganą sumę na WCh PG (<strong>' + sumPg + '</strong>).';
+          ? '<strong>OK:</strong> Host ECTS total (<strong>' + Number(sumHost.toFixed(1)) + '</strong>) covers your Gdańsk Tech ECTS total (<strong>' + Number(sumPg.toFixed(1)) + '</strong>).'
+          : '<strong>OK:</strong> Suma ECTS za granicą (<strong>' + Number(sumHost.toFixed(1)) + '</strong>) pokrywa wymaganą sumę na WCh PG (<strong>' + Number(sumPg.toFixed(1)) + '</strong>).';
       }
     } else {
       note.style.display = 'none';
     }
-  }
-
-  function generujDaneMaila() {
-    var isEn = (aktualnyJezyk === 'en');
-    var student = document.getElementById('la-student').value.trim();
-    var email = document.getElementById('la-email').value.trim();
-    var field = document.getElementById('la-field').value.trim();
-    var uni = document.getElementById('la-uni').value.trim();
-    var sumPg = document.getElementById('la-total-pg').innerText;
-    var sumHost = document.getElementById('la-total-host').innerText;
-
-    var subject = isEn
-      ? 'Erasmus+ WCh PG - Draft Learning Agreement (PDF): ' + student
-      : 'Erasmus+ WCh PG - Wstępny program studiów (PDF): ' + student;
-
-    var body = isEn
-      ? 'Dear Coordinator,\n\nPlease find attached the PDF table with my draft study programme for verification.\n\nStudent: ' + student + '\nEmail: ' + email + '\nField & semester: ' + field + '\nHost university: ' + uni + '\nTotal ECTS (PG / Host): ' + sumPg + ' / ' + sumHost + '\n\n[Remember to attach the saved PDF file]\n\nSincerely,\n' + student
-      : 'Dzień dobry,\n\nW załączniku przesyłam wygenerowaną tabelę PDF ze wstępnym programem studiów do weryfikacji.\n\nStudent: ' + student + '\nE-mail: ' + email + '\nKierunek i semestr: ' + field + '\nUczelnia zagraniczna: ' + uni + '\nSuma ECTS (PG / Uczelnia zagraniczna): ' + sumPg + ' / ' + sumHost + '\n\n[Pamiętaj o dołączeniu zapisanego pliku PDF]\n\nZ poważaniem,\n' + student;
-
-    var outlookUrl = 'https://outlook.office.com/mail/deeplink/compose?to=' + encodeURIComponent(EMAIL_KOORDYNATORA) + '&subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    var mailtoUrl = 'mailto:' + encodeURIComponent(EMAIL_KOORDYNATORA) + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-
-    return { student: student, email: email, uni: uni, subject: subject, body: body, outlookUrl: outlookUrl, mailtoUrl: mailtoUrl };
   }
 
   function zapiszLaJakoPdf() {
@@ -640,53 +618,6 @@
       return;
     }
     window.print();
-  }
-
-  function przygotujLinkMaila(event) {
-    var isEn = (aktualnyJezyk === 'en');
-    var dane = generujDaneMaila();
-    if (!dane.student || !dane.email || !dane.uni) {
-      if (event) event.preventDefault();
-      alert(isEn
-        ? 'Please fill in your name, email, and host university first.'
-        : 'Uzupełnij przynajmniej imię i nazwisko, e-mail oraz uczelnię zagraniczną.');
-      return false;
-    }
-
-    var isMobile = /Android|iPhone|iPad|iPod|webOS|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-    var linkEl = document.getElementById('btn-mail-link');
-    linkEl.href = isMobile ? dane.mailtoUrl : dane.outlookUrl;
-
-    var statusMsg = document.getElementById('la-status-msg');
-    statusMsg.style.display = 'block';
-    statusMsg.innerHTML = isEn
-      ? '✓ Opening email draft. <strong>Don\'t forget to attach the saved PDF file.</strong><br>If nothing opened: <a href="' + dane.outlookUrl + '" target="_blank" rel="noopener">Open in Outlook M365</a> or <a href="' + dane.mailtoUrl + '">use default mail app</a>.'
-      : '✓ Otwieranie szkicu wiadomości. <strong>Pamiętaj o ręcznym dołączeniu zapisanego pliku PDF.</strong><br>Jeśli okno się nie otworzyło: <a href="' + dane.outlookUrl + '" target="_blank" rel="noopener">Otwórz w Outlook M365</a> lub <a href="' + dane.mailtoUrl + '">użyj domyślnego programu pocztowego</a>.';
-
-    return true;
-  }
-
-  function kopiujLaTresc() {
-    var isEn = (aktualnyJezyk === 'en');
-    var dane = generujDaneMaila();
-    if (!dane.student || !dane.email || !dane.uni) {
-      alert(isEn
-        ? 'Please fill in your name, email, and host university first.'
-        : 'Uzupełnij przynajmniej imię i nazwisko, e-mail oraz uczelnię zagraniczną.');
-      return;
-    }
-
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(dane.body).then(function() {
-        var statusMsg = document.getElementById('la-status-msg');
-        statusMsg.style.display = 'block';
-        statusMsg.innerHTML = isEn
-          ? '✓ Email text copied to clipboard! Paste it into a new message to <strong>' + EMAIL_KOORDYNATORA + '</strong> and attach the PDF.'
-          : '✓ Skopiowano treść maila do schowka! Wklej ją do nowej wiadomości na adres <strong>' + EMAIL_KOORDYNATORA + '</strong> i dołącz PDF.';
-      });
-    } else {
-      alert(isEn ? 'Could not access clipboard automatically.' : 'Twoja przeglądarka zablokowała automatyczne kopiowanie do schowka.');
-    }
   }
 
   function ustawJezyk(lang) {
