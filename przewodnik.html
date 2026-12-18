@@ -149,10 +149,69 @@
       font-size: 16px;
       font-weight: 800;
       color: var(--primary);
-      margin: 24px 0 12px 2px;
+      margin: 26px 0 12px 2px;
       display: flex;
       align-items: center;
       gap: 8px;
+    }
+
+    /* Karty tabel informacyjnych */
+    .table-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+      overflow-x: auto;
+      margin-bottom: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    th {
+      background: #f1f5f9;
+      padding: 10px 14px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      color: #334155;
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .formula-box {
+      background: var(--primary-light);
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: var(--primary);
+      text-align: center;
+    }
+
+    .formula-box code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 14px;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 4px;
     }
 
     /* Karty kroków i Q&A (Accordion) */
@@ -298,7 +357,7 @@
       border: 1px solid #bfdbfe;
       border-radius: var(--radius);
       padding: 18px;
-      margin-top: 24px;
+      margin-top: 26px;
       text-align: center;
     }
 
@@ -371,15 +430,23 @@
   <header>
     <div class="badge-header" data-i18n="badge">Politechnika Gdańska</div>
     <h1 data-i18n="title">Przewodnik Krok po Kroku & Q&A</h1>
-    <p class="subtitle" data-i18n="subtitle">Wydział Chemiczny • Praktyczny poradnik dla kandydatów na studia i praktyki Erasmus+</p>
+    <p class="subtitle" data-i18n="subtitle">Wydział Chemiczny • Zasady rekrutacji i realizacji wyjazdów na studia Erasmus+ (SMS)</p>
   </header>
 
-  <!-- SEKCJA 1: ŚCIEŻKA KROK PO KROKU -->
-  <div class="section-heading" data-i18n="secStepsTitle">Ścieżka wyjazdu na studia – 5 prostych kroków</div>
+  <!-- SEKCJA 1: HARMONOGRAM REKRUTACJI -->
+  <div class="section-heading" data-i18n="secScheduleTitle">Harmonogram rekrutacji wydziałowej</div>
+  <div id="schedule-container"></div>
+
+  <!-- SEKCJA 2: ŚCIEŻKA KROK PO KROKU -->
+  <div class="section-heading" data-i18n="secStepsTitle">Ścieżka wyjazdu na studia – 5 kroków</div>
   <div id="steps-container"></div>
 
-  <!-- SEKCJA 2: Q&A -->
-  <div class="section-heading" data-i18n="secQaTitle">Najczęstsze pytania i obawy studentów (Q&A)</div>
+  <!-- SEKCJA 3: KRYTERIA PUNKTOWE -->
+  <div class="section-heading" data-i18n="secScoringTitle">Kryteria oceny punktowej (max 100 pkt)</div>
+  <div id="scoring-container"></div>
+
+  <!-- SEKCJA 4: Q&A -->
+  <div class="section-heading" data-i18n="secQaTitle">Najczęstsze pytania studentów (Q&A)</div>
   <div id="qa-container"></div>
 
   <!-- Karta podsumowująca / wezwanie do działania -->
@@ -393,7 +460,7 @@
   </div>
 
   <footer>
-    <span data-i18n="footerText">Wydział Chemiczny Politechniki Gdańskiej • Program Erasmus+ (narzędzie informacyjne)</span>
+    <span data-i18n="footerText">Wydział Chemiczny Politechniki Gdańskiej • Program Erasmus+ (materiał opracowany na podstawie projektu regulaminu wydziałowego)</span>
   </footer>
 </div>
 
@@ -408,78 +475,149 @@
       navGuide: "3. Przewodnik i Q&A",
       badge: "Politechnika Gdańska",
       title: "Przewodnik Krok po Kroku & Q&A",
-      subtitle: "Wydział Chemiczny • Praktyczny poradnik dla kandydatów na studia i praktyki Erasmus+",
-      secStepsTitle: "Ścieżka wyjazdu na studia – 5 prostych kroków",
-      secQaTitle: "Najczęstsze pytania i obawy studentów (Q&A)",
+      subtitle: "Wydział Chemiczny • Zasady rekrutacji i realizacji wyjazdów na studia Erasmus+ (SMS)",
+      secScheduleTitle: "Harmonogram rekrutacji wydziałowej",
+      secStepsTitle: "Ścieżka wyjazdu na studia – 5 kroków",
+      secScoringTitle: "Kryteria oceny punktowej (max 100 pkt)",
+      secQaTitle: "Najczęstsze pytania studentów (Q&A)",
       ctaTitle: "Gotowy/-a na pierwszy krok?",
       ctaDesc: "Sprawdź w 30 sekund, czy spełniasz wymogi formalne lub przejrzyj listę uczelni partnerskich Wydziału Chemicznego.",
       ctaBtnCalc: "Przejdź do Kalkulatora →",
       ctaBtnUnis: "Przeglądaj uczelnie WCh →",
-      footerText: "Wydział Chemiczny Politechniki Gdańskiej • Program Erasmus+ (narzędzie informacyjne)",
+      footerText: "Wydział Chemiczny Politechniki Gdańskiej • Program Erasmus+ (materiał opracowany na podstawie projektu regulaminu wydziałowego)",
+      scheduleHtml:
+        '<div class="table-card">' +
+          '<table>' +
+            '<thead>' +
+              '<tr>' +
+                '<th>Etap rekrutacji</th>' +
+                '<th>Rekrutacja wiosenna<br><span style="font-weight:500;text-transform:none;">(wyjazd w semestrze zimowym kolejnego roku)</span></th>' +
+                '<th>Rekrutacja jesienna<br><span style="font-weight:500;text-transform:none;">(wyjazd w semestrze letnim bieżącego roku)</span></th>' +
+              '</tr>' +
+            '</thead>' +
+            '<tbody>' +
+              '<tr><td><strong>Zakończenie przyjmowania zgłoszeń</strong></td><td>5 marca</td><td>5 października</td></tr>' +
+              '<tr><td><strong>Weryfikacja dokumentów i rozmowy kwalifikacyjne</strong></td><td>6–10 marca</td><td>6–10 października</td></tr>' +
+              '<tr><td><strong>Sporządzenie listy rankingowej i rezerwowej</strong></td><td>do 12 marca</td><td>do 12 października</td></tr>' +
+              '<tr><td><strong>Przekazanie listy rankingowej do Inter Hubu PG</strong></td><td>do 15 marca</td><td>do 15 października</td></tr>' +
+            '</tbody>' +
+          '</table>' +
+        '</div>' +
+        '<div class="warn-box"><strong>Uwaga na terminy uczelni zagranicznych:</strong> Jeśli termin nominacji lub aplikacji na wybranej uczelni partnerskiej przypada przed zakończeniem rekrutacji wydziałowej, skontaktuj się z Koordynatorami odpowiednio wcześniej.</div>',
+      scoringHtml:
+        '<div class="formula-box">' +
+          '<code>P = 60 × (S / 5,00) + 25 × (A / 40) + 15 × M</code>' +
+          '<span>S – średnia ocen z ostatniego pełnego roku akademickiego &nbsp;|&nbsp; A – punkty za osiągnięcia (max 40) &nbsp;|&nbsp; M – pierwsza mobilność na aktualnym stopniu (1 lub 0)</span>' +
+        '</div>' +
+        '<div class="table-card">' +
+          '<table>' +
+            '<thead>' +
+              '<tr><th>Kryterium</th><th>Waga</th><th>Max pkt rankingowych</th></tr>' +
+            '</thead>' +
+            '<tbody>' +
+              '<tr><td><strong>Średnia ocen</strong> (z dokładnością do 2 miejsc po przecinku)</td><td>60%</td><td><strong>60</strong></td></tr>' +
+              '<tr><td><strong>Dodatkowe osiągnięcia</strong> (z ostatnich 24 mies. przed końcem naboru)</td><td>25%</td><td><strong>25</strong></td></tr>' +
+              '<tr><td><strong>Pierwsza mobilność Erasmus+</strong> na aktualnym stopniu studiów</td><td>15%</td><td><strong>15</strong></td></tr>' +
+            '</tbody>' +
+          '</table>' +
+        '</div>' +
+        '<div class="accordion-item">' +
+          '<button type="button" class="accordion-header" onclick="toggleAccordion(this)">' +
+            '<div class="step-left"><span class="qa-badge">A</span><span class="step-title">Szczegółowa tabela punktów za dodatkowe osiągnięcia (max 40 pkt jednostkowych)</span></div>' +
+            '<span class="chevron">▼</span>' +
+          '</button>' +
+          '<div class="accordion-body" style="padding-left:16px;">' +
+            '<div class="table-card" style="margin-top:4px;">' +
+              '<table>' +
+                '<thead><tr><th>Kategoria</th><th>Rodzaj aktywności / osiągnięcia</th><th>Pkt</th><th>Limit</th></tr></thead>' +
+                '<tbody>' +
+                  '<tr><td rowspan="3"><strong>Koła naukowe</strong><br><span style="font-size:11.5px;color:var(--text-muted);">(nie sumują się dla tego samego koła)</span></td><td>Członkostwo w kole naukowym</td><td>1</td><td rowspan="3"><strong>4</strong></td></tr>' +
+                  '<tr><td>Udokumentowana aktywna działalność</td><td>3</td></tr>' +
+                  '<tr><td>Pełnienie funkcji w zarządzie koła</td><td>4</td></tr>' +
+                  '<tr><td rowspan="5"><strong>Konferencje naukowe</strong><br><span style="font-size:11.5px;color:var(--text-muted);">(bierny udział: max 2 pkt łącznie)</span></td><td>Bierny udział w konferencji</td><td>1</td><td rowspan="5"><strong>8</strong></td></tr>' +
+                  '<tr><td>Prezentacja posteru na konferencji krajowej</td><td>3</td></tr>' +
+                  '<tr><td>Wygłoszenie referatu na konferencji krajowej</td><td>4</td></tr>' +
+                  '<tr><td>Prezentacja posteru na konferencji międzynarodowej</td><td>5</td></tr>' +
+                  '<tr><td>Wygłoszenie referatu na konferencji międzynarodowej</td><td>6</td></tr>' +
+                  '<tr><td><strong>Artykuły popularnonaukowe</strong></td><td>Autorstwo lub współautorstwo (publikacja w identyfikowalnym medium)</td><td>4</td><td><strong>8</strong></td></tr>' +
+                  '<tr><td><strong>Artykuły naukowe</strong></td><td>Autorstwo lub współautorstwo recenzowanego artykułu (opublikowany lub przyjęty)</td><td>10</td><td><strong>20</strong></td></tr>' +
+                '</tbody>' +
+              '</table>' +
+            '</div>' +
+            '<p style="font-size:12.5px;color:var(--text-muted);">Wszystkie osiągnięcia muszą być udokumentowane (zaświadczenie opiekuna koła, certyfikat z konferencji, link/DOI lub potwierdzenie przyjęcia do druku). Nieudokumentowane aktywności nie są punktowane.</p>' +
+          '</div>' +
+        '</div>',
       steps: [
         {
           num: "1",
-          title: "Wybór uczelni i wstępna weryfikacja",
-          meta: "Czas: ok. 1 godzina • Termin: do 15 października (sem. zimowy) lub 5 marca (sem. letni)",
-          body: '<p>Zacznij od wybrania 1–2 uczelni z listy umów Wydziału Chemicznego i sprawdzenia na ich stronie dla <em>Incoming Students</em>, czy oferują zajęcia w języku angielskim (lub innym znanym Ci języku) na Twoim stopniu studiów.</p>' +
-                '<ul><li>Uzyskaj w dziekanacie WCh zaświadczenie o braku długu punktowego ECTS.</li>' +
-                '<li>Wypełnij <strong>Kalkulator kwalifikacji</strong> i wyślij zgłoszenie do Koordynatora Wydziałowego.</li></ul>' +
-                '<div class="warn-box"><strong>Uwaga na terminy:</strong> Zbieranie zgłoszeń na WCh PG trwa od początku semestru do 15 października (semestr zimowy) oraz do 5 marca (semestr letni). Pamiętaj, że niektóre uczelnie zagraniczne zamykają przyjmowanie nominacji wcześniej — sprawdź to od razu!</div>'
+          title: "Wybór uczelni i złożenie zgłoszenia rekrutacyjnego",
+          meta: "Termin: do 5 marca (rekrutacja wiosenna) lub 5 października (rekrutacja jesienna)",
+          body: '<p>Sprawdź listę umów Wydziału Chemicznego i samodzielnie zapoznaj się z ofertą dydaktyczną, wymogami językowymi oraz terminami nominacji na wybranej uczelni zagranicznej.</p>' +
+                '<ul><li><strong>Wymagania formalne:</strong> status studenta WCh PG, ukończone min. 3 semestry studiów I stopnia (lub studia II stopnia), zaliczone dotychczasowe semestry, brak długu punktowego i zaległości w sesji.</li>' +
+                '<li>Przygotuj zgłoszenie zawierające m.in.: dane kontaktowe, preferowaną uczelnię, średnią ocen, informacje o znajomości języków, dotychczasowych mobilnościach oraz udokumentowane osiągnięcia z ostatnich 24 miesięcy.</li></ul>'
         },
         {
           num: "2",
-          title: "Nominacja i aplikacja w uczelni zagranicznej",
-          meta: "Czas: 1–2 dni na zebranie skanów dokumentów",
-          body: '<p>Po pozytywnej kwalifikacji wydziałowej Koordynator lub Dział Współpracy Międzynarodowej (DMWA PG) nominuje Cię w uczelni partnerskiej.</p>' +
-                '<ul><li>Otrzymasz maila z uczelni przyjmującej z instrukcją rejestracji w ich systemie online.</li>' +
-                '<li>Zazwyczaj wymagane są: skan dowodu/paszportu, wykaz ocen z dotychczasowych studiów (Transcript of Records z dziekanatu) oraz potwierdzenie znajomości języka.</li></ul>'
+          title: "Rozmowa kwalifikacyjna i lista rankingowa",
+          meta: "6–10 marca / 6–10 października • Lista do 12 marca / 12 października",
+          body: '<p>Wydziałowa Komisja Rekrutacyjna (Koordynatorzy wydziałowi oraz Prodziekan ds. studenckich) weryfikuje spełnienie warunków formalnych i przeprowadza rozmowę kwalifikacyjną.</p>' +
+                '<ul><li>Rozmowa obejmuje weryfikację kompetencji językowych (język angielski lub język wykładowy), motywacji oraz przygotowania do wyjazdu.</li>' +
+                '<li>Na podstawie punktacji (max 100 pkt) Komisja tworzy listę rankingową i rezerwową, a do 15 marca / 15 października przekazuje ją do <strong>Inter Hubu PG</strong>.</li></ul>' +
+                '<div class="tip-box"><strong>Ważne:</strong> Zakwalifikowanie w rekrutacji wydziałowej nie gwarantuje jeszcze przyznania dofinansowania — możliwości finansowania weryfikuje Inter Hub PG po otrzymaniu list ze wszystkich wydziałów.</div>'
         },
         {
           num: "3",
-          title: "Ułożenie Learning Agreement (LA)",
-          meta: "Kluczowy etap merytoryczny • Zatwierdza Koordynator Wydziałowy",
-          body: '<p><strong>Learning Agreement (OLA)</strong> to porozumienie o programie studiów, w którym wpisujesz przedmioty wybrane na uczelni zagranicznej (Tabela A) oraz przedmioty na PG, które mają zostać nimi zastąpione (Tabela B).</p>' +
-                '<ul><li><strong>Zasada zamienników:</strong> Przedmioty nie muszą mieć identycznych nazw 1:1. Liczy się zbieżność tematyczna oraz zbliżona suma punktów ECTS (zwykle ok. 30 ECTS na semestr).</li>' +
-                '<li>Możesz także realizować za granicą badania do pracy inżynierskiej lub magisterskiej (po uzgodnieniu z promotorem na PG).</li></ul>' +
-                '<div class="tip-box"><strong>Wskazówka:</strong> Przygotuj wstępną listę wybranych kursów wraz z krótkimi sylabusami i skonsultuj ją mailowo lub na dyżurze z Koordynatorem przed wysłaniem wniosku w systemie OLA.</div>'
+          title: "Wstępny program studiów i nominacja",
+          meta: "Weryfikacja przez Koordynatorów i akceptacja Prodziekana ds. studenckich",
+          body: '<p>Po zakwalifikowaniu przygotuj wstępny program studiów obejmujący:</p>' +
+                '<ul><li>listę przedmiotów planowanych na uczelni zagranicznej (z liczbą ECTS) i odpowiadających im przedmiotów na WCh PG,</li>' +
+                '<li>opisy lub sylabusy przedmiotów oferowanych przez uczelnię przyjmującą.</li></ul>' +
+                '<p>Zaleca się zaplanowanie nieco większej liczby punktów ECTS niż wymagana do zaliczenia odpowiedniego semestru na WCh PG. Nominacja przekazywana jest przez Koordynatorów po akceptacji programu przez Prodziekana oraz potwierdzeniu z dziekanatu braku długu punktowego.</p>' +
+                '<div class="warn-box"><strong>Pamiętaj:</strong> Nominacja nie jest równoznaczna z przyjęciem — ostateczną decyzję podejmuje uczelnia przyjmująca.</div>'
         },
         {
           num: "4",
-          title: "Formalności stypendialne w DMWA PG",
-          meta: "Czas: ok. 2–3 tygodnie przed wyjazdem",
-          body: '<p>Gdy uczelnia zagraniczna zaakceptuje Twoje dokumenty (otrzymasz <em>Letter of Acceptance</em>) i podpisze Learning Agreement, komplet dokumentów składasz w Dziale Współpracy Międzynarodowej PG.</p>' +
-                '<ul><li>Podpisujesz umowę finansową, na podstawie której wypłacana jest pierwsza transza stypendium (zazwyczaj 70–80% kwoty przed wyjazdem).</li>' +
-                '<li>Pamiętaj o wyrobieniu Europejskiej Karty Ubezpieczenia Zdrowotnego (EKUZ) oraz dodatkowego ubezpieczenia NNW/OC.</li></ul>'
+          title: "Obowiązki przed wyjazdem (min. 4 tygodnie wcześniej)",
+          meta: "Learning Agreement (LA/OLA) • System Moja PG • Inter Hub PG",
+          body: '<p>Po przyjęciu przez uczelnię partnerską musisz dopiąć formalności na Politechnice Gdańskiej:</p>' +
+                '<ul><li>przygotować i zebrać podpisy pod <strong>Learning Agreement (LA/OLA)</strong>,</li>' +
+                '<li>złożyć wniosek o wyjazd zagraniczny w systemie <strong>Moja PG</strong>,</li>' +
+                '<li>przekazać komplet wymaganych dokumentów do <strong>Inter Hubu PG nie później niż 4 tygodnie przed wyjazdem</strong>,</li>' +
+                '<li>podpisać umowę finansową (jeśli przyznano grant), wykupić ubezpieczenie, zarejestrować podróż oraz zorganizować transport i zakwaterowanie.</li></ul>'
         },
         {
           num: "5",
-          title: "Pobyt, powrót i zaliczenie semestru",
-          meta: "Rozliczenie wyjazdu po powrocie na PG",
-          body: '<p>W pierwszych tygodniach pobytu za granicą masz jeszcze czas na ewentualne korekty przedmiotów (tzw. <em>Changes to Learning Agreement</em>), gdyby któryś kurs nie ruszył lub kolidował w planie.</p>' +
-                '<ul><li>Po zdaniu egzaminów uczelnia zagraniczna wystawia <strong>Transcript of Records</strong> (wykaz ocen i punktów ECTS) oraz potwierdzenie okresu pobytu.</li>' +
-                '<li>Na tej podstawie Koordynator Wydziałowy dokonuje przeliczenia ocen i wpisuje zaliczenie semestru na PG.</li></ul>'
+          title: "Pobyt, ewentualne zmiany i rozliczenie po powrocie",
+          meta: "Rozliczenie w terminie 14 dni od zakończenia mobilności",
+          body: '<p>W trakcie pobytu utrzymuj kontakt z Koordynatorami. Wszelkie zmiany merytoryczne w programie studiów (przedmioty, ECTS) wymagają ponownej akceptacji Prodziekana ds. studenckich oraz wprowadzenia do LA.</p>' +
+                '<ul><li>Po powrocie rozlicz wyjazd <strong>w ciągu 14 dni</strong> w Inter Hubie oraz na Wydziale Chemicznym.</li>' +
+                '<li>Wymagane dokumenty: <strong>Confirmation of Stay</strong> (rzeczywisty okres pobytu), <strong>Transcript of Records</strong> (wykaz ocen), ostateczny zaakceptowany <strong>Learning Agreement</strong> oraz wypełniona ankieta uczestnika Erasmus+.</li></ul>'
         }
       ],
       qa: [
         {
-          q: "Czy będę musiał(-a) powtarzać semestr lub rok po powrocie?",
-          a: "Zazwyczaj nie. Kluczem jest dobrze ułożony przed wyjazdem <strong>Learning Agreement</strong>. Jeśli zaliczysz za granicą przedmioty odpowiadające ok. 30 punktom ECTS (zatwierdzone przez Koordynatora jako zamienniki kursów z Twojego programu studiów), semestr jest zaliczany bez konieczności powtarzania. Jedynie w przypadku bardzo specyficznych laboratoriów kierunkowych, których nie da się zastąpić, zdarza się konieczność uzupełnienia pojedynczego przedmiotu w kolejnym semestrze."
+          q: "Kto może ubiegać się o wyjazd i czy można jechać więcej niż raz?",
+          a: "O wyjazd na studia mogą ubiegać się studenci WCh PG po ukończeniu co najmniej 3 semestrów studiów I stopnia lub studenci II stopnia, bez długu punktowego. Każdy student dysponuje <strong>kapitałem mobilności 12 miesięcy na każdym stopniu studiów</strong>. Możesz wyjechać więcej niż raz, o ile masz wystarczający niewykorzystany kapitał, ale w rekrutacji preferowane są osoby wyjeżdżające po raz pierwszy na aktualnym stopniu (15 pkt rankingowych)."
         },
         {
-          q: "Ile wynosi stypendium i czy stracę stypendium socjalne / rektora na PG?",
-          a: "Wysokość stypendium Erasmus+ zależy od grupy krajów (zazwyczaj ok. <strong>600–670 EUR miesięcznie</strong>; aktualne stawki na dany rok publikuje DMWA PG). Co bardzo ważne: <strong>wyjazd na Erasmusa nie odbiera prawa do stypendium socjalnego ani stypendium rektora</strong> pobieranego na Politechnice Gdańskiej — oba świadczenia są wypłacane równolegle. Dodatkowo studenci z trudniejszą sytuacją materialną lub orzeczeniem o niepełnosprawności mogą otrzymać dodatek socjalny (ok. 250 EUR/mies.)."
+          q: "Czy wcześniejsze praktyki lub BIP wpływają na punktację?",
+          a: "Tak. Przy ustalaniu punktacji za pierwszą mobilność (15 pkt) oraz obliczaniu kapitału 12 miesięcy uwzględnia się wszystkie wcześniejsze mobilności na <strong>aktualnym</strong> stopniu studiów (studia, praktyki oraz mobilności krótkoterminowe, w tym BIP), niezależnie od otrzymanego dofinansowania. Wyjazdy z poprzedniego stopnia studiów nie obniżają punktacji."
         },
         {
-          q: "Nie mam certyfikatu językowego (FCE, CAE, TOEFL) – czy mogę wyjechać?",
-          a: "W wielu przypadkach tak. Część naszych uczelni partnerskich (szczególnie w Hiszpanii, Portugalii, Włoszech czy Europie Środkowej) nie wymaga międzynarodowego certyfikatu, a jedynie potwierdzenia znajomości języka przez uczelnię macierzystą. W takiej sytuacji odbywasz krótką rozmowę weryfikacyjną z Koordynatorem Wydziałowym. Możesz też podejść do egzaminu w Centrum Języków Obcych PG."
+          q: "Ilu studentów WCh może wyjechać do tej samej uczelni?",
+          a: "Do jednej uczelni zagranicznej w tym samym okresie może zostać skierowanych <strong>maksymalnie dwóch studentów Wydziału Chemicznego</strong> (chyba że umowa międzyinstytucjonalna przewiduje niższy limit). Jeśli chętnych jest więcej, decyduje kolejność na liście rankingowej."
         },
         {
-          q: "Czy mogę wyjechać tylko na badania do pracy inżynierskiej lub magisterskiej?",
-          a: "Tak — na Wydziale Chemicznym to bardzo popularna i wygodna ścieżka, szczególnie na semestrze dyplomowym. Zamiast chodzić na wykłady, dołączasz do zagranicznej grupy badawczej i realizujesz część eksperymentalną lub obliczeniową swojej pracy dyplomowej. Wymaga to wcześniejszej zgody Twojego promotora na PG oraz opiekuna naukowego w uczelni przyjmującej."
+          q: "Co decyduje o kolejności przy takiej samej liczbie punktów?",
+          a: "W przypadku remisu na liście rankingowej decydują kolejno: 1) brak wcześniejszego udziału w programie Erasmus+ na aktualnym stopniu studiów, 2) wyższa średnia ocen, 3) wyższa punktacja za dodatkowe osiągnięcia i aktywności."
         },
         {
-          q: "Czym różni się wyjazd na studia od wyjazdu na praktyki Erasmus+?",
-          a: "Wyjazd na <strong>studia</strong> odbywa się wyłącznie do uczelni, z którymi WCh PG ma podpisaną umowę bilateralną, i trwa 1 lub 2 semestry. Na <strong>praktyki (SMP)</strong> możesz natomiast wyjechać do dowolnej firmy, instytutu badawczego lub laboratorium uniwersyteckiego w Europie (nie jest wymagana wcześniejsza umowa bilateralna!). Na praktyki można jechać w trakcie studiów (min. 2 miesiące), w wakacje, a także jako <strong>absolwent</strong> — w ciągu 12 miesięcy od obrony (pod warunkiem złożenia wniosku jeszcze przed obroną)."
+          q: "Czy muszę mieć międzynarodowy certyfikat językowy?",
+          a: "Nie zawsze. Znajomość języka angielskiego (lub wykładowego) jest weryfikowana podczas rozmowy kwalifikacyjnej lub na podstawie dokumentów. Jednak jeśli konkretna uczelnia przyjmująca wymaga określonego certyfikatu językowego, student musi go uzyskać i przedstawić w wymaganym terminie."
+        },
+        {
+          q: "Czy można przedłużyć, skrócić lub zrezygnować z wyjazdu?",
+          a: "Tak. O rezygnacji należy niezwłocznie poinformować Koordynatorów (i Inter Hub, jeśli rozpoczęto procedurę). Wniosek o <strong>przedłużenie mobilności</strong> składa się najpóźniej <strong>1 miesiąc przed planowanym końcem pobytu</strong> (wymaga zgody WCh, uczelni przyjmującej oraz wystarczającego kapitału; nie gwarantuje dodatkowego dofinansowania). Skrócenie pobytu poniżej minimalnego okresu może skutkować zwrotem części lub całości grantu."
         }
       ]
     },
@@ -490,92 +628,159 @@
       navGuide: "3. Guide & Q&A",
       badge: "Gdańsk University of Technology",
       title: "Step-by-Step Guide & Q&A",
-      subtitle: "Faculty of Chemistry • Practical handbook for Erasmus+ study and traineeship applicants",
-      secStepsTitle: "Study Mobility Path – 5 Simple Steps",
+      subtitle: "Faculty of Chemistry • Rules for Erasmus+ Study Mobility (SMS) recruitment and implementation",
+      secScheduleTitle: "Faculty recruitment schedule",
+      secStepsTitle: "Study mobility path – 5 steps",
+      secScoringTitle: "Scoring criteria (max 100 pts)",
       secQaTitle: "Frequently Asked Questions (Q&A)",
       ctaTitle: "Ready to take the first step?",
       ctaDesc: "Check your formal eligibility in 30 seconds or browse the Faculty of Chemistry partner universities.",
       ctaBtnCalc: "Go to Calculator →",
       ctaBtnUnis: "Browse Universities →",
-      footerText: "Faculty of Chemistry, Gdańsk University of Technology • Erasmus+ Programme (informational tool)",
+      footerText: "Faculty of Chemistry, Gdańsk University of Technology • Erasmus+ Programme (based on the draft Faculty regulations)",
+      scheduleHtml:
+        '<div class="table-card">' +
+          '<table>' +
+            '<thead>' +
+              '<tr>' +
+                '<th>Recruitment stage</th>' +
+                '<th>Spring round<br><span style="font-weight:500;text-transform:none;">(mobility in the next winter semester)</span></th>' +
+                '<th>Autumn round<br><span style="font-weight:500;text-transform:none;">(mobility in the current summer semester)</span></th>' +
+              '</tr>' +
+            '</thead>' +
+            '<tbody>' +
+              '<tr><td><strong>Application deadline</strong></td><td>March 5</td><td>October 5</td></tr>' +
+              '<tr><td><strong>Document check & interviews</strong></td><td>March 6–10</td><td>October 6–10</td></tr>' +
+              '<tr><td><strong>Ranking & reserve lists prepared</strong></td><td>by March 12</td><td>by October 12</td></tr>' +
+              '<tr><td><strong>Ranking list sent to Gdańsk Tech Inter Hub</strong></td><td>by March 15</td><td>by October 15</td></tr>' +
+            '</tbody>' +
+          '</table>' +
+        '</div>' +
+        '<div class="warn-box"><strong>Watch out for host deadlines:</strong> If the nomination or application deadline at your chosen partner university falls before the end of Faculty recruitment, contact the Coordinators well in advance.</div>',
+      scoringHtml:
+        '<div class="formula-box">' +
+          '<code>P = 60 × (S / 5.00) + 25 × (A / 40) + 15 × M</code>' +
+          '<span>S – GPA from the last full academic year &nbsp;|&nbsp; A – achievement points (max 40) &nbsp;|&nbsp; M – first mobility in current cycle (1 or 0)</span>' +
+        '</div>' +
+        '<div class="table-card">' +
+          '<table>' +
+            '<thead><tr><th>Criterion</th><th>Weight</th><th>Max ranking pts</th></tr></thead>' +
+            '<tbody>' +
+              '<tr><td><strong>Grade point average (GPA)</strong> (rounded to 2 decimal places)</td><td>60%</td><td><strong>60</strong></td></tr>' +
+              '<tr><td><strong>Additional achievements</strong> (last 24 months before deadline)</td><td>25%</td><td><strong>25</strong></td></tr>' +
+              '<tr><td><strong>First Erasmus+ mobility</strong> in the current study cycle</td><td>15%</td><td><strong>15</strong></td></tr>' +
+            '</tbody>' +
+          '</table>' +
+        '</div>' +
+        '<div class="accordion-item">' +
+          '<button type="button" class="accordion-header" onclick="toggleAccordion(this)">' +
+            '<div class="step-left"><span class="qa-badge">A</span><span class="step-title">Detailed points table for additional achievements (max 40 raw pts)</span></div>' +
+            '<span class="chevron">▼</span>' +
+          '</button>' +
+          '<div class="accordion-body" style="padding-left:16px;">' +
+            '<div class="table-card" style="margin-top:4px;">' +
+              '<table>' +
+                '<thead><tr><th>Category</th><th>Activity / Achievement</th><th>Pts</th><th>Limit</th></tr></thead>' +
+                '<tbody>' +
+                  '<tr><td rowspan="3"><strong>Student science clubs</strong><br><span style="font-size:11.5px;color:var(--text-muted);">(do not stack within the same club)</span></td><td>Membership</td><td>1</td><td rowspan="3"><strong>4</strong></td></tr>' +
+                  '<tr><td>Documented active involvement</td><td>3</td></tr>' +
+                  '<tr><td>Board member role</td><td>4</td></tr>' +
+                  '<tr><td rowspan="5"><strong>Scientific conferences</strong><br><span style="font-size:11.5px;color:var(--text-muted);">(passive attendance: max 2 pts total)</span></td><td>Passive attendance</td><td>1</td><td rowspan="5"><strong>8</strong></td></tr>' +
+                  '<tr><td>Poster at a national conference</td><td>3</td></tr>' +
+                  '<tr><td>Oral presentation at a national conference</td><td>4</td></tr>' +
+                  '<tr><td>Poster at an international conference</td><td>5</td></tr>' +
+                  '<tr><td>Oral presentation at an international conference</td><td>6</td></tr>' +
+                  '<tr><td><strong>Popular science articles</strong></td><td>Authorship or co-authorship (identifiable medium)</td><td>4</td><td><strong>8</strong></td></tr>' +
+                  '<tr><td><strong>Peer-reviewed scientific papers</strong></td><td>Authorship or co-authorship (published or accepted)</td><td>10</td><td><strong>20</strong></td></tr>' +
+                '</tbody>' +
+              '</table>' +
+            '</div>' +
+            '<p style="font-size:12.5px;color:var(--text-muted);">All achievements must be formally documented (club supervisor certificate, conference certificate, link/DOI, or acceptance letter).</p>' +
+          '</div>' +
+        '</div>',
       steps: [
         {
           num: "1",
-          title: "University selection & preliminary check",
-          meta: "Time: approx. 1 hour • Deadline: October 15 (winter sem.) or March 5 (summer sem.)",
-          body: '<p>Start by selecting 1–2 universities from the Faculty of Chemistry bilateral agreements list and check their <em>Incoming Students</em> webpage to verify English-taught courses at your study level.</p>' +
-                '<ul><li>Obtain a certificate of zero ECTS credit debt from the Faculty Dean\'s Office.</li>' +
-                '<li>Complete the <strong>Eligibility Calculator</strong> and submit your pre-application to the Departmental Coordinator.</li></ul>' +
-                '<div class="warn-box"><strong>Watch out for deadlines:</strong> Applications at Gdańsk Tech run from the start of each semester until October 15 (winter sem.) and March 5 (summer sem.). Keep in mind that some partner universities close their nominations earlier — check immediately!</div>'
+          title: "University selection & application",
+          meta: "Deadline: March 5 (spring round) or October 5 (autumn round)",
+          body: '<p>Check the Faculty of Chemistry agreements list and verify the course catalogue, language requirements, and nomination deadlines at your chosen partner university.</p>' +
+                '<ul><li><strong>Formal requirements:</strong> active student status at the Faculty of Chemistry, at least 3 completed semesters (1st cycle) or 2nd cycle status, all previous semesters passed, zero ECTS debt.</li>' +
+                '<li>Prepare your application with preferred university, GPA, language skills, prior mobilities, and documented achievements from the past 24 months.</li></ul>'
         },
         {
           num: "2",
-          title: "Nomination & application to the host university",
-          meta: "Time: 1–2 days to gather document scans",
-          body: '<p>Once qualified at the Faculty level, the Coordinator or International Relations Office (IRO) nominates you to the partner institution.</p>' +
-                '<ul><li>You will receive an email from the host university with instructions to register in their online portal.</li>' +
-                '<li>Typically required documents: ID/passport scan, Transcript of Records from the Dean\'s Office, and proof of language proficiency.</li></ul>'
+          title: "Interview & ranking list",
+          meta: "March 6–10 / October 6–10 • Lists by March 12 / October 12",
+          body: '<p>The Faculty Recruitment Committee (Coordinators + Vice-Dean for Student Affairs) verifies eligibility and holds a qualification interview covering language skills, motivation, and preparedness.</p>' +
+                '<ul><li>Based on the 100-point scale, ranking and reserve lists are prepared and sent to <strong>Gdańsk Tech Inter Hub</strong> by March 15 / October 15.</li></ul>' +
+                '<div class="tip-box"><strong>Important:</strong> Faculty qualification does not automatically guarantee grant funding — funding availability is verified by Inter Hub after collecting lists from all faculties.</div>'
         },
         {
           num: "3",
-          title: "Preparing the Learning Agreement (LA)",
-          meta: "Key academic step • Approved by the Departmental Coordinator",
-          body: '<p>The <strong>Online Learning Agreement (OLA)</strong> lists the courses you will take at the host university (Table A) and the corresponding Gdańsk Tech courses they will replace (Table B).</p>' +
-                '<ul><li><strong>Course equivalence rule:</strong> Course titles do not need to match 1:1. What matters is subject-area alignment and a comparable total number of ECTS credits (typically ~30 ECTS per semester).</li>' +
-                '<li>You can also carry out research for your B.Sc. or M.Sc. thesis abroad (upon prior agreement with your Gdańsk Tech thesis supervisor).</li></ul>' +
-                '<div class="tip-box"><strong>Tip:</strong> Prepare a draft list of chosen courses along with brief syllabi and consult the Coordinator via email or during office hours before submitting the OLA.</div>'
+          title: "Draft study programme & nomination",
+          meta: "Verified by Coordinators, approved by Vice-Dean for Student Affairs",
+          body: '<p>After qualification, prepare a draft study programme containing:</p>' +
+                '<ul><li>planned host courses (with ECTS) and corresponding Gdańsk Tech courses,</li>' +
+                '<li>course descriptions or syllabi from the host university.</li></ul>' +
+                '<p>It is recommended to select slightly more ECTS credits than required for the semester at Gdańsk Tech. Nomination is sent once approved by the Vice-Dean and after the Dean\'s Office confirms zero ECTS debt.</p>' +
+                '<div class="warn-box"><strong>Note:</strong> Nomination does not equal acceptance — the final admission decision belongs to the host university.</div>'
         },
         {
           num: "4",
-          title: "Grant agreement at Gdańsk Tech IRO",
-          meta: "Time: approx. 2–3 weeks before departure",
-          body: '<p>Once the host university accepts your application (issuing a <em>Letter of Acceptance</em>) and signs the Learning Agreement, submit the complete set of documents to the Gdańsk Tech International Relations Office (DMWA).</p>' +
-                '<ul><li>You will sign the financial grant agreement, triggering the first scholarship installment (usually 70–80% before departure).</li>' +
-                '<li>Remember to obtain a European Health Insurance Card (EHIC/EKUZ) and additional accident/liability insurance.</li></ul>'
+          title: "Pre-departure formalities (at least 4 weeks prior)",
+          meta: "Learning Agreement (LA/OLA) • Moja PG • Inter Hub",
+          body: '<p>Once accepted by the host university, complete all formalities at Gdańsk Tech:</p>' +
+                '<ul><li>prepare and finalize the <strong>Learning Agreement (LA/OLA)</strong>,</li>' +
+                '<li>submit your outbound mobility request in <strong>Moja PG</strong>,</li>' +
+                '<li>deliver all required documents to <strong>Inter Hub at least 4 weeks before departure</strong>,</li>' +
+                '<li>sign the grant agreement (if funded), arrange insurance, register your travel, and organize transport and accommodation.</li></ul>'
         },
         {
           num: "5",
-          title: "Mobility, return & semester recognition",
-          meta: "Recognition upon return to Gdańsk Tech",
-          body: '<p>During the first few weeks abroad, you can still modify your course selection (via <em>Changes to Learning Agreement</em>) in case of schedule clashes or cancelled courses.</p>' +
-                '<ul><li>After passing your exams, the host university issues a <strong>Transcript of Records</strong> and a confirmation of stay dates.</li>' +
-                '<li>Based on these documents, the Departmental Coordinator converts your grades and recognizes the semester at Gdańsk Tech.</li></ul>'
+          title: "Mobility, changes & final settlement",
+          meta: "Settlement within 14 days after the end of mobility",
+          body: '<p>Maintain contact with the Coordinators during your stay. Any substantive changes to courses or ECTS require re-approval by the Vice-Dean and updating the LA.</p>' +
+                '<ul><li>Settle your mobility <strong>within 14 days of completion</strong> at both Inter Hub and the Faculty.</li>' +
+                '<li>Required documents: <strong>Confirmation of Stay</strong>, <strong>Transcript of Records</strong>, final approved <strong>Learning Agreement</strong>, and the Erasmus+ participant survey.</li></ul>'
         }
       ],
       qa: [
         {
-          q: "Will I have to repeat a semester or year after returning?",
-          a: "Usually not. The key is a well-prepared <strong>Learning Agreement</strong> signed before departure. If you pass courses worth around 30 ECTS abroad (approved by the Coordinator as equivalents for your curriculum), your semester is recognized without repetition. Only in the case of highly specific mandatory laboratory courses that have no equivalent abroad might you need to complete a single course in a subsequent semester."
+          q: "Who can apply and can I go more than once?",
+          a: "Students of the Faculty of Chemistry who have completed at least 3 semesters (1st cycle) or are in their 2nd cycle, with zero ECTS debt. Each student has a <strong>12-month mobility capital per study cycle</strong>. You may participate more than once if you have enough capital left, though first-time applicants in the current cycle receive priority (15 ranking pts)."
         },
         {
-          q: "How much is the grant and will I lose my Gdańsk Tech scholarships?",
-          a: "The Erasmus+ grant depends on the destination country group (typically around <strong>600–670 EUR per month</strong>; exact annual rates are published by Gdańsk Tech IRO). Importantly, <strong>going on Erasmus+ does not suspend your social or Rector's merit scholarships</strong> at Gdańsk Tech — you continue receiving them in parallel. Students with fewer opportunities or disabilities may also qualify for a top-up grant (~250 EUR/month)."
+          q: "Do previous traineeships or BIPs affect my score?",
+          a: "Yes. Both the first-mobility score (15 pts) and the 12-month capital count all prior Erasmus+ mobilities in your <strong>current</strong> study cycle (studies, traineeships, and short-term/BIP), regardless of funding. Mobilities from a previous degree cycle do not reduce your score."
         },
         {
-          q: "I don't have an international language certificate (FCE, CAE, TOEFL) – can I still apply?",
-          a: "In many cases, yes. Several partner universities (especially in Spain, Portugal, Italy, or Central Europe) do not require an external certificate, accepting confirmation from your home institution instead. In such cases, you will have a brief verification interview in the instruction language with the Departmental Coordinator. You can also take an assessment test at the Gdańsk Tech Language Centre (CJO)."
+          q: "How many Faculty students can go to the same host university?",
+          a: "A maximum of <strong>two students from the Faculty of Chemistry</strong> may be nominated to the same partner university in the same period (unless the inter-institutional agreement specifies a lower limit). If more apply, ranking order decides."
         },
         {
-          q: "Can I go abroad solely to work on my B.Sc. or M.Sc. thesis research?",
-          a: "Yes — at the Faculty of Chemistry, this is a very popular and practical option, especially during the final thesis semester. Instead of attending regular lectures, you join a research group abroad and conduct experimental or computational work for your thesis. This requires prior approval from your Gdańsk Tech thesis advisor and a host supervisor."
+          q: "How are ties on the ranking list broken?",
+          a: "In case of equal total points, priority goes to: 1) no prior Erasmus+ mobility in the current cycle, 2) higher GPA, 3) higher score for additional achievements."
         },
         {
-          q: "What is the difference between Erasmus+ Studies and Erasmus+ Traineeships?",
-          a: "<strong>Study mobility (SMS)</strong> takes place strictly at universities holding a bilateral agreement with the Faculty of Chemistry and lasts 1 or 2 semesters. For <strong>Traineeships (SMP)</strong>, you can apply to any company, research institute, or university laboratory in Europe (no prior bilateral agreement is needed!). Traineeships can take place during your studies (min. 2 months), over the summer, or as a <strong>recent graduate</strong> within 12 months of graduation (provided you apply before your thesis defense)."
+          q: "Do I need an international language certificate?",
+          a: "Not always. English (or the instruction language) is verified during the interview or via submitted documents. However, if a specific host university requires an official certificate, you must obtain and submit it by their deadline."
+        },
+        {
+          q: "Can I extend, shorten, or withdraw from my mobility?",
+          a: "Yes. Notify the Coordinators (and Inter Hub if formalities have started) immediately if withdrawing. An <strong>extension request</strong> must be submitted at least <strong>1 month before the planned end date</strong> (requires Faculty/host approval and sufficient capital; extra funding is not guaranteed). Shortening a stay below the minimum period may require returning part or all of the grant."
         }
       ]
     }
   };
 
   function toggleAccordion(el) {
-    var item = el.parentElement;
-    item.classList.toggle('open');
+    el.parentElement.classList.toggle('open');
   }
 
   function renderSections(lang) {
     var data = contentData[lang];
-    var stepsContainer = document.getElementById('steps-container');
-    var qaContainer = document.getElementById('qa-container');
+    document.getElementById('schedule-container').innerHTML = data.scheduleHtml;
+    document.getElementById('scoring-container').innerHTML = data.scoringHtml;
 
     var stepsHtml = '';
     for (var i = 0; i < data.steps.length; i++) {
@@ -596,7 +801,7 @@
           '<div class="accordion-body">' + s.body + '</div>' +
         '</div>';
     }
-    stepsContainer.innerHTML = stepsHtml;
+    document.getElementById('steps-container').innerHTML = stepsHtml;
 
     var qaHtml = '';
     for (var j = 0; j < data.qa.length; j++) {
@@ -613,7 +818,7 @@
           '<div class="accordion-body"><p>' + qItem.a + '</p></div>' +
         '</div>';
     }
-    qaContainer.innerHTML = qaHtml;
+    document.getElementById('qa-container').innerHTML = qaHtml;
   }
 
   function ustawJezyk(lang) {
