@@ -271,6 +271,21 @@
       flex-shrink: 0;
     }
 
+    .warn-badge {
+      background: var(--warning-bg);
+      color: var(--warning-text);
+      border: 1px solid var(--warning-border);
+      font-size: 13px;
+      font-weight: 800;
+      min-width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
     .step-title {
       font-size: 14.5px;
       font-weight: 700;
@@ -313,13 +328,20 @@
 
     .accordion-item.open .accordion-body { display: block; }
 
-    .accordion-body ul {
+    .accordion-body ul,
+    .accordion-body ol {
       margin-left: 18px;
       margin-top: 6px;
       margin-bottom: 8px;
     }
 
-    .accordion-body li { margin-bottom: 5px; }
+    .accordion-body li { margin-bottom: 6px; }
+
+    .accordion-body a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: underline;
+    }
 
     .tip-box {
       margin-top: 10px;
@@ -353,7 +375,7 @@
       border-radius: 9px;
       font-size: 13px;
       font-weight: 700;
-      text-decoration: none;
+      text-decoration: none !important;
     }
 
     .inline-cta-btn:hover {
@@ -443,12 +465,15 @@
     <p class="subtitle" data-i18n="subtitle">Wydział Chemiczny • Zasady rekrutacji i realizacji wyjazdów na studia Erasmus+ (SMS)</p>
   </header>
 
-  <!-- ZWIJANY HARMONOGRAM REKRUTACJI (domyślnie zamknięty, oszczędza miejsce na mobile) -->
+  <!-- ZWIJANY HARMONOGRAM REKRUTACJI (domyślnie zamknięty) -->
   <div id="schedule-container"></div>
 
   <!-- SEKCJA 1: ŚCIEŻKA KROK PO KROKU -->
   <div class="section-heading" data-i18n="secStepsTitle">Ścieżka wyjazdu na studia – 5 kroków</div>
   <div id="steps-container"></div>
+
+  <!-- SEKCJA: NAJCZĘSTSZE BŁĘDY PRZY WYPEŁNIANIU LA / OLA -->
+  <div id="la-tips-container"></div>
 
   <!-- SEKCJA 2: KRYTERIA PUNKTOWE -->
   <div class="section-heading" data-i18n="secScoringTitle">Kryteria oceny punktowej (max 100 pkt)</div>
@@ -527,6 +552,28 @@
             '<div class="warn-box"><strong>Uwaga na terminy uczelni zagranicznych:</strong> Jeśli termin nominacji lub aplikacji na wybranej uczelni partnerskiej przypada przed zakończeniem rekrutacji wydziałowej, skontaktuj się z Koordynatorami odpowiednio wcześniej.</div>' +
           '</div>' +
         '</div>',
+      laTipsHtml:
+        '<div class="accordion-item" style="border-color: var(--warning-border); background: #fffdf7;">' +
+          '<button type="button" class="accordion-header" onclick="toggleAccordion(this)">' +
+            '<div class="step-left">' +
+              '<span class="warn-badge">!</span>' +
+              '<div>' +
+                '<span class="step-title">Najczęstsze błędy przy wypełnianiu LA / OLA</span>' +
+                '<span class="step-meta">Sprawdź przed wysłaniem dokumentu do podpisu</span>' +
+              '</div>' +
+            '</div>' +
+            '<span class="chevron">▼</span>' +
+          '</button>' +
+          '<div class="accordion-body">' +
+            '<ol>' +
+              '<li><strong>Składanie wniosku w Moja PG przed zebraniem wszystkich podpisów na LA:</strong> wniosek można złożyć dopiero wtedy, gdy dokument jest podpisany przez studenta, WCh PG oraz uczelnię przyjmującą.</li>' +
+              '<li><strong>Brak kodów przedmiotów lub niedokładne nazwy:</strong> w obu tabelach (PG i uczelnia zagraniczna) warto wpisywać pełne nazwy i oficjalne kody kursów.</li>' +
+              '<li><strong>Zbyt mała liczba punktów ECTS po stronie uczelni zagranicznej:</strong> zaleca się zaplanowanie nieco większej liczby ECTS niż wymagana na semestr na PG (zapas na wypadek zmian w planie).</li>' +
+              '<li><strong>Pomylenie trybu LA (OLA vs wersja papierowa):</strong> przed rozpoczęciem wypełniania sprawdź, czy uczelnia przyjmująca obsługuje system OLA, czy wymaga tradycyjnego pliku PDF ze skanami odręcznych podpisów.</li>' +
+              '<li><strong>Wprowadzanie zmian bez uzgodnienia z Wydziałem:</strong> każda późniejsza zmiana przedmiotu lub liczby ECTS wymaga akceptacji Koordynatora i Prodziekana oraz wpisania do sekcji <em>During the Mobility</em>.</li>' +
+            '</ol>' +
+          '</div>' +
+        '</div>',
       scoringHtml:
         '<div class="formula-box">' +
           '<code>P = 60 × (S / 5,00) + 25 × (A / 40) + 15 × M</code>' +
@@ -590,7 +637,7 @@
           num: "3",
           title: "Wstępny program studiów (tabela przedmiotów) i nominacja",
           meta: "Weryfikacja przez Koordynatorów i akceptacja Prodziekana ds. studenckich",
-          body: '<p>Po zakwalifikowaniu przygotuj wstępny program studiów obejmujący listę przedmiotów zagranicznych (Tabela A) i ich odpowiedników na WCh PG (Tabela B) wraz z punktami ECTS.</p>' +
+          body: '<p>Po zakwalifikowaniu przygotuj wstępny program studiów obejmujący listę przedmiotów na WCh PG i odpowiadających im kursów na uczelni zagranicznej wraz z punktami ECTS.</p>' +
                 '<p>Zaleca się zaplanowanie nieco większej liczby punktów ECTS niż wymagana do zaliczenia odpowiedniego semestru na WCh PG. Nominacja przekazywana jest przez Koordynatorów po akceptacji programu przez Prodziekana oraz potwierdzeniu z dziekanatu braku długu punktowego.</p>' +
                 '<a href="program.html?lang=pl" class="inline-cta-btn">📄 Otwórz generator tabeli przedmiotów (PDF) →</a>' +
                 '<div class="warn-box"><strong>Pamiętaj:</strong> Nominacja nie jest równoznaczna z przyjęciem — ostateczną decyzję podejmuje uczelnia przyjmująca.</div>'
@@ -600,10 +647,12 @@
           title: "Obowiązki przed wyjazdem (min. 4 tygodnie wcześniej)",
           meta: "Learning Agreement (LA/OLA) • System Moja PG • Inter Hub PG",
           body: '<p>Po przyjęciu przez uczelnię partnerską musisz dopiąć formalności na Politechnice Gdańskiej:</p>' +
-                '<ul><li>przygotować i zebrać podpisy pod <strong>Learning Agreement (LA/OLA)</strong>,</li>' +
-                '<li>złożyć wniosek o wyjazd zagraniczny w systemie <strong>Moja PG</strong>,</li>' +
-                '<li>przekazać komplet wymaganych dokumentów do <strong>Inter Hubu PG nie później niż 4 tygodnie przed wyjazdem</strong>,</li>' +
-                '<li>podpisać umowę finansową (jeśli przyznano grant), wykupić ubezpieczenie, zarejestrować podróż oraz zorganizować transport i zakwaterowanie.</li></ul>'
+                '<ul>' +
+                  '<li>przygotować i zebrać komplet podpisów pod <strong>Learning Agreement (LA)</strong> — część uczelni obsługuje wersję online (<strong>OLA</strong>), a pozostałe wymagają wersji papierowej (wtedy podpisy są odręczne, a dokument przesyła się w formie skanu między kolejnymi osobami; oficjalne wzory znajdziesz na stronie <a href="https://erasmus-plus.ec.europa.eu/resources-and-tools/mobility-and-learning-agreements/learning-agreements" target="_blank" rel="noopener">Komisji Europejskiej – szablony LA</a>),</li>' +
+                  '<li><strong>dopiero po uzyskaniu LA z kompletem podpisów</strong> złożyć wniosek o wyjazd zagraniczny w systemie <strong>Moja PG</strong> ścieżką:<br><em>Student → Dokumenty → eDokumenty → wybierz swój kurs → przycisk „dodaj” → wybierz „Wniosek o wyjazd za granicę” z listy</em>,</li>' +
+                  '<li>przekazać komplet wymaganych dokumentów do <strong>Inter Hubu PG nie później niż 4 tygodnie przed wyjazdem</strong>,</li>' +
+                  '<li>podpisać umowę finansową (jeśli przyznano grant), wykupić ubezpieczenie, zarejestrować podróż oraz zorganizować transport i zakwaterowanie.</li>' +
+                '</ul>'
         },
         {
           num: "5",
@@ -691,6 +740,28 @@
             '<div class="warn-box"><strong>Watch out for host deadlines:</strong> If the nomination or application deadline at your chosen partner university falls before the end of Faculty recruitment, contact the Coordinators well in advance.</div>' +
           '</div>' +
         '</div>',
+      laTipsHtml:
+        '<div class="accordion-item" style="border-color: var(--warning-border); background: #fffdf7;">' +
+          '<button type="button" class="accordion-header" onclick="toggleAccordion(this)">' +
+            '<div class="step-left">' +
+              '<span class="warn-badge">!</span>' +
+              '<div>' +
+                '<span class="step-title">Common mistakes when filling out LA / OLA</span>' +
+                '<span class="step-meta">Double-check before sending for signatures</span>' +
+              '</div>' +
+            '</div>' +
+            '<span class="chevron">▼</span>' +
+          '</button>' +
+          '<div class="accordion-body">' +
+            '<ol>' +
+              '<li><strong>Submitting the Moja PG application before collecting all LA signatures:</strong> the request can only be submitted once the LA is signed by you, the Faculty of Chemistry, and the host university.</li>' +
+              '<li><strong>Missing course codes or inaccurate titles:</strong> include full course titles and official course codes in both tables (PG and host university).</li>' +
+              '<li><strong>Too few ECTS credits at the host university:</strong> it is recommended to plan slightly more ECTS credits than required for your semester at PG (as a buffer for schedule changes).</li>' +
+              '<li><strong>Mixing up OLA and paper LA:</strong> check beforehand whether your host university uses the online OLA platform or requires a traditional PDF with handwritten signatures exchanged as scans.</li>' +
+              '<li><strong>Changing courses without Faculty approval:</strong> any later change to courses or ECTS requires approval from the Coordinator and Vice-Dean and must be recorded in the <em>During the Mobility</em> section.</li>' +
+            '</ol>' +
+          '</div>' +
+        '</div>',
       scoringHtml:
         '<div class="formula-box">' +
           '<code>P = 60 × (S / 5.00) + 25 × (A / 40) + 15 × M</code>' +
@@ -753,7 +824,7 @@
           num: "3",
           title: "Draft study programme (course table) & nomination",
           meta: "Verified by Coordinators, approved by Vice-Dean for Student Affairs",
-          body: '<p>After qualification, prepare a draft study programme comparing planned host courses (Table A) and corresponding Gdańsk Tech courses (Table B) with ECTS credits.</p>' +
+          body: '<p>After qualification, prepare a draft study programme comparing Gdańsk Tech courses with equivalents at your host university along with ECTS credits.</p>' +
                 '<p>It is recommended to select slightly more ECTS credits than required for the semester at Gdańsk Tech. Nomination is sent once approved by the Vice-Dean and after the Dean\'s Office confirms zero ECTS debt.</p>' +
                 '<a href="program.html?lang=en" class="inline-cta-btn">📄 Open course table generator (PDF) →</a>' +
                 '<div class="warn-box"><strong>Note:</strong> Nomination does not equal acceptance — the final admission decision belongs to the host university.</div>'
@@ -763,10 +834,12 @@
           title: "Pre-departure formalities (at least 4 weeks prior)",
           meta: "Learning Agreement (LA/OLA) • Moja PG • Inter Hub",
           body: '<p>Once accepted by the host university, complete all formalities at Gdańsk Tech:</p>' +
-                '<ul><li>prepare and finalize the <strong>Learning Agreement (LA/OLA)</strong>,</li>' +
-                '<li>submit your outbound mobility request in <strong>Moja PG</strong>,</li>' +
-                '<li>deliver all required documents to <strong>Inter Hub at least 4 weeks before departure</strong>,</li>' +
-                '<li>sign the grant agreement (if funded), arrange insurance, register your travel, and organize transport and accommodation.</li></ul>'
+                '<ul>' +
+                  '<li>prepare and collect all signatures on your <strong>Learning Agreement (LA)</strong> — some universities use the online platform (<strong>OLA</strong>), while others require a paper/PDF version with handwritten signatures exchanged as scans (official templates: <a href="https://erasmus-plus.ec.europa.eu/resources-and-tools/mobility-and-learning-agreements/learning-agreements" target="_blank" rel="noopener">European Commission – LA templates</a>),</li>' +
+                  '<li><strong>only after obtaining a fully signed LA</strong>, submit your outbound mobility request in <strong>Moja PG</strong> via:<br><em>Student → Documents → eDocuments → select your studies → click the "add" button → in the list find the "Application to travel abroad"</em>,</li>' +
+                  '<li>deliver all required documents to <strong>Inter Hub at least 4 weeks before departure</strong>,</li>' +
+                  '<li>sign the grant agreement (if funded), arrange insurance, register your travel, and organize transport and accommodation.</li>' +
+                '</ul>'
         },
         {
           num: "5",
@@ -813,6 +886,7 @@
   function renderSections(lang) {
     var data = contentData[lang];
     document.getElementById('schedule-container').innerHTML = data.scheduleHtml;
+    document.getElementById('la-tips-container').innerHTML = data.laTipsHtml;
     document.getElementById('scoring-container').innerHTML = data.scoringHtml;
 
     var stepsHtml = '';
