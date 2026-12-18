@@ -345,6 +345,7 @@
       <a href="kalkulator.html" class="nav-tab" id="nav-calc" data-i18n="navCalc">1. Kalkulator</a>
       <a href="uczelnie.html" class="nav-tab active" id="nav-unis" data-i18n="navUnis">2. Baza uczelni</a>
       <a href="przewodnik.html" class="nav-tab" id="nav-guide" data-i18n="navGuide">3. Przewodnik i Q&A</a>
+      <a href="program.html" class="nav-tab" id="nav-la" data-i18n="navLa">4. Program (PDF)</a>
     </nav>
 
     <div class="lang-switcher">
@@ -421,6 +422,7 @@
       navCalc: "1. Kalkulator",
       navUnis: "2. Baza uczelni",
       navGuide: "3. Przewodnik i Q&A",
+      navLa: "4. Program (PDF)"
       badge: "Politechnika Gdańska",
       title: "Uczelnie Partnerskie Erasmus+",
       subtitle: "Wydział Chemiczny • Wykaz aktywnych umów bilateralnych (stan na 19.10.2026)",
@@ -447,6 +449,7 @@
       navCalc: "1. Calculator",
       navUnis: "2. Universities",
       navGuide: "3. Guide & Q&A",
+      navLa: "4. Courses (PDF)"
       badge: "Gdańsk University of Technology",
       title: "Erasmus+ Partner Universities",
       subtitle: "Faculty of Chemistry • Active bilateral agreements (as of 19.10.2026)",
@@ -655,6 +658,7 @@
     document.getElementById('nav-calc').href = 'kalkulator.html?lang=' + lang;
     document.getElementById('nav-unis').href = 'uczelnie.html?lang=' + lang;
     document.getElementById('nav-guide').href = 'przewodnik.html?lang=' + lang;
+    document.getElementById('nav-la').href = 'program.html?lang=' + lang;
 
     var elements = document.querySelectorAll('[data-i18n]');
     for (var i = 0; i < elements.length; i++) {
