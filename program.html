@@ -385,6 +385,17 @@
         padding: 7px 9px !important;
         font-size: 11.5px !important;
       }
+      /* Ukrywa podpowiedzi (np. "np. Chemia organiczna", "0") w wydruku / PDF */
+      .la-input::placeholder {
+        color: transparent !important;
+      }
+      .la-input::-webkit-input-placeholder {
+        color: transparent !important;
+      }
+      .la-input::-moz-placeholder {
+        color: transparent !important;
+        opacity: 0 !important;
+      }
     }
   </style>
 </head>
