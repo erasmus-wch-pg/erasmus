@@ -258,10 +258,18 @@
 
     table {
       width: 100%;
+      min-width: 720px;
+      table-layout: fixed;
       border-collapse: collapse;
       text-align: left;
       font-size: 13.5px;
     }
+
+    th:nth-child(1) { width: 16%; }
+    th:nth-child(2) { width: 36%; }
+    th:nth-child(3) { width: 20%; }
+    th:nth-child(4) { width: 14%; }
+    th:nth-child(5) { width: 14%; }
 
     th {
       background: #f1f5f9;
@@ -279,6 +287,7 @@
       padding: 14px;
       border-bottom: 1px solid var(--border);
       vertical-align: middle;
+      overflow-wrap: break-word;
     }
 
     tr:last-child td {
@@ -697,11 +706,19 @@
       }
     }
 
-    // Automatyczne sortowanie: uczelnie bez konfliktów na górze, z konfliktami na dole
+    // Sortowanie: najpierw bez konfliktów, potem alfabetycznie według kraju i nazwy uczelni
     filtered.sort(function(a, b) {
       var aConflict = (a.isEarlyDeadline || a.calPL || a.calEN) ? 1 : 0;
       var bConflict = (b.isEarlyDeadline || b.calPL || b.calEN) ? 1 : 0;
-      return aConflict - bConflict;
+      if (aConflict !== bConflict) return aConflict - bConflict;
+
+      var locale = isEn ? 'en' : 'pl';
+      var aCountry = isEn ? a.countryEN : a.countryPL;
+      var bCountry = isEn ? b.countryEN : b.countryPL;
+      var cmpCountry = aCountry.localeCompare(bCountry, locale);
+      if (cmpCountry !== 0) return cmpCountry;
+
+      return a.name.localeCompare(b.name, locale);
     });
 
     tableBody.innerHTML = "";
